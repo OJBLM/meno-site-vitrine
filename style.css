@@ -518,7 +518,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   line-height: 1.15;
 }
 
-/* ===== Page Annuaire : géolocalisation claire, SOS & grandes cartes Meno ===== */
+/* ===== Page Annuaire : carte SOS + localisation style "Conseils personnalisés" ===== */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -536,102 +536,141 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   gap: 1.5rem;
 }
 
-.annuaire-top-card {
-  margin-bottom: 0;
-  background: var(--card);
-  border: 1.5px solid var(--border);
+.meno-sos-card {
+  background: linear-gradient(165deg, #efe8fb 0%, #f7effb 55%, #fbe9e2 100%);
+  border: 1.5px solid #dfd3f2;
+  border-radius: 2rem;
+  padding: 1.65rem 1.75rem;
+  box-shadow: var(--shadow-soft);
+  color: var(--plum-deep);
 }
 
-.annuaire-lead {
-  color: var(--muted-foreground);
-  margin-bottom: 1rem;
-}
-
-/* Encadré géolocalisation très clair */
-.loc-card-box {
-  background: var(--lilac-bg);
-  border: 1.5px solid #c9b7e6;
-  border-radius: 1.4rem;
-  padding: 1.2rem;
-}
-
-.loc-bar-row {
+.meno-sos-card__head {
   display: flex;
-  gap: 0.7rem;
   align-items: center;
-  margin-bottom: 0.75rem;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
-.loc-input {
+.meno-sos-card__icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.9rem;
+  background: #4e1d46;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.meno-sos-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  font-weight: 800;
+  color: var(--plum-deep);
+  letter-spacing: -0.02em;
+}
+
+.meno-sos-card__desc {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 1.15rem;
+  max-width: 100%;
+}
+
+.meno-sos-card__form {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.meno-city-pill-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 1.35rem;
+  border: 1.5px solid #e6dcf5;
+  box-shadow: 0 6px 18px -12px rgba(44, 19, 40, 0.25);
+  padding: 0.25rem 0.35rem 0.25rem 1.1rem;
+}
+
+.meno-city-pill-row:focus-within {
+  border-color: var(--plum);
+  box-shadow: 0 0 0 3px rgba(242, 169, 139, 0.45);
+}
+
+.meno-city-pill {
   flex: 1;
   min-width: 0;
-  padding: 0.88rem 1.05rem;
-  border-radius: 0.95rem;
-  border: 1.5px solid var(--input);
-  background: #ffffff;
+  border: 0;
+  background: transparent;
   color: var(--plum-deep);
   font: inherit;
   font-size: 1rem;
+  padding: 0.78rem 0.4rem;
 }
 
-.loc-input::placeholder {
-  color: #7c6780;
+.meno-city-pill:focus {
+  outline: none;
 }
 
-.loc-input:focus {
-  outline: 3px solid var(--salmon);
-  border-color: var(--plum);
+.meno-city-pill::placeholder {
+  color: #87768c;
 }
 
-.loc-validate-btn {
-  border-radius: 0.95rem;
-  padding: 0.88rem 1.3rem;
-  white-space: nowrap;
+.meno-city-ok {
+  border: 0;
+  background: var(--lilac-bg);
+  color: var(--plum-deep);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.meno-city-ok:hover {
   background: var(--plum);
   color: #ffffff;
-  border-color: var(--plum);
 }
 
-.loc-validate-btn:hover {
-  background: var(--plum-deep);
-  color: #ffffff;
-}
-
-.loc-geo-btn {
+.meno-geo-pill {
   width: 100%;
-  border-radius: 0.95rem;
-  padding: 0.88rem 1.15rem;
-  gap: 0.5rem;
-  background: #ffffff;
-  color: var(--plum-deep);
-  border: 1.5px solid var(--plum);
+  border: 0;
+  border-radius: 999px;
+  background: #4e1d46;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.05rem;
   font-weight: 800;
+  padding: 1rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px rgba(78, 29, 70, 0.55);
+  transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
-.loc-geo-btn:hover {
-  background: var(--salmon-soft);
-  color: var(--plum-deep);
-  border-color: var(--plum);
+.meno-geo-pill:hover {
+  background: var(--plum-deep);
+  transform: translateY(-1px);
 }
 
-.loc-status {
-  margin: 0.75rem 0 0;
-  font-size: 0.88rem;
+.meno-sos-card__status {
+  margin: 0;
+  font-size: 0.85rem;
   line-height: 1.45;
-  color: var(--muted-foreground);
-}
-
-/* Bloc SOS Médecins & Pharmacie de garde */
-.sos-box {
-  margin-top: 1.45rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--border);
-}
-
-.sos-header p {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  margin-bottom: 0.9rem;
+  color: #6b5870;
+  max-width: 100%;
 }
 
 .sos-links,
@@ -695,7 +734,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   color: var(--muted-foreground);
 }
 
-/* Grandes cartes style « Ma Journée » aux teintes lilas & saumon Meno */
+/* Grandes cartes style « Ma Journée » aux couleurs Meno */
 .meno-hub-card {
   position: relative;
   overflow: hidden;
@@ -826,7 +865,34 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   color: var(--plum-deep);
 }
 
+.loc-bar-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.loc-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.82rem 1rem;
+  border-radius: 0.95rem;
+  border: 1.5px solid var(--input);
+  background: #ffffff;
+  color: var(--plum-deep);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.loc-input:focus {
+  outline: 3px solid var(--salmon);
+  border-color: var(--plum);
+}
+
 .loc-validate-btn--light {
+  border-radius: 0.95rem;
+  padding: 0.82rem 1.2rem;
+  white-space: nowrap;
   background: var(--plum);
   color: #ffffff;
   border-color: var(--plum);
@@ -838,6 +904,10 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 }
 
 .loc-geo-btn--light {
+  width: 100%;
+  border-radius: 0.95rem;
+  padding: 0.82rem 1.1rem;
+  gap: 0.5rem;
   background: #ffffff;
   color: var(--plum-deep);
   border-color: var(--plum);
@@ -849,6 +919,9 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 }
 
 .loc-status--light {
+  margin: 0.65rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
   color: var(--muted-foreground);
 }
 
