@@ -15,15 +15,50 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="meno-splash" id="splash" aria-hidden="true">
+  <div class="meno-splash" id="splash" role="status" aria-live="polite">
+    <div class="meno-splash__bg" aria-hidden="true"></div>
+    <div class="meno-splash__veil" aria-hidden="true"></div>
     <div class="meno-splash__inner">
       <img src="./logo-meno.png" alt="" class="meno-splash__mark" width="132" height="132" />
-      <div class="meno-splash__word">Respirez...</div>
-      <div class="meno-splash__bar"><span></span></div>
+      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
+      <p class="meno-splash__hint">Préparation de votre journée…</p>
     </div>
   </div>
   <noscript><style>.meno-splash{display:none}</style></noscript>
-  <script>setTimeout(function () { var el = document.getElementById("splash"); if (el) el.remove(); }, 2900);</script>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      if (!splash) return;
+      var startedAt = Date.now();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var minHold = reduced ? 700 : 2400;
+      var maxWait = 3200;
+
+      function hideSplash() {
+        if (!splash || splash.dataset.closing) return;
+        splash.dataset.closing = "1";
+        splash.classList.add("meno-splash--out");
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.remove();
+        }, 500);
+      }
+
+      var ready = Promise.race([
+        new Promise(function (resolve) {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, maxWait);
+        })
+      ]);
+
+      ready.then(function () {
+        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
+        setTimeout(hideSplash, remaining);
+      });
+    })();
+  </script>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <nav class="main-nav" aria-label="Navigation principale">
