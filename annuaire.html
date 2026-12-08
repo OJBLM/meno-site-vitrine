@@ -198,7 +198,7 @@
       </div>
     </section>
 
-    <!-- 3. Grande carte Trouver un psychologue + Mon soutien psy + Détresse mentale urgente -->
+    <!-- 3. Grande carte Trouver un psychologue -->
     <section class="meno-hub-card meno-hub-card--psy" aria-labelledby="hub-psy-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-psy" id="toggle-psy">
         <span class="meno-hub-top">
@@ -207,37 +207,48 @@
         </span>
         <span class="title-brute meno-hub-title" id="hub-psy-title">Trouver un psychologue</span>
         <span class="meno-hub-bottom">
-          <span class="meno-hub-sub">Mon soutien psy (Ameli), accompagnement psychologique &amp; numéros d'urgence en cas de détresse</span>
+          <span class="meno-hub-sub">Recherche Google / Maps, Mon soutien psy (Ameli) &amp; numéros d'urgence en cas de détresse</span>
           <span class="meno-hub-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
 
       <div class="meno-hub-panel" id="panel-psy" hidden>
-        <div class="coach-loc-box">
+        <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
           <label for="loc-psy-input" class="coach-loc-label">Localisation pour la recherche d'un soutien psychologique</label>
-          <div class="loc-bar-row">
-            <input id="loc-psy-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
-            <button type="button" class="btn loc-validate-btn loc-validate-btn--light" id="loc-psy-validate">✓ Valider</button>
+          <div class="meno-city-pill-row">
+            <input
+              id="loc-psy-input"
+              type="text"
+              class="meno-city-pill"
+              placeholder="Entrer la ville (ex. Rennes ou 35000)"
+              autocomplete="postal-code"
+            />
+            <button type="button" class="meno-city-ok" id="loc-psy-validate" aria-label="Valider la ville">
+              ✓
+            </button>
           </div>
-          <button type="button" class="btn loc-geo-btn loc-geo-btn--light" id="loc-psy-geo">
-            ◎ Me géolocaliser
+
+          <button type="button" class="meno-geo-pill" id="loc-psy-geo">
+            <span class="meno-geo-pill__icon" aria-hidden="true">◎</span>
+            <span>Me géolocaliser</span>
           </button>
-          <p class="loc-status loc-status--light" id="loc-psy-status" role="status" aria-live="polite">
+
+          <p class="meno-sos-card__status" id="loc-psy-status" role="status" aria-live="polite">
             Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.
           </p>
         </div>
 
         <div class="dir-links-grid">
-          <a id="link-mon-soutien-psy" href="https://mon-soutien-psy.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
-            <span><strong>Mon soutien psy — Annuaire officiel Ameli</strong><small id="sub-mon-soutien-psy">Rechercher un psychologue partenaire (séances remboursées)</small></span>
+          <a id="link-maps-psy" href="https://www.google.com/maps/search/psychologue" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+            <span><strong>Psychologues autour de ma ville (redirection Google / Maps)</strong><small id="sub-maps-psy">Ouvrir la recherche locale sur Google Maps</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-mon-soutien-psy" href="https://mon-soutien-psy.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Mon soutien psy — Annuaire officiel Ameli</strong><small id="sub-mon-soutien-psy">Rechercher un psychologue partenaire (si le lien est bloqué par votre navigateur, ouvrez-le depuis ameli.fr)</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
             <span><strong>Infos &amp; remboursement — Mon soutien psy (ameli.fr)</strong><small>Conditions, parcours et fonctionnement des séances prises en charge</small></span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-maps-psy" href="https://www.google.com/maps/search/psychologue" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span><strong>Psychologues autour de ma ville (Maps)</strong><small id="sub-maps-psy">Voir les cabinets à proximité</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -304,10 +315,36 @@
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a id="link-maps-douce" href="https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Recherche locale sur Google / Maps</span>
+            <span>Recherche locale sur Google / Maps (redirection Google)</span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
+
+        <div class="meno-sos-card__form" style="margin-top: 1rem; margin-bottom: 0.5rem;">
+          <label for="loc-douce-input" class="coach-loc-label">Localisation pour votre recherche de médecine douce</label>
+          <div class="meno-city-pill-row">
+            <input
+              id="loc-douce-input"
+              type="text"
+              class="meno-city-pill"
+              placeholder="Entrer la ville (ex. Rennes ou 35000)"
+              autocomplete="postal-code"
+            />
+            <button type="button" class="meno-city-ok" id="loc-douce-validate" aria-label="Valider la ville">
+              ✓
+            </button>
+          </div>
+
+          <button type="button" class="meno-geo-pill" id="loc-douce-geo">
+            <span class="meno-geo-pill__icon" aria-hidden="true">◎</span>
+            <span>Me géolocaliser</span>
+          </button>
+
+          <p class="meno-sos-card__status" id="loc-douce-status" role="status" aria-live="polite">
+            Oriente la redirection Google / Maps vers votre ville.
+          </p>
+        </div>
+
         <p class="dir-disclaimer">Les approches complémentaires accompagnent le confort et ne remplacent pas un suivi médical.</p>
       </div>
     </section>
@@ -321,37 +358,48 @@
         </span>
         <span class="title-brute meno-hub-title" id="hub-coach-title">Coach pratique douce</span>
         <span class="meno-hub-bottom">
-          <span class="meno-hub-sub">Yoga doux, remise en forme adaptée, rééducation &amp; mobilité</span>
+          <span class="meno-hub-sub">Yoga doux, remise en forme adaptée, rééducation &amp; mobilité (redirections Google / Maps)</span>
           <span class="meno-hub-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
 
       <div class="meno-hub-panel" id="panel-coach" hidden>
-        <div class="coach-loc-box">
+        <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
           <label for="loc-coach-input" class="coach-loc-label">Localisation pour votre pratique douce</label>
-          <div class="loc-bar-row">
-            <input id="loc-coach-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
-            <button type="button" class="btn loc-validate-btn loc-validate-btn--light" id="loc-coach-validate">✓ Valider</button>
+          <div class="meno-city-pill-row">
+            <input
+              id="loc-coach-input"
+              type="text"
+              class="meno-city-pill"
+              placeholder="Entrer la ville (ex. Rennes ou 35000)"
+              autocomplete="postal-code"
+            />
+            <button type="button" class="meno-city-ok" id="loc-coach-validate" aria-label="Valider la ville">
+              ✓
+            </button>
           </div>
-          <button type="button" class="btn loc-geo-btn loc-geo-btn--light" id="loc-coach-geo">
-            ◎ Me géolocaliser
+
+          <button type="button" class="meno-geo-pill" id="loc-coach-geo">
+            <span class="meno-geo-pill__icon" aria-hidden="true">◎</span>
+            <span>Me géolocaliser</span>
           </button>
-          <p class="loc-status loc-status--light" id="loc-coach-status" role="status" aria-live="polite">
-            Recherche locale de cours doux et d'accompagnement corporel adapté.
+
+          <p class="meno-sos-card__status" id="loc-coach-status" role="status" aria-live="polite">
+            Chaque bouton ouvre une recherche locale sur Google / Maps (redirection Google).
           </p>
         </div>
 
         <div class="dir-links-grid">
           <a id="link-coach-yoga" href="https://www.google.com/maps/search/cours+yoga+doux+yin+yoga" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
-            <span>Yoga doux / Yin yoga / Yoga adapté</span>
+            <span><strong>Yoga doux / Yin yoga / Yoga adapté</strong><small>Redirection Google / Maps</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a id="link-coach-fitness" href="https://www.google.com/maps/search/remise+en+forme+douce+pilates+adapte" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
-            <span>Remise en forme douce / Pilates adapté</span>
+            <span><strong>Remise en forme douce / Pilates adapté</strong><small>Redirection Google / Maps</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a id="link-coach-reeduc" href="https://www.google.com/maps/search/reeducation+kinesitherapie+douce" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
-            <span>Rééducation / Kinésithérapie &amp; mobilité</span>
+            <span><strong>Rééducation / Kinésithérapie &amp; mobilité</strong><small>Redirection Google / Maps</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -378,24 +426,35 @@
       var psyValidate = document.getElementById("loc-psy-validate");
       var psyGeo = document.getElementById("loc-psy-geo");
       var psyStatus = document.getElementById("loc-psy-status");
-      var psyRow = psyInput ? psyInput.closest(".loc-bar-row") : null;
+      var psyRow = psyInput ? psyInput.closest(".meno-city-pill-row") : null;
+
+      var douceInput = document.getElementById("loc-douce-input");
+      var douceValidate = document.getElementById("loc-douce-validate");
+      var douceGeo = document.getElementById("loc-douce-geo");
+      var douceStatus = document.getElementById("loc-douce-status");
+      var douceRow = douceInput ? douceInput.closest(".meno-city-pill-row") : null;
 
       var coachInput = document.getElementById("loc-coach-input");
       var coachValidate = document.getElementById("loc-coach-validate");
       var coachGeo = document.getElementById("loc-coach-geo");
       var coachStatus = document.getElementById("loc-coach-status");
-      var coachRow = coachInput ? coachInput.closest(".loc-bar-row") : null;
+      var coachRow = coachInput ? coachInput.closest(".meno-city-pill-row") : null;
 
-      function setRowState(rowEl, geoBtn, state) {
-        if (rowEl) {
+      var allRows = [mainRow, psyRow, douceRow, coachRow];
+      var allGeos = [mainGeo, psyGeo, douceGeo, coachGeo];
+
+      function setAllState(state) {
+        allRows.forEach(function (rowEl) {
+          if (!rowEl) return;
           rowEl.classList.remove("is-loading", "is-validated");
           if (state === "loading") rowEl.classList.add("is-loading");
           if (state === "validated") rowEl.classList.add("is-validated");
-        }
-        if (geoBtn) {
+        });
+        allGeos.forEach(function (geoBtn) {
+          if (!geoBtn) return;
           geoBtn.classList.toggle("is-loading", state === "loading");
           geoBtn.disabled = state === "loading";
-        }
+        });
       }
 
       function updateSearchLinks(rawCity) {
@@ -406,9 +465,9 @@
         var mapsPharmacies = document.getElementById("link-maps-pharmacies");
         var subMapsPharmacies = document.getElementById("sub-maps-pharmacies");
 
-        var subMonSoutienPsy = document.getElementById("sub-mon-soutien-psy");
         var mapsPsy = document.getElementById("link-maps-psy");
         var subMapsPsy = document.getElementById("sub-maps-psy");
+        var subMonSoutienPsy = document.getElementById("sub-mon-soutien-psy");
 
         var mapsMed = document.getElementById("link-maps-med");
         var mapsDouce = document.getElementById("link-maps-douce");
@@ -423,9 +482,9 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/" + encodeURIComponent("pharmacie " + city);
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps autour de " + city;
 
-          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire autour de " + city + " (Mon soutien psy)";
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/" + encodeURIComponent("psychologue " + city);
           if (subMapsPsy) subMapsPsy.textContent = "Voir les psychologues sur Maps autour de " + city;
+          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire autour de " + city + " (Mon soutien psy)";
 
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin generaliste " + city);
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecine douce osteopathe " + city);
@@ -439,9 +498,9 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/pharmacie";
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps";
 
-          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire (séances remboursées)";
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/psychologue";
-          if (subMapsPsy) subMapsPsy.textContent = "Voir les cabinets à proximité";
+          if (subMapsPsy) subMapsPsy.textContent = "Ouvrir la recherche locale sur Google Maps";
+          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire (si le lien est bloqué par votre navigateur, ouvrez-le depuis ameli.fr)";
 
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture";
@@ -455,37 +514,33 @@
         var clean = (val || "").trim();
         if (mainInput) mainInput.value = clean;
         if (psyInput) psyInput.value = clean;
+        if (douceInput) douceInput.value = clean;
         if (coachInput) coachInput.value = clean;
         updateSearchLinks(clean);
 
         if (clean) {
-          setRowState(mainRow, mainGeo, "validated");
-          setRowState(psyRow, psyGeo, "validated");
-          setRowState(coachRow, coachGeo, "validated");
+          setAllState("validated");
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
           if (psyStatus) psyStatus.textContent = "Recherche Mon soutien psy / psychologue autour de : " + clean + ".";
-          if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + ".";
+          if (douceStatus) douceStatus.textContent = "Recherche médecine douce autour de : " + clean + " (redirection Google / Maps).";
+          if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + " (redirection Google / Maps).";
         } else {
-          setRowState(mainRow, mainGeo, "idle");
-          setRowState(psyRow, psyGeo, "idle");
-          setRowState(coachRow, coachGeo, "idle");
+          setAllState("idle");
           if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
           if (psyStatus) psyStatus.textContent = "Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.";
-          if (coachStatus) coachStatus.textContent = "Recherche locale de cours doux et d'accompagnement corporel adapté.";
+          if (douceStatus) douceStatus.textContent = "Oriente la redirection Google / Maps vers votre ville.";
+          if (coachStatus) coachStatus.textContent = "Chaque bouton ouvre une recherche locale sur Google / Maps (redirection Google).";
         }
       }
 
-      function geolocate(targetStatusEl, source) {
-        var activeRow = source === "psy" ? psyRow : (source === "coach" ? coachRow : mainRow);
-        var activeGeo = source === "psy" ? psyGeo : (source === "coach" ? coachGeo : mainGeo);
-
+      function geolocate(targetStatusEl) {
         if (!navigator.geolocation) {
-          setRowState(activeRow, activeGeo, "idle");
+          setAllState("idle");
           if (targetStatusEl) targetStatusEl.textContent = "La géolocalisation n'est pas disponible sur cet appareil. Vous pouvez saisir votre ville.";
           return;
         }
 
-        setRowState(activeRow, activeGeo, "loading");
+        setAllState("loading");
         if (targetStatusEl) targetStatusEl.textContent = "Recherche de votre ville approximative en cours…";
 
         navigator.geolocation.getCurrentPosition(
@@ -503,56 +558,42 @@
                 }
               })
               .catch(function () {
-                setRowState(activeRow, activeGeo, "idle");
+                setAllState("idle");
                 if (targetStatusEl) targetStatusEl.textContent = "Position détectée, mais la ville n'a pas pu être identifiée. Vous pouvez la saisir à la main.";
               });
           },
           function () {
-            setRowState(activeRow, activeGeo, "idle");
+            setAllState("idle");
             if (targetStatusEl) targetStatusEl.textContent = "Géolocalisation refusée ou indisponible. Vous pouvez saisir votre ville ou code postal.";
           },
           { timeout: 8000 }
         );
       }
 
-      if (mainInput) {
-        mainInput.addEventListener("input", function () {
-          if (!mainInput.value.trim()) {
-            setRowState(mainRow, mainGeo, "idle");
-            updateSearchLinks("");
+      [
+        { input: mainInput, validate: mainValidate, geo: mainGeo, status: mainStatus },
+        { input: psyInput, validate: psyValidate, geo: psyGeo, status: psyStatus },
+        { input: douceInput, validate: douceValidate, geo: douceGeo, status: douceStatus },
+        { input: coachInput, validate: coachValidate, geo: coachGeo, status: coachStatus }
+      ].forEach(function (group) {
+        if (group.input) {
+          group.input.addEventListener("input", function () {
+            if (!group.input.value.trim()) {
+              setAllState("idle");
+              updateSearchLinks("");
+            }
+          });
+          if (group.validate) {
+            group.validate.addEventListener("click", function () { applyCity(group.input.value); });
           }
-        });
-      }
-
-      if (mainValidate && mainInput) {
-        mainValidate.addEventListener("click", function () { applyCity(mainInput.value); });
-        mainInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); applyCity(mainInput.value); }
-        });
-      }
-      if (mainGeo) {
-        mainGeo.addEventListener("click", function () { geolocate(mainStatus, "main"); });
-      }
-
-      if (psyValidate && psyInput) {
-        psyValidate.addEventListener("click", function () { applyCity(psyInput.value); });
-        psyInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); applyCity(psyInput.value); }
-        });
-      }
-      if (psyGeo) {
-        psyGeo.addEventListener("click", function () { geolocate(psyStatus, "psy"); });
-      }
-
-      if (coachValidate && coachInput) {
-        coachValidate.addEventListener("click", function () { applyCity(coachInput.value); });
-        coachInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); applyCity(coachInput.value); }
-        });
-      }
-      if (coachGeo) {
-        coachGeo.addEventListener("click", function () { geolocate(coachStatus, "coach"); });
-      }
+          group.input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); applyCity(group.input.value); }
+          });
+        }
+        if (group.geo) {
+          group.geo.addEventListener("click", function () { geolocate(group.status); });
+        }
+      });
 
       var triggers = document.querySelectorAll(".meno-hub-trigger");
       triggers.forEach(function (btn) {
