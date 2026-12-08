@@ -275,11 +275,25 @@
       var mainValidate = document.getElementById("loc-main-validate");
       var mainGeo = document.getElementById("loc-main-geo");
       var mainStatus = document.getElementById("loc-main-status");
+      var mainRow = mainInput ? mainInput.closest(".meno-city-pill-row") : null;
 
       var coachInput = document.getElementById("loc-coach-input");
       var coachValidate = document.getElementById("loc-coach-validate");
       var coachGeo = document.getElementById("loc-coach-geo");
       var coachStatus = document.getElementById("loc-coach-status");
+      var coachRow = coachInput ? coachInput.closest(".loc-bar-row") : null;
+
+      function setRowState(rowEl, geoBtn, state) {
+        if (rowEl) {
+          rowEl.classList.remove("is-loading", "is-validated");
+          if (state === "loading") rowEl.classList.add("is-loading");
+          if (state === "validated") rowEl.classList.add("is-validated");
+        }
+        if (geoBtn) {
+          geoBtn.classList.toggle("is-loading", state === "loading");
+          geoBtn.disabled = state === "loading";
+        }
+      }
 
       function updateSearchLinks(rawCity) {
         var city = (rawCity || "").trim();
@@ -308,27 +322,37 @@
         }
       }
 
-      function applyCity(val, source) {
+      function applyCity(val) {
         var clean = (val || "").trim();
-        if (mainInput && mainInput.value !== clean && source !== "main") mainInput.value = clean;
-        if (coachInput && coachInput.value !== clean && source !== "coach") coachInput.value = clean;
+        if (mainInput) mainInput.value = clean;
+        if (coachInput) coachInput.value = clean;
         updateSearchLinks(clean);
 
         if (clean) {
+          setRowState(mainRow, mainGeo, "validated");
+          setRowState(coachRow, coachGeo, "validated");
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
           if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + ".";
         } else {
+          setRowState(mainRow, mainGeo, "idle");
+          setRowState(coachRow, coachGeo, "idle");
           if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
           if (coachStatus) coachStatus.textContent = "Recherche locale de cours doux et d'accompagnement corporel adapté.";
         }
       }
 
       function geolocate(targetStatusEl, source) {
+        var activeRow = source === "coach" ? coachRow : mainRow;
+        var activeGeo = source === "coach" ? coachGeo : mainGeo;
+
         if (!navigator.geolocation) {
+          setRowState(activeRow, activeGeo, "idle");
           if (targetStatusEl) targetStatusEl.textContent = "La géolocalisation n'est pas disponible sur cet appareil. Vous pouvez saisir votre ville.";
           return;
         }
-        if (targetStatusEl) targetStatusEl.textContent = "Recherche de votre ville approximative…";
+
+        setRowState(activeRow, activeGeo, "loading");
+        if (targetStatusEl) targetStatusEl.textContent = "Recherche de votre ville approximative en cours…";
 
         navigator.geolocation.getCurrentPosition(
           function (pos) {
@@ -339,26 +363,36 @@
               .then(function (list) {
                 if (Array.isArray(list) && list.length > 0) {
                   var cp = (list[0].codesPostaux && list[0].codesPostaux[0]) ? " (" + list[0].codesPostaux[0] + ")" : "";
-                  applyCity(list[0].nom + cp, source);
+                  applyCity(list[0].nom + cp);
                 } else {
-                  applyCity(lat.toFixed(2) + ", " + lon.toFixed(2), source);
+                  applyCity(lat.toFixed(2) + ", " + lon.toFixed(2));
                 }
               })
               .catch(function () {
+                setRowState(activeRow, activeGeo, "idle");
                 if (targetStatusEl) targetStatusEl.textContent = "Position détectée, mais la ville n'a pas pu être identifiée. Vous pouvez la saisir à la main.";
               });
           },
           function () {
+            setRowState(activeRow, activeGeo, "idle");
             if (targetStatusEl) targetStatusEl.textContent = "Géolocalisation refusée ou indisponible. Vous pouvez saisir votre ville ou code postal.";
           },
           { timeout: 8000 }
         );
       }
 
+      if (mainInput) {
+        mainInput.addEventListener("input", function () {
+          if (!mainInput.value.trim()) {
+            setRowState(mainRow, mainGeo, "idle");
+          }
+        });
+      }
+
       if (mainValidate && mainInput) {
-        mainValidate.addEventListener("click", function () { applyCity(mainInput.value, "main"); });
+        mainValidate.addEventListener("click", function () { applyCity(mainInput.value); });
         mainInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); applyCity(mainInput.value, "main"); }
+          if (e.key === "Enter") { e.preventDefault(); applyCity(mainInput.value); }
         });
       }
       if (mainGeo) {
@@ -366,9 +400,9 @@
       }
 
       if (coachValidate && coachInput) {
-        coachValidate.addEventListener("click", function () { applyCity(coachInput.value, "coach"); });
+        coachValidate.addEventListener("click", function () { applyCity(coachInput.value); });
         coachInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); applyCity(coachInput.value, "coach"); }
+          if (e.key === "Enter") { e.preventDefault(); applyCity(coachInput.value); }
         });
       }
       if (coachGeo) {
