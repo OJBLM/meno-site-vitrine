@@ -85,45 +85,55 @@
   </header>
 
   <main class="container annuaire-page" id="contenu">
-    <!-- 1. Localisation + Me géolocaliser + SOS Médecins & Pharmacie de garde -->
-    <section class="card annuaire-top-card" aria-labelledby="titre-localisation">
-      <h2 id="titre-localisation">Votre localisation &amp; urgences du quotidien</h2>
-      <p class="annuaire-lead">Saisissez une ville ou un code postal, ou utilisez votre position approximative pour orienter vos recherches.</p>
-
-      <div class="loc-bar-row">
-        <label for="loc-main-input" class="sr-only">Ville ou code postal</label>
-        <input id="loc-main-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
-        <button type="button" class="btn loc-validate-btn" id="loc-main-validate">✓ Valider</button>
+    <!-- 1. Carte style "Conseils personnalisés" : SOS Médecin et Pharmacie de garde + localisation -->
+    <section class="meno-sos-card" aria-labelledby="titre-localisation">
+      <div class="meno-sos-card__head">
+        <span class="meno-sos-card__icon" aria-hidden="true">◎</span>
+        <h2 id="titre-localisation" class="meno-sos-card__title">SOS Médecin et Pharmacie de garde</h2>
       </div>
 
-      <button type="button" class="btn btn-secondary loc-geo-btn" id="loc-main-geo">
-        ◎ Me géolocaliser
-      </button>
-
-      <p class="loc-status" id="loc-main-status" role="status" aria-live="polite">
-        La ville et la localisation ne sont pas enregistrées par Meno mon cycle. La géolocalisation reste facultative.
+      <p class="meno-sos-card__desc">
+        Besoin d'un conseil médical, d'une visite ou d'une pharmacie de garde ? Indiquez votre ville ou utilisez la géolocalisation pour orienter vos recherches selon les horaires et votre secteur.
       </p>
 
-      <div class="sos-box" aria-labelledby="titre-sos">
-        <div class="sos-header">
-          <h3 id="titre-sos">SOS Médecins &amp; Pharmacie de garde</h3>
-          <p>Conseil médical, visite ou pharmacie de garde selon les horaires et votre secteur.</p>
+      <div class="meno-sos-card__form">
+        <label for="loc-main-input" class="sr-only">Entrer la ville ou le code postal</label>
+        <div class="meno-city-pill-row">
+          <input
+            id="loc-main-input"
+            type="text"
+            class="meno-city-pill"
+            placeholder="Entrer la ville (ex. Rennes ou 35000)"
+            autocomplete="postal-code"
+          />
+          <button type="button" class="meno-city-ok" id="loc-main-validate" aria-label="Valider la ville">
+            ✓
+          </button>
         </div>
 
-        <div class="sos-links">
-          <a id="link-sos-medecins" href="https://www.sosmedecins.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Annuaire SOS Médecins</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-pharmacie-garde" href="https://www.3237.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Résogardes — Pharmacies de garde (3237)</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-maps-sos" href="https://www.google.com/maps/search/SOS+medecin+pharmacie+de+garde" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--subtle">
-            <span>Voir sur Maps autour de ma ville</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <button type="button" class="meno-geo-pill" id="loc-main-geo">
+          <span class="meno-geo-pill__icon" aria-hidden="true">◎</span>
+          <span>Me géolocaliser</span>
+        </button>
+
+        <p class="meno-sos-card__status" id="loc-main-status" role="status" aria-live="polite">
+          La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.
+        </p>
+      </div>
+
+      <div class="sos-links">
+        <a id="link-sos-medecins" href="https://www.sosmedecins.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+          <span>Annuaire SOS Médecins</span>
+          <span class="dir-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a id="link-pharmacie-garde" href="https://www.3237.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+          <span>Résogardes — Pharmacies de garde (3237)</span>
+          <span class="dir-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a id="link-maps-sos" href="https://www.google.com/maps/search/SOS+medecin+pharmacie+de+garde" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--subtle">
+          <span>Voir sur Maps autour de ma ville</span>
+          <span class="dir-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
@@ -273,7 +283,6 @@
 
       function updateSearchLinks(rawCity) {
         var city = (rawCity || "").trim();
-        var qCity = encodeURIComponent(city);
 
         var mapsSos = document.getElementById("link-maps-sos");
         var mapsMed = document.getElementById("link-maps-med");
@@ -309,7 +318,7 @@
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
           if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + ".";
         } else {
-          if (mainStatus) mainStatus.textContent = "La ville et la localisation ne sont pas enregistrées par Meno mon cycle. La géolocalisation reste facultative.";
+          if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
           if (coachStatus) coachStatus.textContent = "Recherche locale de cours doux et d'accompagnement corporel adapté.";
         }
       }
