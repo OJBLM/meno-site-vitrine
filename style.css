@@ -517,3 +517,331 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   font-weight: 800;
   line-height: 1.15;
 }
+/* ===== Page Annuaire : localisation, SOS & grandes cartes d'action ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.annuaire-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.annuaire-top-card {
+  margin-bottom: 0;
+}
+
+.annuaire-lead {
+  color: var(--muted-foreground);
+  margin-bottom: 1.1rem;
+}
+
+.loc-bar-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.loc-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1.05rem;
+  border-radius: 1rem;
+  border: 1.5px solid var(--input);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.loc-input:focus {
+  outline: 3px solid var(--salmon);
+  border-color: var(--plum);
+}
+
+.loc-validate-btn {
+  border-radius: 1rem;
+  padding: 0.85rem 1.25rem;
+  white-space: nowrap;
+}
+
+.loc-geo-btn {
+  width: 100%;
+  border-radius: 1rem;
+  padding: 0.85rem 1.1rem;
+  gap: 0.5rem;
+}
+
+.loc-status {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+}
+
+.sos-box {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.sos-header p {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.sos-links,
+.dir-links-grid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.dir-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 1.1rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  color: var(--plum-deep);
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.dir-link-btn:hover {
+  transform: translateY(-1px);
+  background: var(--lilac-bg);
+  border-color: var(--lilac-deep);
+  color: var(--plum-deep);
+}
+
+.dir-link-btn span {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+}
+
+.dir-link-btn small {
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--muted-foreground);
+}
+
+.dir-link-btn--priority {
+  background: #fdfbff;
+  border: 2px solid var(--plum);
+  box-shadow: 0 8px 20px -14px rgba(44, 19, 40, 0.35);
+}
+
+.dir-link-btn--subtle {
+  background: var(--lilac-bg);
+}
+
+.dir-arrow {
+  font-size: 1.15rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.dir-disclaimer {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+/* Grandes cartes style « Ma Journée » */
+.meno-hub-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meno-hub-card::after {
+  content: "";
+  position: absolute;
+  right: -3.5rem;
+  bottom: -4.5rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 999px;
+  border: 22px solid currentColor;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.meno-hub-card--lilac {
+  background: linear-gradient(145deg, #dcd0ef 0%, #e9dff8 100%);
+  color: var(--plum-deep);
+  border: 1.5px solid #c7b4e6;
+}
+
+.meno-hub-card--salmon {
+  background: linear-gradient(145deg, #fbd8c8 0%, #f5b99e 100%);
+  color: var(--plum-deep);
+  border: 1.5px solid #ec9f7f;
+}
+
+.meno-hub-card--plum {
+  background: linear-gradient(145deg, #5a1e4a 0%, #7c58b8 100%);
+  color: #ffffff;
+  border: 1.5px solid #49163c;
+}
+
+.meno-hub-trigger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 1.65rem 1.75rem 1.6rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.meno-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.meno-hub-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.meno-hub-badge {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.meno-hub-card--plum .meno-hub-badge {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.meno-hub-title {
+  display: block;
+  color: inherit !important;
+  font-size: clamp(2.1rem, 5.2vw, 3.35rem) !important;
+  max-width: 14ch;
+}
+
+.meno-hub-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.meno-hub-sub {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  max-width: 34rem;
+  opacity: 0.92;
+}
+
+.meno-hub-arrow {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.meno-hub-panel {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.75rem 1.75rem;
+}
+
+.coach-loc-box {
+  padding: 1.1rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  margin-bottom: 1rem;
+}
+
+.coach-loc-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  color: #ffffff;
+}
+
+.loc-validate-btn--light {
+  background: var(--salmon);
+  color: var(--plum-deep);
+  border-color: var(--salmon);
+}
+
+.loc-validate-btn--light:hover {
+  background: var(--salmon-soft);
+  color: var(--plum-deep);
+}
+
+.loc-geo-btn--light {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.loc-geo-btn--light:hover {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.loc-status--light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dir-link-btn--on-dark {
+  background: rgba(253, 251, 255, 0.96);
+  color: var(--plum-deep);
+  border-color: transparent;
+}
+
+.dir-link-btn--on-dark:hover {
+  background: #ffffff;
+  color: var(--plum-deep);
+}
+
+@media (max-width: 600px) {
+  .loc-bar-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meno-hub-trigger,
+  .meno-hub-panel {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
