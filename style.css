@@ -283,7 +283,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 .page-hero.has-photo h1.title-brute { font-size: clamp(2.5rem, 6vw, 4.2rem); max-width: 14ch; }
 .page-hero.has-photo p { color: rgba(255, 255, 255, 0.94); max-width: 38rem; margin: 0; }
 
-/* ===== Écran de chargement (calqué sur l'application + photo de fond) ===== */
+/* ===== Écran de chargement ===== */
 .meno-splash {
   position: fixed;
   inset: 0;
@@ -517,7 +517,8 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   font-weight: 800;
   line-height: 1.15;
 }
-/* ===== Page Annuaire : localisation, SOS & grandes cartes d'action ===== */
+
+/* ===== Page Annuaire : géolocalisation claire, SOS & grandes cartes Meno ===== */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -537,16 +538,26 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 
 .annuaire-top-card {
   margin-bottom: 0;
+  background: var(--card);
+  border: 1.5px solid var(--border);
 }
 
 .annuaire-lead {
   color: var(--muted-foreground);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* Encadré géolocalisation très clair */
+.loc-card-box {
+  background: var(--lilac-bg);
+  border: 1.5px solid #c9b7e6;
+  border-radius: 1.4rem;
+  padding: 1.2rem;
 }
 
 .loc-bar-row {
   display: flex;
-  gap: 0.65rem;
+  gap: 0.7rem;
   align-items: center;
   margin-bottom: 0.75rem;
 }
@@ -554,13 +565,17 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 .loc-input {
   flex: 1;
   min-width: 0;
-  padding: 0.85rem 1.05rem;
-  border-radius: 1rem;
+  padding: 0.88rem 1.05rem;
+  border-radius: 0.95rem;
   border: 1.5px solid var(--input);
-  background: var(--card);
-  color: var(--foreground);
+  background: #ffffff;
+  color: var(--plum-deep);
   font: inherit;
   font-size: 1rem;
+}
+
+.loc-input::placeholder {
+  color: #7c6780;
 }
 
 .loc-input:focus {
@@ -569,26 +584,46 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 }
 
 .loc-validate-btn {
-  border-radius: 1rem;
-  padding: 0.85rem 1.25rem;
+  border-radius: 0.95rem;
+  padding: 0.88rem 1.3rem;
   white-space: nowrap;
+  background: var(--plum);
+  color: #ffffff;
+  border-color: var(--plum);
+}
+
+.loc-validate-btn:hover {
+  background: var(--plum-deep);
+  color: #ffffff;
 }
 
 .loc-geo-btn {
   width: 100%;
-  border-radius: 1rem;
-  padding: 0.85rem 1.1rem;
+  border-radius: 0.95rem;
+  padding: 0.88rem 1.15rem;
   gap: 0.5rem;
+  background: #ffffff;
+  color: var(--plum-deep);
+  border: 1.5px solid var(--plum);
+  font-weight: 800;
+}
+
+.loc-geo-btn:hover {
+  background: var(--salmon-soft);
+  color: var(--plum-deep);
+  border-color: var(--plum);
 }
 
 .loc-status {
   margin: 0.75rem 0 0;
   font-size: 0.88rem;
+  line-height: 1.45;
   color: var(--muted-foreground);
 }
 
+/* Bloc SOS Médecins & Pharmacie de garde */
 .sos-box {
-  margin-top: 1.5rem;
+  margin-top: 1.45rem;
   padding-top: 1.35rem;
   border-top: 1px solid var(--border);
 }
@@ -612,7 +647,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   gap: 0.85rem;
   padding: 0.95rem 1.15rem;
   border-radius: 1.1rem;
-  background: var(--card);
+  background: #ffffff;
   border: 1.5px solid var(--border);
   color: var(--plum-deep);
   text-decoration: none;
@@ -623,7 +658,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 .dir-link-btn:hover {
   transform: translateY(-1px);
   background: var(--lilac-bg);
-  border-color: var(--lilac-deep);
+  border-color: var(--plum);
   color: var(--plum-deep);
 }
 
@@ -640,9 +675,8 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 }
 
 .dir-link-btn--priority {
-  background: #fdfbff;
+  background: #ffffff;
   border: 2px solid var(--plum);
-  box-shadow: 0 8px 20px -14px rgba(44, 19, 40, 0.35);
 }
 
 .dir-link-btn--subtle {
@@ -661,13 +695,13 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   color: var(--muted-foreground);
 }
 
-/* Grandes cartes style « Ma Journée » */
+/* Grandes cartes style « Ma Journée » aux teintes lilas & saumon Meno */
 .meno-hub-card {
   position: relative;
   overflow: hidden;
   border-radius: 2rem;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: var(--plum-deep);
 }
 
 .meno-hub-card::after {
@@ -679,26 +713,23 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   height: 15rem;
   border-radius: 999px;
   border: 22px solid currentColor;
-  opacity: 0.1;
+  opacity: 0.07;
   pointer-events: none;
 }
 
 .meno-hub-card--lilac {
-  background: linear-gradient(145deg, #dcd0ef 0%, #e9dff8 100%);
-  color: var(--plum-deep);
-  border: 1.5px solid #c7b4e6;
+  background: #e6dcf6;
+  border: 1.5px solid #cbb9ea;
 }
 
 .meno-hub-card--salmon {
-  background: linear-gradient(145deg, #fbd8c8 0%, #f5b99e 100%);
-  color: var(--plum-deep);
-  border: 1.5px solid #ec9f7f;
+  background: #fbd8c8;
+  border: 1.5px solid #f0b89f;
 }
 
 .meno-hub-card--plum {
-  background: linear-gradient(145deg, #5a1e4a 0%, #7c58b8 100%);
-  color: #ffffff;
-  border: 1.5px solid #49163c;
+  background: #d8c8f2;
+  border: 1.5px solid #9a7bc9;
 }
 
 .meno-hub-trigger {
@@ -707,7 +738,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   width: 100%;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--plum-deep);
   text-align: left;
   padding: 1.65rem 1.75rem 1.6rem;
   cursor: pointer;
@@ -727,7 +758,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  opacity: 0.82;
+  color: var(--plum);
 }
 
 .meno-hub-badge {
@@ -737,17 +768,14 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   display: grid;
   place-items: center;
   font-size: 1.25rem;
-  background: rgba(255, 255, 255, 0.45);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(44, 19, 40, 0.08);
   flex-shrink: 0;
-}
-
-.meno-hub-card--plum .meno-hub-badge {
-  background: rgba(255, 255, 255, 0.18);
 }
 
 .meno-hub-title {
   display: block;
-  color: inherit !important;
+  color: var(--plum-deep) !important;
   font-size: clamp(2.1rem, 5.2vw, 3.35rem) !important;
   max-width: 14ch;
 }
@@ -765,13 +793,14 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   font-weight: 700;
   line-height: 1.4;
   max-width: 34rem;
-  opacity: 0.92;
+  color: var(--muted-foreground);
 }
 
 .meno-hub-arrow {
   font-size: 1.6rem;
   font-weight: 900;
   line-height: 1;
+  color: var(--plum-deep);
   flex-shrink: 0;
 }
 
@@ -782,10 +811,10 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 }
 
 .coach-loc-box {
-  padding: 1.1rem;
+  padding: 1.15rem;
   border-radius: 1.35rem;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(90, 30, 74, 0.22);
   margin-bottom: 1rem;
 }
 
@@ -793,44 +822,45 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   display: block;
   font-weight: 800;
   font-size: 0.95rem;
-  margin-bottom: 0.6rem;
-  color: #ffffff;
+  margin-bottom: 0.65rem;
+  color: var(--plum-deep);
 }
 
 .loc-validate-btn--light {
-  background: var(--salmon);
-  color: var(--plum-deep);
-  border-color: var(--salmon);
+  background: var(--plum);
+  color: #ffffff;
+  border-color: var(--plum);
 }
 
 .loc-validate-btn--light:hover {
+  background: var(--plum-deep);
+  color: #ffffff;
+}
+
+.loc-geo-btn--light {
+  background: #ffffff;
+  color: var(--plum-deep);
+  border-color: var(--plum);
+}
+
+.loc-geo-btn--light:hover {
   background: var(--salmon-soft);
   color: var(--plum-deep);
 }
 
-.loc-geo-btn--light {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.65);
-}
-
-.loc-geo-btn--light:hover {
-  background: rgba(255, 255, 255, 0.26);
-  color: #ffffff;
-}
-
 .loc-status--light {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--muted-foreground);
 }
 
 .dir-link-btn--on-dark {
-  background: rgba(253, 251, 255, 0.96);
+  background: #ffffff;
   color: var(--plum-deep);
-  border-color: transparent;
+  border: 1.5px solid rgba(90, 30, 74, 0.2);
 }
 
 .dir-link-btn--on-dark:hover {
-  background: #ffffff;
+  background: var(--lilac-bg);
+  border-color: var(--plum);
   color: var(--plum-deep);
 }
 
