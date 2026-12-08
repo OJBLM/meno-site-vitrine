@@ -574,6 +574,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   border: 22px solid currentColor; opacity: 0.07; pointer-events: none;
 }
 .meno-hub-card--lilac { background: linear-gradient(155deg, #e7dcf8 0%, #f3ecfc 100%); border: 1.5px solid #cbb9ea; }
+.meno-hub-card--psy { background: linear-gradient(155deg, #efe5fb 0%, #f9e8e2 100%); border: 1.5px solid #d4bfe9; }
 .meno-hub-card--salmon { background: linear-gradient(155deg, #fbd8c8 0%, #fde8de 100%); border: 1.5px solid #f0b89f; }
 .meno-hub-card--plum { background: linear-gradient(155deg, #f1e6fa 0%, #f8f2fd 100%); border: 1.5px solid #d5c1ee; }
 
@@ -593,6 +594,57 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 .meno-hub-sub { font-size: 1rem; font-weight: 700; line-height: 1.4; max-width: 34rem; color: var(--muted-foreground); }
 .meno-hub-arrow { font-size: 1.6rem; font-weight: 900; line-height: 1; color: var(--plum-deep); flex-shrink: 0; }
 .meno-hub-panel { position: relative; z-index: 1; padding: 0 1.75rem 1.75rem; }
+
+.medecin-traitant-box {
+  padding: 1.15rem 1.25rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(78, 26, 90, 0.22);
+}
+
+.medecin-traitant-box h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--plum-deep);
+}
+
+.medecin-traitant-box p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 100%;
+}
+
+.psy-urgent-box {
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(78, 26, 90, 0.25);
+}
+
+.psy-urgent-box h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--plum-deep);
+}
+
+.psy-urgent-box p {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 100%;
+}
+
+.psy-hotline-btn {
+  text-decoration: none;
+}
 
 .coach-loc-box {
   padding: 1.15rem; border-radius: 1.35rem;
