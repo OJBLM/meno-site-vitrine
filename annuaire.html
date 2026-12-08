@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Annuaire des praticiens & soutiens — Meno mon cycle</title>
-  <meta name="description" content="Annuaire en construction des praticiens et soutiens de la démarche Meno mon cycle." />
+  <meta name="description" content="Trouver un médecin ou médecin traitant via Ameli, SOS Médecins et pharmacies de garde, un spécialiste de médecine douce ou un coach de pratique douce." />
   <meta name="theme-color" content="#efe9f8" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
   <link rel="alternate icon" href="./favicon.png?v=2" />
@@ -68,15 +68,187 @@
       <span>Meno mon cycle</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <ul class="nav-links" id="nav-links"><li><a href="mon-histoire.html">Mon histoire</a></li><li><a href="application.html">L'application</a></li><li><a href="livre-blanc.html">Tout savoir</a></li><li><a href="blog.html">Blog</a></li><li><a href="marketplace.html">Marketplace</a></li><li><a href="annuaire.html" aria-current="page">Annuaire</a></li><li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li></ul>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="mon-histoire.html">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
+      <li><a href="livre-blanc.html">Tout savoir</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="annuaire.html" aria-current="page">Annuaire</a></li>
+      <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
+    </ul>
   </nav>
 
-  <header class="page-hero has-photo" style="--hero-img: url('./annuaire_photo.avif');"><h1 class="title-brute">Annuaire des praticiens &amp; soutiens</h1><p>Un annuaire en construction.</p></header>
+  <header class="page-hero has-photo" style="--hero-img: url('./annuaire_photo.avif');">
+    <h1 class="title-brute">Annuaire des praticiens &amp; soutiens</h1>
+    <p>Des repères simples et accessibles pour trouver un médecin, une médecine douce ou un mouvement adapté à votre rythme.</p>
+  </header>
 
-  <main class="container" id="contenu">
-    <section class="card">
-      <p>Un annuaire en construction pour réunir les praticiens, professionnels et personnes qui soutiennent la démarche Meno mon cycle.</p>
-      <div class="links-row"><a href="#voir-annuaire" class="btn">Consulter l'annuaire</a><a href="#soutenir-ou-apparaitre" class="btn btn-secondary">Rejoindre ou soutenir</a></div>
+  <main class="container annuaire-page" id="contenu">
+    <!-- 1. Localisation + Me géolocaliser + SOS Médecins & Pharmacie de garde -->
+    <section class="card annuaire-top-card" aria-labelledby="titre-localisation">
+      <h2 id="titre-localisation">Votre localisation &amp; urgences du quotidien</h2>
+      <p class="annuaire-lead">Saisissez une ville ou un code postal, ou utilisez votre position approximative pour orienter vos recherches.</p>
+
+      <div class="loc-bar-row">
+        <label for="loc-main-input" class="sr-only">Ville ou code postal</label>
+        <input id="loc-main-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
+        <button type="button" class="btn loc-validate-btn" id="loc-main-validate">✓ Valider</button>
+      </div>
+
+      <button type="button" class="btn btn-secondary loc-geo-btn" id="loc-main-geo">
+        ◎ Me géolocaliser
+      </button>
+
+      <p class="loc-status" id="loc-main-status" role="status" aria-live="polite">
+        La ville et la localisation ne sont pas enregistrées par Meno mon cycle. La géolocalisation reste facultative.
+      </p>
+
+      <div class="sos-box" aria-labelledby="titre-sos">
+        <div class="sos-header">
+          <h3 id="titre-sos">SOS Médecins &amp; Pharmacie de garde</h3>
+          <p>Conseil médical, visite ou pharmacie de garde selon les horaires et votre secteur.</p>
+        </div>
+
+        <div class="sos-links">
+          <a id="link-sos-medecins" href="https://www.sosmedecins.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Annuaire SOS Médecins</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-pharmacie-garde" href="https://www.3237.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Résogardes — Pharmacies de garde (3237)</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-maps-sos" href="https://www.google.com/maps/search/SOS+medecin+pharmacie+de+garde" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--subtle">
+            <span>Voir sur Maps autour de ma ville</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Gros bouton 1 (Lilas) : Trouver mon médecin -->
+    <section class="meno-hub-card meno-hub-card--lilac" aria-labelledby="hub-medecin-title">
+      <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-medecin" id="toggle-medecin">
+        <span class="meno-hub-top">
+          <span class="meno-hub-kicker">SUIVI MÉDICAL &amp; MÉDECIN TRAITANT</span>
+          <span class="meno-hub-badge" aria-hidden="true">🩺</span>
+        </span>
+        <span class="title-brute meno-hub-title" id="hub-medecin-title">Trouver mon médecin</span>
+        <span class="meno-hub-bottom">
+          <span class="meno-hub-sub">Médecin traitant Ameli, consultations et téléconsultation</span>
+          <span class="meno-hub-arrow" aria-hidden="true">↗</span>
+        </span>
+      </button>
+
+      <div class="meno-hub-panel" id="panel-medecin" hidden>
+        <div class="dir-links-grid">
+          <a href="https://annuairesante.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+            <span><strong>1. Ameli — Annuaire santé &amp; médecin traitant</strong><small>Aide officielle pour trouver un médecin traitant / professionnel</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-doctolib-med" href="https://www.doctolib.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Doctolib</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-keldoc-med" href="https://www.keldoc.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Keldoc</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.qare.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Qare — téléconsultation</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-maps-med" href="https://www.google.com/maps/search/medecin+generaliste" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Recherche Google / Maps</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="dir-disclaimer">Vérifiez les disponibilités, secteurs et qualifications directement auprès des praticiens.</p>
+      </div>
+    </section>
+
+    <!-- 3. Gros bouton 2 (Saumon) : Trouver mon spécialiste de médecine douce -->
+    <section class="meno-hub-card meno-hub-card--salmon" aria-labelledby="hub-douce-title">
+      <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-douce" id="toggle-douce">
+        <span class="meno-hub-top">
+          <span class="meno-hub-kicker">APPROCHE COMPLÉMENTAIRE &amp; APAISEMENT</span>
+          <span class="meno-hub-badge" aria-hidden="true">🌿</span>
+        </span>
+        <span class="title-brute meno-hub-title" id="hub-douce-title">Médecine douce</span>
+        <span class="meno-hub-bottom">
+          <span class="meno-hub-sub">Ostéopathie, acupuncture, sophrologie, hypnose, naturopathie…</span>
+          <span class="meno-hub-arrow" aria-hidden="true">↗</span>
+        </span>
+      </button>
+
+      <div class="meno-hub-panel" id="panel-douce" hidden>
+        <div class="dir-links-grid">
+          <a id="link-medoucine" href="https://www.medoucine.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Médoucine — Praticiens en médecines douces</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-doctolib-douce" href="https://www.doctolib.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Doctolib (ostéopathie, acupuncture, sophrologie…)</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-keldoc-douce" href="https://www.keldoc.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Keldoc</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-maps-douce" href="https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span>Recherche locale sur Google / Maps</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="dir-disclaimer">Les approches complémentaires accompagnent le confort et ne remplacent pas un suivi médical.</p>
+      </div>
+    </section>
+
+    <!-- 4. Gros bouton 3 (Prune/Violet profond) : Trouver mon coach de pratique douce -->
+    <section class="meno-hub-card meno-hub-card--plum" aria-labelledby="hub-coach-title">
+      <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-coach" id="toggle-coach">
+        <span class="meno-hub-top">
+          <span class="meno-hub-kicker">MOUVEMENT ADAPTÉ &amp; RÉÉDUCATION</span>
+          <span class="meno-hub-badge" aria-hidden="true">🧘‍♀️</span>
+        </span>
+        <span class="title-brute meno-hub-title" id="hub-coach-title">Coach pratique douce</span>
+        <span class="meno-hub-bottom">
+          <span class="meno-hub-sub">Yoga doux, remise en forme adaptée, rééducation &amp; mobilité</span>
+          <span class="meno-hub-arrow" aria-hidden="true">↗</span>
+        </span>
+      </button>
+
+      <div class="meno-hub-panel" id="panel-coach" hidden>
+        <div class="coach-loc-box">
+          <label for="loc-coach-input" class="coach-loc-label">Localisation pour votre pratique douce</label>
+          <div class="loc-bar-row">
+            <input id="loc-coach-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
+            <button type="button" class="btn loc-validate-btn loc-validate-btn--light" id="loc-coach-validate">✓ Valider</button>
+          </div>
+          <button type="button" class="btn loc-geo-btn loc-geo-btn--light" id="loc-coach-geo">
+            ◎ Me géolocaliser
+          </button>
+          <p class="loc-status loc-status--light" id="loc-coach-status" role="status" aria-live="polite">
+            Recherche locale de cours doux et d'accompagnement corporel adapté.
+          </p>
+        </div>
+
+        <div class="dir-links-grid">
+          <a id="link-coach-yoga" href="https://www.google.com/maps/search/cours+yoga+doux+yin+yoga" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
+            <span>Yoga doux / Yin yoga / Yoga adapté</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-coach-fitness" href="https://www.google.com/maps/search/remise+en+forme+douce+pilates+adapte" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
+            <span>Remise en forme douce / Pilates adapté</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-coach-reeduc" href="https://www.google.com/maps/search/reeducation+kinesitherapie+douce" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--on-dark">
+            <span>Rééducation / Kinésithérapie &amp; mobilité</span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -85,6 +257,128 @@
     <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
+
   <script src="./script.js" defer></script>
+  <script>
+    (function () {
+      var mainInput = document.getElementById("loc-main-input");
+      var mainValidate = document.getElementById("loc-main-validate");
+      var mainGeo = document.getElementById("loc-main-geo");
+      var mainStatus = document.getElementById("loc-main-status");
+
+      var coachInput = document.getElementById("loc-coach-input");
+      var coachValidate = document.getElementById("loc-coach-validate");
+      var coachGeo = document.getElementById("loc-coach-geo");
+      var coachStatus = document.getElementById("loc-coach-status");
+
+      function updateSearchLinks(rawCity) {
+        var city = (rawCity || "").trim();
+        var qCity = encodeURIComponent(city);
+
+        var mapsSos = document.getElementById("link-maps-sos");
+        var mapsMed = document.getElementById("link-maps-med");
+        var mapsDouce = document.getElementById("link-maps-douce");
+        var coachYoga = document.getElementById("link-coach-yoga");
+        var coachFitness = document.getElementById("link-coach-fitness");
+        var coachReeduc = document.getElementById("link-coach-reeduc");
+
+        if (city) {
+          if (mapsSos) mapsSos.href = "https://www.google.com/maps/search/" + encodeURIComponent("SOS medecin pharmacie de garde " + city);
+          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin generaliste " + city);
+          if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecine douce osteopathe " + city);
+          if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/" + encodeURIComponent("yoga doux yin yoga " + city);
+          if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/" + encodeURIComponent("remise en forme douce pilates " + city);
+          if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/" + encodeURIComponent("reeducation kinesitherapie douce " + city);
+        } else {
+          if (mapsSos) mapsSos.href = "https://www.google.com/maps/search/SOS+medecin+pharmacie+de+garde";
+          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
+          if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture";
+          if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/cours+yoga+doux+yin+yoga";
+          if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/remise+en+forme+douce+pilates+adapte";
+          if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/reeducation+kinesitherapie+douce";
+        }
+      }
+
+      function applyCity(val, source) {
+        var clean = (val || "").trim();
+        if (mainInput && mainInput.value !== clean && source !== "main") mainInput.value = clean;
+        if (coachInput && coachInput.value !== clean && source !== "coach") coachInput.value = clean;
+        updateSearchLinks(clean);
+
+        if (clean) {
+          if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
+          if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + ".";
+        } else {
+          if (mainStatus) mainStatus.textContent = "La ville et la localisation ne sont pas enregistrées par Meno mon cycle. La géolocalisation reste facultative.";
+          if (coachStatus) coachStatus.textContent = "Recherche locale de cours doux et d'accompagnement corporel adapté.";
+        }
+      }
+
+      function geolocate(targetStatusEl, source) {
+        if (!navigator.geolocation) {
+          if (targetStatusEl) targetStatusEl.textContent = "La géolocalisation n'est pas disponible sur cet appareil. Vous pouvez saisir votre ville.";
+          return;
+        }
+        if (targetStatusEl) targetStatusEl.textContent = "Recherche de votre ville approximative…";
+
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            var lat = pos.coords.latitude;
+            var lon = pos.coords.longitude;
+            fetch("https://geo.api.gouv.fr/communes?lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + "&fields=nom,codesPostaux&limit=1")
+              .then(function (r) { return r.json(); })
+              .then(function (list) {
+                if (Array.isArray(list) && list.length > 0) {
+                  var cp = (list[0].codesPostaux && list[0].codesPostaux[0]) ? " (" + list[0].codesPostaux[0] + ")" : "";
+                  applyCity(list[0].nom + cp, source);
+                } else {
+                  applyCity(lat.toFixed(2) + ", " + lon.toFixed(2), source);
+                }
+              })
+              .catch(function () {
+                if (targetStatusEl) targetStatusEl.textContent = "Position détectée, mais la ville n'a pas pu être identifiée. Vous pouvez la saisir à la main.";
+              });
+          },
+          function () {
+            if (targetStatusEl) targetStatusEl.textContent = "Géolocalisation refusée ou indisponible. Vous pouvez saisir votre ville ou code postal.";
+          },
+          { timeout: 8000 }
+        );
+      }
+
+      if (mainValidate && mainInput) {
+        mainValidate.addEventListener("click", function () { applyCity(mainInput.value, "main"); });
+        mainInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); applyCity(mainInput.value, "main"); }
+        });
+      }
+      if (mainGeo) {
+        mainGeo.addEventListener("click", function () { geolocate(mainStatus, "main"); });
+      }
+
+      if (coachValidate && coachInput) {
+        coachValidate.addEventListener("click", function () { applyCity(coachInput.value, "coach"); });
+        coachInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); applyCity(coachInput.value, "coach"); }
+        });
+      }
+      if (coachGeo) {
+        coachGeo.addEventListener("click", function () { geolocate(coachStatus, "coach"); });
+      }
+
+      var triggers = document.querySelectorAll(".meno-hub-trigger");
+      triggers.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var expanded = btn.getAttribute("aria-expanded") === "true";
+          var panelId = btn.getAttribute("aria-controls");
+          var panel = panelId ? document.getElementById(panelId) : null;
+          var arrow = btn.querySelector(".meno-hub-arrow");
+          btn.setAttribute("aria-expanded", String(!expanded));
+          if (panel) panel.hidden = expanded;
+          if (arrow) arrow.textContent = !expanded ? "↘" : "↗";
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
