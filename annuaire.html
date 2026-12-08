@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Annuaire des praticiens & soutiens — Meno mon cycle</title>
-  <meta name="description" content="Trouver un médecin ou médecin traitant via Ameli, SOS Médecins et pharmacies de garde, un spécialiste de médecine douce ou un coach de pratique douce." />
+  <meta name="description" content="Trouver un médecin ou médecin traitant via Ameli, un psychologue (Mon soutien psy), SOS Médecins et pharmacies de garde, un spécialiste de médecine douce ou un coach de pratique douce." />
   <meta name="theme-color" content="#efe9f8" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
   <link rel="alternate icon" href="./favicon.png?v=2" />
@@ -81,7 +81,7 @@
 
   <header class="page-hero has-photo" style="--hero-img: url('./annuaire_photo.avif');">
     <h1 class="title-brute">Annuaire des praticiens &amp; soutiens</h1>
-    <p>Des repères simples et accessibles pour trouver un médecin, une médecine douce ou un mouvement adapté à votre rythme.</p>
+    <p>Des repères simples et accessibles pour trouver un médecin, un psychologue, une médecine douce ou un mouvement adapté à votre rythme.</p>
   </header>
 
   <main class="container annuaire-page" id="contenu">
@@ -198,7 +198,84 @@
       </div>
     </section>
 
-    <!-- 3. Gros bouton 2 (Saumon) : Trouver mon spécialiste de médecine douce -->
+    <!-- 3. Grande carte Trouver un psychologue + Mon soutien psy + Détresse mentale urgente -->
+    <section class="meno-hub-card meno-hub-card--psy" aria-labelledby="hub-psy-title">
+      <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-psy" id="toggle-psy">
+        <span class="meno-hub-top">
+          <span class="meno-hub-kicker">SANTÉ MENTALE &amp; ÉCOUTE</span>
+          <span class="meno-hub-badge" aria-hidden="true">💬</span>
+        </span>
+        <span class="title-brute meno-hub-title" id="hub-psy-title">Trouver un psychologue</span>
+        <span class="meno-hub-bottom">
+          <span class="meno-hub-sub">Mon soutien psy (Ameli), accompagnement psychologique &amp; numéros d'urgence en cas de détresse</span>
+          <span class="meno-hub-arrow" aria-hidden="true">↗</span>
+        </span>
+      </button>
+
+      <div class="meno-hub-panel" id="panel-psy" hidden>
+        <div class="coach-loc-box">
+          <label for="loc-psy-input" class="coach-loc-label">Localisation pour la recherche d'un soutien psychologique</label>
+          <div class="loc-bar-row">
+            <input id="loc-psy-input" type="text" class="loc-input" placeholder="Ex. Rennes ou 35000" autocomplete="postal-code" />
+            <button type="button" class="btn loc-validate-btn loc-validate-btn--light" id="loc-psy-validate">✓ Valider</button>
+          </div>
+          <button type="button" class="btn loc-geo-btn loc-geo-btn--light" id="loc-psy-geo">
+            ◎ Me géolocaliser
+          </button>
+          <p class="loc-status loc-status--light" id="loc-psy-status" role="status" aria-live="polite">
+            Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.
+          </p>
+        </div>
+
+        <div class="dir-links-grid">
+          <a id="link-mon-soutien-psy" href="https://mon-soutien-psy.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+            <span><strong>Mon soutien psy — Annuaire officiel Ameli</strong><small id="sub-mon-soutien-psy">Rechercher un psychologue partenaire (séances remboursées)</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Infos &amp; remboursement — Mon soutien psy (ameli.fr)</strong><small>Conditions, parcours et fonctionnement des séances prises en charge</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-maps-psy" href="https://www.google.com/maps/search/psychologue" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Psychologues autour de ma ville (Maps)</strong><small id="sub-maps-psy">Voir les cabinets à proximité</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="psy-urgent-box">
+          <h3>En cas de détresse psychologique ou d'urgence</h3>
+          <p>
+            Si vous traversez une détresse intense, des idées noires ou que vous vous inquiétez pour un proche, des lignes d'écoute et d'urgence sont disponibles. En cas de danger immédiat, appelez le <strong>15</strong> (SAMU) ou le <strong>112</strong>.
+          </p>
+          <div class="dir-links-grid">
+            <a href="tel:3114" class="dir-link-btn dir-link-btn--priority psy-hotline-btn">
+              <span><strong>3114 — Numéro national de prévention du suicide</strong><small>Gratuit, confidentiel, 24h/24 et 7j/7 (site : 3114.fr)</small></span>
+              <span class="dir-arrow" aria-hidden="true">☎</span>
+            </a>
+            <a href="https://www.3114.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+              <span><strong>3114.fr — Ressources &amp; prévention du suicide</strong><small>Informations et orientation pour soi ou un proche</small></span>
+              <span class="dir-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="tel:0972394050" class="dir-link-btn psy-hotline-btn">
+              <span><strong>SOS Amitié — 09 72 39 40 50</strong><small>Écoute anonyme et confidentielle 24h/24, 7j/7 (chat &amp; infos : sosamitie.org)</small></span>
+              <span class="dir-arrow" aria-hidden="true">☎</span>
+            </a>
+            <a href="https://www.sosamitie.org/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+              <span><strong>SOS Amitié — Site &amp; chat d'écoute</strong><small>Échanger en ligne sur sosamitie.org</small></span>
+              <span class="dir-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="tel:15" class="dir-link-btn dir-link-btn--subtle psy-hotline-btn">
+              <span><strong>15 (SAMU) ou 112 — Urgence vitale</strong><small>Appel d'urgence médicale immédiate</small></span>
+              <span class="dir-arrow" aria-hidden="true">☎</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="dir-disclaimer">Les lignes d'écoute ne remplacent pas une prise en charge médicale ou psychiatrique adaptée en cas d'urgence.</p>
+      </div>
+    </section>
+
+    <!-- 4. Gros bouton 2 (Saumon) : Trouver mon spécialiste de médecine douce -->
     <section class="meno-hub-card meno-hub-card--salmon" aria-labelledby="hub-douce-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-douce" id="toggle-douce">
         <span class="meno-hub-top">
@@ -235,7 +312,7 @@
       </div>
     </section>
 
-    <!-- 4. Gros bouton 3 (Prune/Violet profond) : Trouver mon coach de pratique douce -->
+    <!-- 5. Gros bouton 3 (Prune/Violet profond) : Trouver mon coach de pratique douce -->
     <section class="meno-hub-card meno-hub-card--plum" aria-labelledby="hub-coach-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-coach" id="toggle-coach">
         <span class="meno-hub-top">
@@ -297,6 +374,12 @@
       var mainStatus = document.getElementById("loc-main-status");
       var mainRow = mainInput ? mainInput.closest(".meno-city-pill-row") : null;
 
+      var psyInput = document.getElementById("loc-psy-input");
+      var psyValidate = document.getElementById("loc-psy-validate");
+      var psyGeo = document.getElementById("loc-psy-geo");
+      var psyStatus = document.getElementById("loc-psy-status");
+      var psyRow = psyInput ? psyInput.closest(".loc-bar-row") : null;
+
       var coachInput = document.getElementById("loc-coach-input");
       var coachValidate = document.getElementById("loc-coach-validate");
       var coachGeo = document.getElementById("loc-coach-geo");
@@ -323,6 +406,10 @@
         var mapsPharmacies = document.getElementById("link-maps-pharmacies");
         var subMapsPharmacies = document.getElementById("sub-maps-pharmacies");
 
+        var subMonSoutienPsy = document.getElementById("sub-mon-soutien-psy");
+        var mapsPsy = document.getElementById("link-maps-psy");
+        var subMapsPsy = document.getElementById("sub-maps-psy");
+
         var mapsMed = document.getElementById("link-maps-med");
         var mapsDouce = document.getElementById("link-maps-douce");
         var coachYoga = document.getElementById("link-coach-yoga");
@@ -336,6 +423,10 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/" + encodeURIComponent("pharmacie " + city);
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps autour de " + city;
 
+          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire autour de " + city + " (Mon soutien psy)";
+          if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/" + encodeURIComponent("psychologue " + city);
+          if (subMapsPsy) subMapsPsy.textContent = "Voir les psychologues sur Maps autour de " + city;
+
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin generaliste " + city);
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecine douce osteopathe " + city);
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/" + encodeURIComponent("yoga doux yin yoga " + city);
@@ -348,6 +439,10 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/pharmacie";
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps";
 
+          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire (séances remboursées)";
+          if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/psychologue";
+          if (subMapsPsy) subMapsPsy.textContent = "Voir les cabinets à proximité";
+
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture";
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/cours+yoga+doux+yin+yoga";
@@ -359,25 +454,30 @@
       function applyCity(val) {
         var clean = (val || "").trim();
         if (mainInput) mainInput.value = clean;
+        if (psyInput) psyInput.value = clean;
         if (coachInput) coachInput.value = clean;
         updateSearchLinks(clean);
 
         if (clean) {
           setRowState(mainRow, mainGeo, "validated");
+          setRowState(psyRow, psyGeo, "validated");
           setRowState(coachRow, coachGeo, "validated");
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
+          if (psyStatus) psyStatus.textContent = "Recherche Mon soutien psy / psychologue autour de : " + clean + ".";
           if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + ".";
         } else {
           setRowState(mainRow, mainGeo, "idle");
+          setRowState(psyRow, psyGeo, "idle");
           setRowState(coachRow, coachGeo, "idle");
           if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
+          if (psyStatus) psyStatus.textContent = "Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.";
           if (coachStatus) coachStatus.textContent = "Recherche locale de cours doux et d'accompagnement corporel adapté.";
         }
       }
 
       function geolocate(targetStatusEl, source) {
-        var activeRow = source === "coach" ? coachRow : mainRow;
-        var activeGeo = source === "coach" ? coachGeo : mainGeo;
+        var activeRow = source === "psy" ? psyRow : (source === "coach" ? coachRow : mainRow);
+        var activeGeo = source === "psy" ? psyGeo : (source === "coach" ? coachGeo : mainGeo);
 
         if (!navigator.geolocation) {
           setRowState(activeRow, activeGeo, "idle");
@@ -432,6 +532,16 @@
       }
       if (mainGeo) {
         mainGeo.addEventListener("click", function () { geolocate(mainStatus, "main"); });
+      }
+
+      if (psyValidate && psyInput) {
+        psyValidate.addEventListener("click", function () { applyCity(psyInput.value); });
+        psyInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); applyCity(psyInput.value); }
+        });
+      }
+      if (psyGeo) {
+        psyGeo.addEventListener("click", function () { geolocate(psyStatus, "psy"); });
       }
 
       if (coachValidate && coachInput) {
