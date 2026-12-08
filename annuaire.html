@@ -123,7 +123,7 @@
 
       <div class="sos-links">
         <a id="link-sos-around" href="https://www.google.com/maps/search/SOS+Medecins" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
-          <span><strong>SOS Médecins autour de moi</strong><small id="sub-sos-around">Saisissez ou géolocalisez une ville pour cibler votre secteur</small></span>
+          <span><strong>SOS Médecins autour de moi (redirection Google / Maps)</strong><small id="sub-sos-around">Saisissez ou géolocalisez une ville pour cibler votre secteur</small></span>
           <span class="dir-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -133,7 +133,7 @@
           Les pharmacies de garde étant actualisées chaque jour selon les tours de garde et les horaires, la recherche locale ci-dessous ouvre la carte des pharmacies autour de votre zone, et le bouton final mène directement vers le service de garde.
         </p>
         <a id="link-maps-pharmacies" href="https://www.google.com/maps/search/pharmacie" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-          <span><strong>Pharmacies autour de ma ville</strong><small id="sub-maps-pharmacies">Voir les pharmacies sur Maps</small></span>
+          <span><strong>Pharmacies autour de ma ville (redirection Google / Maps)</strong><small id="sub-maps-pharmacies">Voir les pharmacies sur Maps</small></span>
           <span class="dir-arrow" aria-hidden="true">↗</span>
         </a>
         <a id="link-pharmacie-garde" href="https://www.3237.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--subtle sos-garde-solo">
@@ -158,8 +158,37 @@
       </button>
 
       <div class="meno-hub-panel" id="panel-medecin" hidden>
+        <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
+          <label for="loc-med-input" class="coach-loc-label">Localisation pour la recherche Google / Maps</label>
+          <div class="meno-city-pill-row">
+            <input
+              id="loc-med-input"
+              type="text"
+              class="meno-city-pill"
+              placeholder="Entrer la ville (ex. Rennes ou 35000)"
+              autocomplete="postal-code"
+            />
+            <button type="button" class="meno-city-ok" id="loc-med-validate" aria-label="Valider la ville">
+              ✓
+            </button>
+          </div>
+
+          <button type="button" class="meno-geo-pill" id="loc-med-geo">
+            <span class="meno-geo-pill__icon" aria-hidden="true">◎</span>
+            <span>Me géolocaliser</span>
+          </button>
+
+          <p class="meno-sos-card__status" id="loc-med-status" role="status" aria-live="polite">
+            Oriente la redirection Google / Maps ci-dessous vers votre ville.
+          </p>
+        </div>
+
         <div class="dir-links-grid">
-          <a href="https://annuairesante.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+          <a id="link-maps-med" href="https://www.google.com/maps/search/medecin+generaliste" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+            <span><strong>Recherche Google / Maps (redirection Google)</strong><small id="sub-maps-med">Ouvrir la recherche locale sur Google Maps</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://annuairesante.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
             <span><strong>Ameli — Annuaire santé</strong><small>Rechercher un médecin ou un professionnel de santé</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
@@ -173,10 +202,6 @@
           </a>
           <a href="https://www.qare.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
             <span>Qare — téléconsultation</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-maps-med" href="https://www.google.com/maps/search/medecin+generaliste" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Recherche Google / Maps</span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -214,7 +239,7 @@
 
       <div class="meno-hub-panel" id="panel-psy" hidden>
         <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
-          <label for="loc-psy-input" class="coach-loc-label">Localisation pour la recherche d'un soutien psychologique</label>
+          <label for="loc-psy-input" class="coach-loc-label">Localisation pour la recherche Google / Maps</label>
           <div class="meno-city-pill-row">
             <input
               id="loc-psy-input"
@@ -302,7 +327,7 @@
 
       <div class="meno-hub-panel" id="panel-douce" hidden>
         <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
-          <label for="loc-douce-input" class="coach-loc-label">Localisation pour votre recherche de médecine douce</label>
+          <label for="loc-douce-input" class="coach-loc-label">Localisation pour la recherche Google / Maps</label>
           <div class="meno-city-pill-row">
             <input
               id="loc-douce-input"
@@ -365,7 +390,7 @@
 
       <div class="meno-hub-panel" id="panel-coach" hidden>
         <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
-          <label for="loc-coach-input" class="coach-loc-label">Localisation pour votre pratique douce</label>
+          <label for="loc-coach-input" class="coach-loc-label">Localisation pour les redirections Google / Maps</label>
           <div class="meno-city-pill-row">
             <input
               id="loc-coach-input"
@@ -422,6 +447,12 @@
       var mainStatus = document.getElementById("loc-main-status");
       var mainRow = mainInput ? mainInput.closest(".meno-city-pill-row") : null;
 
+      var medInput = document.getElementById("loc-med-input");
+      var medValidate = document.getElementById("loc-med-validate");
+      var medGeo = document.getElementById("loc-med-geo");
+      var medStatus = document.getElementById("loc-med-status");
+      var medRow = medInput ? medInput.closest(".meno-city-pill-row") : null;
+
       var psyInput = document.getElementById("loc-psy-input");
       var psyValidate = document.getElementById("loc-psy-validate");
       var psyGeo = document.getElementById("loc-psy-geo");
@@ -440,8 +471,8 @@
       var coachStatus = document.getElementById("loc-coach-status");
       var coachRow = coachInput ? coachInput.closest(".meno-city-pill-row") : null;
 
-      var allRows = [mainRow, psyRow, douceRow, coachRow];
-      var allGeos = [mainGeo, psyGeo, douceGeo, coachGeo];
+      var allRows = [mainRow, medRow, psyRow, douceRow, coachRow];
+      var allGeos = [mainGeo, medGeo, psyGeo, douceGeo, coachGeo];
 
       function setAllState(state) {
         allRows.forEach(function (rowEl) {
@@ -465,10 +496,11 @@
         var mapsPharmacies = document.getElementById("link-maps-pharmacies");
         var subMapsPharmacies = document.getElementById("sub-maps-pharmacies");
 
+        var mapsMed = document.getElementById("link-maps-med");
+        var subMapsMed = document.getElementById("sub-maps-med");
         var mapsPsy = document.getElementById("link-maps-psy");
         var subMapsPsy = document.getElementById("sub-maps-psy");
 
-        var mapsMed = document.getElementById("link-maps-med");
         var mapsDouce = document.getElementById("link-maps-douce");
         var subMapsDouce = document.getElementById("sub-maps-douce");
         var coachYoga = document.getElementById("link-coach-yoga");
@@ -482,10 +514,12 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/" + encodeURIComponent("pharmacie " + city);
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps autour de " + city;
 
+          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin " + city);
+          if (subMapsMed) subMapsMed.textContent = "Voir les médecins sur Maps autour de " + city;
+
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/" + encodeURIComponent("psychologue " + city);
           if (subMapsPsy) subMapsPsy.textContent = "Voir les psychologues sur Maps autour de " + city;
 
-          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin generaliste " + city);
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecine douce osteopathe " + city);
           if (subMapsDouce) subMapsDouce.textContent = "Voir les praticiens sur Maps autour de " + city;
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/" + encodeURIComponent("yoga doux yin yoga " + city);
@@ -498,10 +532,12 @@
           if (mapsPharmacies) mapsPharmacies.href = "https://www.google.com/maps/search/pharmacie";
           if (subMapsPharmacies) subMapsPharmacies.textContent = "Voir les pharmacies sur Maps";
 
+          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
+          if (subMapsMed) subMapsMed.textContent = "Ouvrir la recherche locale sur Google Maps";
+
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/psychologue";
           if (subMapsPsy) subMapsPsy.textContent = "Ouvrir la recherche locale sur Google Maps";
 
-          if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture";
           if (subMapsDouce) subMapsDouce.textContent = "Ouvrir la recherche locale sur Google Maps";
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/cours+yoga+doux+yin+yoga";
@@ -513,6 +549,7 @@
       function applyCity(val) {
         var clean = (val || "").trim();
         if (mainInput) mainInput.value = clean;
+        if (medInput) medInput.value = clean;
         if (psyInput) psyInput.value = clean;
         if (douceInput) douceInput.value = clean;
         if (coachInput) coachInput.value = clean;
@@ -521,12 +558,14 @@
         if (clean) {
           setAllState("validated");
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
+          if (medStatus) medStatus.textContent = "Redirection Google / Maps orientée autour de : " + clean + ".";
           if (psyStatus) psyStatus.textContent = "Redirection Google / Maps orientée autour de : " + clean + ".";
           if (douceStatus) douceStatus.textContent = "Redirection Google / Maps orientée autour de : " + clean + ".";
           if (coachStatus) coachStatus.textContent = "Redirections Google / Maps orientées autour de : " + clean + ".";
         } else {
           setAllState("idle");
           if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
+          if (medStatus) medStatus.textContent = "Oriente la redirection Google / Maps ci-dessous vers votre ville.";
           if (psyStatus) psyStatus.textContent = "Oriente la redirection Google / Maps ci-dessous vers votre ville.";
           if (douceStatus) douceStatus.textContent = "Oriente la redirection Google / Maps ci-dessous vers votre ville.";
           if (coachStatus) coachStatus.textContent = "Oriente les redirections Google / Maps ci-dessous vers votre ville.";
@@ -572,6 +611,7 @@
 
       [
         { input: mainInput, validate: mainValidate, geo: mainGeo, status: mainStatus },
+        { input: medInput, validate: medValidate, geo: medGeo, status: medStatus },
         { input: psyInput, validate: psyValidate, geo: psyGeo, status: psyStatus },
         { input: douceInput, validate: douceValidate, geo: douceGeo, status: douceStatus },
         { input: coachInput, validate: coachValidate, geo: coachGeo, status: coachStatus }
