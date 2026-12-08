@@ -207,7 +207,7 @@
         </span>
         <span class="title-brute meno-hub-title" id="hub-psy-title">Trouver un psychologue</span>
         <span class="meno-hub-bottom">
-          <span class="meno-hub-sub">Recherche Google / Maps, Mon soutien psy (Ameli) &amp; numéros d'urgence en cas de détresse</span>
+          <span class="meno-hub-sub">Localisation, redirection Google / Maps, Mon soutien psy (Ameli) &amp; urgences détresse</span>
           <span class="meno-hub-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
@@ -234,7 +234,7 @@
           </button>
 
           <p class="meno-sos-card__status" id="loc-psy-status" role="status" aria-live="polite">
-            Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.
+            Oriente la redirection Google / Maps ci-dessous vers votre ville.
           </p>
         </div>
 
@@ -244,7 +244,7 @@
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a id="link-mon-soutien-psy" href="https://mon-soutien-psy.ameli.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span><strong>Mon soutien psy — Annuaire officiel Ameli</strong><small id="sub-mon-soutien-psy">Rechercher un psychologue partenaire (si le lien est bloqué par votre navigateur, ouvrez-le depuis ameli.fr)</small></span>
+            <span><strong>Mon soutien psy — Annuaire officiel Ameli</strong><small>Recherche nationale sans géolocalisation reliée (si le lien est bloqué par votre navigateur, ouvrez-le depuis ameli.fr)</small></span>
             <span class="dir-arrow" aria-hidden="true">↗</span>
           </a>
           <a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
@@ -295,32 +295,13 @@
         </span>
         <span class="title-brute meno-hub-title" id="hub-douce-title">Médecine douce</span>
         <span class="meno-hub-bottom">
-          <span class="meno-hub-sub">Ostéopathie, acupuncture, sophrologie, hypnose, naturopathie…</span>
+          <span class="meno-hub-sub">Localisation, redirection Google / Maps, puis annuaires sans géoloc reliée</span>
           <span class="meno-hub-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
 
       <div class="meno-hub-panel" id="panel-douce" hidden>
-        <div class="dir-links-grid">
-          <a id="link-medoucine" href="https://www.medoucine.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Médoucine — Praticiens en médecines douces</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-doctolib-douce" href="https://www.doctolib.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Doctolib (ostéopathie, acupuncture, sophrologie…)</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-keldoc-douce" href="https://www.keldoc.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Keldoc</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a id="link-maps-douce" href="https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
-            <span>Recherche locale sur Google / Maps (redirection Google)</span>
-            <span class="dir-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div class="meno-sos-card__form" style="margin-top: 1rem; margin-bottom: 0.5rem;">
+        <div class="meno-sos-card__form" style="margin-bottom: 1rem;">
           <label for="loc-douce-input" class="coach-loc-label">Localisation pour votre recherche de médecine douce</label>
           <div class="meno-city-pill-row">
             <input
@@ -341,8 +322,27 @@
           </button>
 
           <p class="meno-sos-card__status" id="loc-douce-status" role="status" aria-live="polite">
-            Oriente la redirection Google / Maps vers votre ville.
+            Oriente la redirection Google / Maps ci-dessous vers votre ville.
           </p>
+        </div>
+
+        <div class="dir-links-grid">
+          <a id="link-maps-douce" href="https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture" target="_blank" rel="noopener noreferrer" class="dir-link-btn dir-link-btn--priority">
+            <span><strong>Recherche locale sur Google / Maps (redirection Google)</strong><small id="sub-maps-douce">Ouvrir la recherche locale sur Google Maps</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-medoucine" href="https://www.medoucine.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Médoucine — Praticiens en médecines douces</strong><small>Lien externe sans géolocalisation reliée</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-doctolib-douce" href="https://www.doctolib.fr/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Doctolib (ostéopathie, acupuncture, sophrologie…)</strong><small>Lien externe sans géolocalisation reliée</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a id="link-keldoc-douce" href="https://www.keldoc.com/" target="_blank" rel="noopener noreferrer" class="dir-link-btn">
+            <span><strong>Keldoc</strong><small>Lien externe sans géolocalisation reliée</small></span>
+            <span class="dir-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <p class="dir-disclaimer">Les approches complémentaires accompagnent le confort et ne remplacent pas un suivi médical.</p>
@@ -358,7 +358,7 @@
         </span>
         <span class="title-brute meno-hub-title" id="hub-coach-title">Coach pratique douce</span>
         <span class="meno-hub-bottom">
-          <span class="meno-hub-sub">Yoga doux, remise en forme adaptée, rééducation &amp; mobilité (redirections Google / Maps)</span>
+          <span class="meno-hub-sub">Localisation puis redirections Google / Maps (yoga doux, remise en forme, rééducation)</span>
           <span class="meno-hub-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
@@ -385,7 +385,7 @@
           </button>
 
           <p class="meno-sos-card__status" id="loc-coach-status" role="status" aria-live="polite">
-            Chaque bouton ouvre une recherche locale sur Google / Maps (redirection Google).
+            Oriente les redirections Google / Maps ci-dessous vers votre ville.
           </p>
         </div>
 
@@ -467,10 +467,10 @@
 
         var mapsPsy = document.getElementById("link-maps-psy");
         var subMapsPsy = document.getElementById("sub-maps-psy");
-        var subMonSoutienPsy = document.getElementById("sub-mon-soutien-psy");
 
         var mapsMed = document.getElementById("link-maps-med");
         var mapsDouce = document.getElementById("link-maps-douce");
+        var subMapsDouce = document.getElementById("sub-maps-douce");
         var coachYoga = document.getElementById("link-coach-yoga");
         var coachFitness = document.getElementById("link-coach-fitness");
         var coachReeduc = document.getElementById("link-coach-reeduc");
@@ -484,10 +484,10 @@
 
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/" + encodeURIComponent("psychologue " + city);
           if (subMapsPsy) subMapsPsy.textContent = "Voir les psychologues sur Maps autour de " + city;
-          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire autour de " + city + " (Mon soutien psy)";
 
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecin generaliste " + city);
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/" + encodeURIComponent("medecine douce osteopathe " + city);
+          if (subMapsDouce) subMapsDouce.textContent = "Voir les praticiens sur Maps autour de " + city;
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/" + encodeURIComponent("yoga doux yin yoga " + city);
           if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/" + encodeURIComponent("remise en forme douce pilates " + city);
           if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/" + encodeURIComponent("reeducation kinesitherapie douce " + city);
@@ -500,10 +500,10 @@
 
           if (mapsPsy) mapsPsy.href = "https://www.google.com/maps/search/psychologue";
           if (subMapsPsy) subMapsPsy.textContent = "Ouvrir la recherche locale sur Google Maps";
-          if (subMonSoutienPsy) subMonSoutienPsy.textContent = "Rechercher un psychologue partenaire (si le lien est bloqué par votre navigateur, ouvrez-le depuis ameli.fr)";
 
           if (mapsMed) mapsMed.href = "https://www.google.com/maps/search/medecin+generaliste";
           if (mapsDouce) mapsDouce.href = "https://www.google.com/maps/search/medecine+douce+osteopathe+acupuncture";
+          if (subMapsDouce) subMapsDouce.textContent = "Ouvrir la recherche locale sur Google Maps";
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/cours+yoga+doux+yin+yoga";
           if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/remise+en+forme+douce+pilates+adapte";
           if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/reeducation+kinesitherapie+douce";
@@ -521,15 +521,15 @@
         if (clean) {
           setAllState("validated");
           if (mainStatus) mainStatus.textContent = "Zone active : " + clean + " (non enregistrée par Meno mon cycle).";
-          if (psyStatus) psyStatus.textContent = "Recherche Mon soutien psy / psychologue autour de : " + clean + ".";
-          if (douceStatus) douceStatus.textContent = "Recherche médecine douce autour de : " + clean + " (redirection Google / Maps).";
-          if (coachStatus) coachStatus.textContent = "Recherche de pratiques douces autour de : " + clean + " (redirection Google / Maps).";
+          if (psyStatus) psyStatus.textContent = "Redirection Google / Maps orientée autour de : " + clean + ".";
+          if (douceStatus) douceStatus.textContent = "Redirection Google / Maps orientée autour de : " + clean + ".";
+          if (coachStatus) coachStatus.textContent = "Redirections Google / Maps orientées autour de : " + clean + ".";
         } else {
           setAllState("idle");
           if (mainStatus) mainStatus.textContent = "La géolocalisation reste facultative et envoie uniquement une position approximative à geo.api.gouv.fr pour identifier votre ville. La ville et la localisation ne sont pas enregistrées par Meno mon cycle.";
-          if (psyStatus) psyStatus.textContent = "Recherche locale d'un psychologue ou d'un soutien santé mentale (Mon soutien psy — Ameli) autour de votre ville.";
-          if (douceStatus) douceStatus.textContent = "Oriente la redirection Google / Maps vers votre ville.";
-          if (coachStatus) coachStatus.textContent = "Chaque bouton ouvre une recherche locale sur Google / Maps (redirection Google).";
+          if (psyStatus) psyStatus.textContent = "Oriente la redirection Google / Maps ci-dessous vers votre ville.";
+          if (douceStatus) douceStatus.textContent = "Oriente la redirection Google / Maps ci-dessous vers votre ville.";
+          if (coachStatus) coachStatus.textContent = "Oriente les redirections Google / Maps ci-dessous vers votre ville.";
         }
       }
 
