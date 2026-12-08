@@ -156,10 +156,14 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   padding: 3rem clamp(1.25rem, 5vw, 4rem) 3rem;
   color: #fff;
   border-bottom: none;
-  background:
-    linear-gradient(95deg, rgba(44, 19, 40, 0.86) 0%, rgba(90, 30, 74, 0.62) 52%, rgba(44, 19, 40, 0.34) 100%),
-    url("./hero.avif") center / cover no-repeat,
-    var(--plum-deep);
+  border-radius: 0 0 2.5rem 2.5rem;
+  background-color: var(--plum-deep);
+  background-image:
+    linear-gradient(95deg, rgba(44, 19, 40, 0.84) 0%, rgba(90, 30, 74, 0.56) 54%, rgba(44, 19, 40, 0.26) 100%),
+    var(--hero-img, url("./hero.avif"));
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .hero-inner {
@@ -233,10 +237,13 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   color: #fff;
   border-bottom: none;
   border-radius: 0 0 2.5rem 2.5rem;
-  background:
+  background-color: var(--plum-deep);
+  background-image:
     linear-gradient(180deg, rgba(44, 19, 40, 0.28) 0%, rgba(90, 30, 74, 0.68) 58%, rgba(44, 19, 40, 0.9) 100%),
-    var(--hero-img, url("./hero.avif")) center / cover no-repeat,
-    var(--plum-deep);
+    var(--hero-img, url("./hero.avif"));
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
 }
 .page-hero.has-photo h1 { color: #fff; margin-bottom: .5rem; }
 .page-hero.has-photo h1.title-brute { font-size: clamp(2.5rem, 6vw, 4.2rem); max-width: 14ch; }
