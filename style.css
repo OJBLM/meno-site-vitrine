@@ -182,13 +182,13 @@ body {
 .site-header.hero {
   position: relative;
   overflow: hidden;
-  min-height: min(74vh, 600px);
+  min-height: 88vh; /* occupe presque tout l'écran en hauteur */
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-end; /* pousse le titre vers le bas */
   align-items: stretch;
   text-align: left;
-  padding: 3rem clamp(1.25rem, 5vw, 4rem) 3rem;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem) clamp(3.5rem, 7vh, 5.5rem); /* 3.5rem–5.5rem = un peu avant le bas */
   color: #fff;
   border-bottom: none;
   border-radius: 0 0 2.5rem 2.5rem;
@@ -213,21 +213,32 @@ body {
   background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
 }
-
 .hero-inner {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
+  flex: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-end; /* cale le titre en bas à gauche */
   justify-content: space-between;
   gap: 2.5rem;
 }
 
-.hero-content { flex: 1; max-width: 38rem; }
-.hero-visual { flex-shrink: 0; display: flex; align-items: center; justify-content: center; align-self: center; }
+.hero-content {
+  flex: 1;
+  max-width: 38rem;
+  margin: 0; /* enlève un éventuel margin: auto qui centrerait le bloc */
+}
+
+.hero-visual {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  align-self: flex-start; /* garde le logo MENO en haut à droite */
+}
 .hero-logo {
   width: clamp(190px, 23vw, 295px);
   height: auto;
