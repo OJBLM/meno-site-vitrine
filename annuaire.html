@@ -254,8 +254,7 @@
         <p class="dir-disclaimer">Les lignes d'écoute ne remplacent pas une prise en charge médicale ou psychiatrique adaptée en cas d'urgence.</p>
       </div>
     </section>
-
-  <section class="meno-hub-card meno-hub-card--salmon" aria-labelledby="hub-douce-title">
+<section class="meno-hub-card meno-hub-card--salmon" aria-labelledby="hub-douce-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-douce" id="toggle-douce">
         <span class="meno-hub-top">
           <span class="meno-hub-kicker">APPROCHE COMPLÉMENTAIRE &amp; APAISEMENT</span>
@@ -368,9 +367,29 @@
 
         var mapsDouce = document.getElementById("link-maps-douce");
         var subMapsDouce = document.getElementById("sub-maps-douce");
+
         var coachYoga = document.getElementById("link-coach-yoga");
+        var subCoachYoga = document.getElementById("sub-coach-yoga");
         var coachFitness = document.getElementById("link-coach-fitness");
+        var subCoachFitness = document.getElementById("sub-coach-fitness");
         var coachReeduc = document.getElementById("link-coach-reeduc");
+        var subCoachReeduc = document.getElementById("sub-coach-reeduc");
+
+        var localizedLinks = [
+          sosAround,
+          mapsPharmacies,
+          mapsMed,
+          mapsPsy,
+          mapsDouce,
+          coachYoga,
+          coachFitness,
+          coachReeduc
+        ];
+
+        localizedLinks.forEach(function (linkEl) {
+          if (!linkEl) return;
+          linkEl.classList.toggle("is-loc-active", Boolean(city));
+        });
 
         if (city) {
           if (sosAround) sosAround.href = "https://www.google.com/maps/search/" + encodeURIComponent("SOS Medecins " + city);
@@ -389,8 +408,13 @@
           if (subMapsDouce) subMapsDouce.textContent = "Redirection Google / Maps — Praticiens autour de " + city;
 
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/" + encodeURIComponent("yoga doux yin yoga " + city);
+          if (subCoachYoga) subCoachYoga.textContent = "Redirection Google / Maps — Yoga doux / Yin yoga autour de " + city;
+
           if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/" + encodeURIComponent("remise en forme douce pilates " + city);
+          if (subCoachFitness) subCoachFitness.textContent = "Redirection Google / Maps — Remise en forme / Pilates autour de " + city;
+
           if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/" + encodeURIComponent("reeducation kinesitherapie douce " + city);
+          if (subCoachReeduc) subCoachReeduc.textContent = "Redirection Google / Maps — Rééducation / Kinésithérapie autour de " + city;
         } else {
           if (sosAround) sosAround.href = "https://www.google.com/maps/search/SOS+Medecins";
           if (subSosAround) subSosAround.textContent = "Redirection Google / Maps — Renseignez ou géolocalisez une ville pour cibler votre secteur";
@@ -408,8 +432,13 @@
           if (subMapsDouce) subMapsDouce.textContent = "Redirection Google / Maps — Selon la localisation définie en haut de page";
 
           if (coachYoga) coachYoga.href = "https://www.google.com/maps/search/cours+yoga+doux+yin+yoga";
+          if (subCoachYoga) subCoachYoga.textContent = "Redirection Google / Maps — Selon la localisation définie en haut de page";
+
           if (coachFitness) coachFitness.href = "https://www.google.com/maps/search/remise+en+forme+douce+pilates+adapte";
+          if (subCoachFitness) subCoachFitness.textContent = "Redirection Google / Maps — Selon la localisation définie en haut de page";
+
           if (coachReeduc) coachReeduc.href = "https://www.google.com/maps/search/reeducation+kinesitherapie+douce";
+          if (subCoachReeduc) subCoachReeduc.textContent = "Redirection Google / Maps — Selon la localisation définie en haut de page";
         }
       }
 
