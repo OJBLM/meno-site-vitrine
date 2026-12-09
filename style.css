@@ -1050,15 +1050,17 @@ body {
 .blog-spotlight__media {
   border-radius: 1.25rem;
   overflow: hidden;
-  background: var(--plum-deep);
+  background: #f1e5dd;
   box-shadow: var(--shadow-soft);
 }
 
 .blog-spotlight__img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
+  max-height: 560px;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .blog-spotlight__content {
