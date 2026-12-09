@@ -179,67 +179,25 @@ body {
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ===== Hero avec photo + logo à droite ===== */
-.site-header.hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 88vh; /* occupe presque tout l'écran en hauteur */
+/* Remise d'aplomb ciblée du hero */
+.site-header.hero .hero-inner {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* pousse le titre vers le bas */
-  align-items: stretch;
-  text-align: left;
-  padding: 6rem clamp(1.5rem, 5vw, 4rem) clamp(3.5rem, 7vh, 5.5rem); /* 3.5rem–5.5rem = un peu avant le bas */
-  color: #fff;
-  border-bottom: none;
-  border-radius: 0 0 2.5rem 2.5rem;
-  background-color: var(--plum-deep);
-}
-
-.site-header.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      95deg,
-      rgba(59, 18, 69, 0.68) 0%,
-      rgba(78, 26, 90, 0.36) 52%,
-      rgba(59, 18, 69, 0.14) 100%
-    ),
-    var(--hero-img, url("./accueil_photo.avif"));
-  background-position: center, center;
-  background-size: cover, cover;
-  background-repeat: no-repeat, no-repeat;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1240px;
-  min-height: clamp(340px, 52vh, 520px);
-  margin: 0 auto;
-  flex: 1;
-  display: flex;
-  align-items: flex-end; /* cale le titre en bas à gauche */
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
-.hero-content {
-  flex: 1;
-  max-width: 38rem;
-  margin: 0 0 clamp(1.5rem, 4vh, 3.2rem) 0; /* un peu avant le bas */
+.site-header.hero .hero-content {
+  flex: 0 1 34rem;
+  margin-left: 0 !important;
+  margin-right: auto !important;
   align-self: flex-end;
 }
-.hero-visual {
-  flex-shrink: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  align-self: flex-start; /* garde le logo MENO en haut à droite */
+
+.site-header.hero .hero-visual {
+  flex: 0 0 auto;
+  margin-left: auto;
+  align-self: flex-start;
 }
 .hero-logo {
   width: clamp(190px, 23vw, 295px);
