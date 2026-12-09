@@ -709,3 +709,40 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   .meno-splash--out { animation: none !important; opacity: 0; visibility: hidden; }
   .btn { transition: none; }
 }
+
+/* Arrivée latérale des éléments texte/boutons */
+@keyframes menoArriveGauche {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes menoArriveDroite {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero--hinge .title-brute {
+  animation: menoArriveGauche 0.7s ease-out both;
+}
+
+.hero--hinge .subtitle {
+  animation: menoArriveGauche 0.7s ease-out 0.12s both;
+}
+
+.hero--hinge .hero-actions {
+  animation: menoArriveDroite 0.7s ease-out 0.2s both;
+}
+
+/* On laisse .hero-logo avec son propre mouvement naturel */
