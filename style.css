@@ -701,6 +701,7 @@ section[id], header[id] { scroll-margin-top: 5rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .site-logo, .hero-logo, .site-header h1, .subtitle, .hero-actions, .form-status,
+  .hero--hinge .title-brute, .hero--hinge .subtitle, .hero--hinge .hero-actions,
   .meno-splash__mark, .meno-splash__word, .meno-splash__hint,
   .meno-city-pill-row.is-loading, .meno-city-pill-row.is-loading .meno-city-ok::after,
   .meno-geo-pill.is-loading .meno-geo-pill__icon { animation: none !important; opacity: 1; transform: none; }
@@ -710,7 +711,27 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   .btn { transition: none; }
 }
 
-/* Arrivée latérale des éléments texte/boutons */
+/* ===== Accueil : plein écran + fond rose étendu + arrivée latérale texte/boutons ===== */
+.site-header.hero.hero--hinge {
+  min-height: 100svh;
+  width: 100%;
+  border-radius: 0;
+  background-color: #f4bfd2; /* à ajuster selon la teinte exacte du fond rose de la photo */
+  color: var(--plum-deep);
+}
+
+.site-header.hero.hero--hinge::before {
+  background-image: var(--hero-img, url("./accueil_photo.avif"));
+  background-position: 65% center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.site-header.hero.hero--hinge h1,
+.site-header.hero.hero--hinge .subtitle {
+  color: var(--plum-deep);
+}
+
 @keyframes menoArriveGauche {
   from {
     opacity: 0;
@@ -745,4 +766,11 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   animation: menoArriveDroite 0.7s ease-out 0.2s both;
 }
 
-/* On laisse .hero-logo avec son propre mouvement naturel */
+/* On garde le mouvement naturel de .hero-logo intact */
+
+@media (max-width: 768px) {
+  .site-header.hero.hero--hinge::before {
+    background-position: center;
+    background-size: cover;
+  }
+}
