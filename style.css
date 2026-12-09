@@ -834,60 +834,6 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   background: var(--plum-deep);
   color: #ffffff;
 }
-/* Arrivée fluide des éléments texte/boutons */
-@keyframes menoArriveGauche {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes menoArriveDroite {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.hero--hinge .title-brute {
-  animation: menoArriveGauche 0.7s ease-out 0.15s both;
-}
-
-.hero--hinge .subtitle {
-  animation: menoArriveGauche 0.7s ease-out 0.25s both;
-}
-
-.hero--hinge .hero-actions {
-  animation: menoArriveGauche 0.7s ease-out 0.32s both;
-}
-
-@media (max-width: 820px) {
-  .home-page .hero-inner {
-    padding-top: 5rem;
-    gap: 1.5rem;
-  }
-
-  .home-page .hero-logo {
-    width: 115px;
-  }
-}
-
-@media (max-width: 760px) {
-  .home-page .main-nav.is-open,
-  .home-page .main-nav .nav-links.open {
-    background: rgba(167, 139, 250, 0.18);
-    backdrop-filter: blur(10px);
-  }
-}
-
 /* ===== Ordinateur : logo remonté juste sous les onglets à droite ===== */
 @media (min-width: 821px) {
   .home-page .hero-visual {
