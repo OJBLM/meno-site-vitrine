@@ -279,13 +279,11 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   background: var(--background); color: var(--foreground);
 }
 .meno-splash__bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--splash-bg, url("./chargement-page.avif"));
-  background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.4;
+  opacity: 0.58;
 }
+
 .meno-splash__veil {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: color-mix(in srgb, var(--background) 45%, transparent);
+  background: color-mix(in srgb, var(--background) 20%, transparent);
 }
 .meno-splash__inner { position: relative; z-index: 2; display: grid; justify-items: center; border: 0; background: transparent; box-shadow: none; }
 .meno-splash__mark {
