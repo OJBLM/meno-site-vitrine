@@ -1031,3 +1031,71 @@ body {
     padding-left: 1.5rem;
   }
 }
+/* ===== Section Meno Blog sur l'index ===== */
+.blog-spotlight {
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+  background: #ffffff;
+  scroll-margin-top: 4.5rem;
+}
+
+.blog-spotlight__container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.blog-spotlight__media {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--plum-deep, #3b1245);
+}
+
+.blog-spotlight__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.blog-spotlight__content {
+  max-width: 34rem;
+}
+
+.blog-spotlight__eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--lilac-deep, #6b247c);
+}
+
+.blog-spotlight__title {
+  margin: 0 0 1.15rem;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.12;
+  color: var(--plum, #3b1245);
+}
+
+.blog-spotlight__text {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--muted-foreground, #4a3b52);
+}
+
+@media (max-width: 860px) {
+  .blog-spotlight__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .blog-spotlight__content {
+    max-width: none;
+  }
+}
