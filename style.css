@@ -1047,6 +1047,7 @@ body {
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
+/* ===== Forçage cadrage Meno Blog en fin de fichier ===== */
 .blog-spotlight__media {
   border-radius: 1.25rem;
   overflow: hidden;
@@ -1056,11 +1057,13 @@ body {
 
 .blog-spotlight__img {
   display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 560px;
-  object-fit: cover;
-  object-position: center 22%;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 540px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto;
 }
 
 .blog-spotlight__content {
