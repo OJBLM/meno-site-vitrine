@@ -279,6 +279,12 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   background: var(--background); color: var(--foreground);
 }
 .meno-splash__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("./chargement-page.avif");
+  background-size: cover;
+  background-position: center;
   opacity: 0.58;
 }
 
