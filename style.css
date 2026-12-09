@@ -926,3 +926,110 @@ section[id], header[id] { scroll-margin-top: 5rem; }
     color: #fff;
   }
 }
+/* ===== Section Notre approche (inspiration Hinge) ===== */
+.approach-section {
+  background: var(--background, #faf7fc);
+  color: var(--foreground, #2b1233);
+  padding: clamp(4.5rem, 9vw, 8rem) clamp(1.5rem, 6vw, 5rem);
+}
+
+.approach-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.approach-eyebrow {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-sans, "Nunito", sans-serif);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--plum, #4a154b);
+}
+
+.approach-title {
+  margin: 0;
+  font-family: var(--font-display, "Fraunces", serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6.2vw, 5.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--plum, #3b1245);
+}
+
+.approach-highlight {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.25em;
+  white-space: nowrap;
+}
+
+.approach-circle {
+  position: absolute;
+  left: -6%;
+  top: -12%;
+  width: 112%;
+  height: 126%;
+  color: var(--lilac-deep, #7b2cbf);
+  pointer-events: none;
+}
+
+.approach-arrow-wrap {
+  display: flex;
+  justify-content: center;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+}
+
+.approach-arrow {
+  width: 72px;
+  height: 96px;
+  color: var(--salmon, #e07a6b);
+}
+
+.approach-body {
+  max-width: 500px;
+  justify-self: end;
+}
+
+.approach-body p {
+  margin: 0 0 1.8rem;
+  font-family: var(--font-sans, "Nunito", sans-serif);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--foreground, #3b1245);
+}
+
+.btn-approach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  background: var(--plum, #3b1245);
+  color: #ffffff;
+  font-family: var(--font-sans, "Nunito", sans-serif);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-approach:hover {
+  background: var(--lilac-deep, #6b247c);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .approach-body {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .approach-arrow-wrap {
+    justify-content: flex-start;
+    padding-left: 1.5rem;
+  }
+}
