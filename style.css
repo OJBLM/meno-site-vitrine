@@ -774,3 +774,43 @@ section[id], header[id] { scroll-margin-top: 5rem; }
     background-size: cover;
   }
 }
+/* Onglets transparents directement sur la photo sur l'accueil uniquement */
+.home-page .main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: none;
+  color: #fff;
+}
+
+.home-page .main-nav .nav-brand,
+.home-page .main-nav .nav-links a {
+  color: #fff;
+}
+
+.home-page .main-nav .nav-links a.active,
+.home-page .main-nav .nav-links a[aria-current="page"] {
+  border-bottom-color: #fff;
+}
+
+.home-page .main-nav .nav-links a.btn-nav {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.home-page .main-nav .nav-links a.btn-nav:hover {
+  background: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .home-page .main-nav.is-open,
+  .home-page .main-nav .nav-links.open {
+    background: rgba(59, 18, 69, 0.92);
+    backdrop-filter: blur(10px);
+  }
+}
