@@ -213,11 +213,13 @@ body {
   background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
 }
+
 .hero-inner {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1240px;
+  min-height: clamp(340px, 52vh, 520px);
   margin: 0 auto;
   flex: 1;
   display: flex;
@@ -229,9 +231,9 @@ body {
 .hero-content {
   flex: 1;
   max-width: 38rem;
-  margin: 0; /* enlève un éventuel margin: auto qui centrerait le bloc */
+  margin: 0 0 clamp(1.5rem, 4vh, 3.2rem) 0; /* un peu avant le bas */
+  align-self: flex-end;
 }
-
 .hero-visual {
   flex-shrink: 0;
   display: flex;
