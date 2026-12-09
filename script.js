@@ -19,6 +19,22 @@
     });
   }
 
+  /* --- Couleur des liens de navigation : pêche sur la photo, violet sur la partie blanche --- */
+  var nav = document.querySelector(".main-nav");
+  var hero = document.getElementById("accueil") || document.querySelector(".site-header.hero");
+  if (nav && hero) {
+    function updateNavTone() {
+      var navRect = nav.getBoundingClientRect();
+      var heroRect = hero.getBoundingClientRect();
+      var overHero = navRect.bottom <= heroRect.bottom && heroRect.bottom > navRect.height * 0.5;
+      nav.classList.toggle("is-over-hero", overHero);
+    }
+
+    window.addEventListener("scroll", updateNavTone, { passive: true });
+    window.addEventListener("resize", updateNavTone, { passive: true });
+    updateNavTone();
+  }
+
   /* --- Formulaire de préinscription (page preinscription.html) --- */
   var form = document.getElementById("signup-form");
   if (!form) { return; }
