@@ -1,96 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Meno mon cycle — Marketplace, application, tout savoir, blog & annuaire</title>
-  <meta name="description" content="Meno mon cycle : explorez la marketplace, découvrez l'univers avant l'arrivée de l'application, mon histoire, tout savoir, blog et annuaire." />
-  <meta name="theme-color" content="#efe9f8" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
-  <link rel="alternate icon" href="./favicon.png?v=2" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body class="home-page">
-  <div class="meno-splash" id="splash" role="status" aria-live="polite">
-    <div class="meno-splash__bg" aria-hidden="true"></div>
-    <div class="meno-splash__veil" aria-hidden="true"></div>
-    <div class="meno-splash__inner">
-      <img src="./logo-meno.png" alt="" class="meno-splash__mark" width="132" height="132" />
-      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
-      <p class="meno-splash__hint">Préparation de votre journée…</p>
-    </div>
-  </div>
-  <noscript><style>.meno-splash{display:none}</style></noscript>
-  <script>
-    (function () {
-      var splash = document.getElementById("splash");
-      if (!splash) return;
-      var startedAt = Date.now();
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var minHold = reduced ? 700 : 2400;
-      var maxWait = 3200;
-
-      function hideSplash() {
-        if (!splash || splash.dataset.closing) return;
-        splash.dataset.closing = "1";
-        splash.classList.add("meno-splash--out");
-        setTimeout(function () {
-          if (splash && splash.parentNode) splash.remove();
-        }, 500);
-      }
-
-      var ready = Promise.race([
-        new Promise(function (resolve) {
-          if (document.readyState === "complete") resolve();
-          else window.addEventListener("load", resolve, { once: true });
-        }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, maxWait);
-        })
-      ]);
-
-      ready.then(function () {
-        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
-        setTimeout(hideSplash, remaining);
-      });
-    })();
-  </script>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <nav class="main-nav" aria-label="Navigation principale">
-    <a href="index.html" class="nav-brand">
-      <img src="./favicon.svg?v=2" alt="" class="nav-logo" width="30" height="30" />
-      <span>Meno mon cycle</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="livre-blanc.html">Tout savoir</a></li>
-      <li><a href="annuaire.html">Annuaire</a></li>
-      <li><a href="marketplace.html">Marketplace</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="mon-histoire.html">Mon histoire</a></li>
-      <li><a href="application.html">L'application</a></li>
-      <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
-    </ul>
-  </nav>
-
-  <header id="accueil" class="site-header hero hero--hinge" style="--hero-img: url('./accueil_photo.avif');">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <h1 class="title-brute">Mon cycle, à mon rythme</h1>
-      </div>
-      <div class="hero-visual">
-        <img src="./logo-meno.png" alt="Logo officiel Meno mon cycle" class="hero-logo" />
-      </div>
-    </div>
-  </header>
-
-  <main id="contenu" class="hero-follow-up">
+<main id="contenu" class="hero-follow-up">
     <section class="approach-section" aria-labelledby="approach-title">
       <div class="approach-container">
         <div class="approach-header">
@@ -138,13 +46,27 @@
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <img src="./favicon.svg?v=2" alt="" class="footer-logo" width="30" height="30" />
-    <p>Meno mon cycle — Marketplace, application à venir, tout savoir, blog et annuaire.</p>
-    <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
-  </footer>
-  <script src="./script.js" defer></script>
-</body>
-</html>
+    <section id="meno-blog" class="blog-spotlight" aria-labelledby="meno-blog-title">
+      <div class="blog-spotlight__container">
+        <div class="blog-spotlight__media">
+          <img
+            src="./blog-page.avif"
+            alt="Échanges et partages d'expériences autour du cycle et du bien-être féminin"
+            class="blog-spotlight__img"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="blog-spotlight__content">
+          <p class="blog-spotlight__eyebrow">Meno Blog</p>
+          <h2 id="meno-blog-title" class="blog-spotlight__title">
+            Nous ne sommes pas des scientifiques!
+          </h2>
+          <p class="blog-spotlight__text">
+            Les femmes qui témoignent, conseillent, et partagent leur retour d'expérience, le font pour que nous puissions mieux vous comprendre et vous aider. Nous pouvons toujours nous améliorer et progresser ensemble dans notre quête de guidance et de bien-être.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
