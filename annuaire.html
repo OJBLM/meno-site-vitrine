@@ -32,32 +32,27 @@
       if (!splash) return;
       var startedAt = Date.now();
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var minHold = reduced ? 700 : 2400;
-      var maxWait = 3200;
+      var minHold = reduced ? 400 : 1200;
+      var hardCap = reduced ? 900 : 2500;
 
       function hideSplash() {
-        if (!splash || splash.dataset.closing) return;
-        splash.dataset.closing = "1";
-        splash.classList.add("meno-splash--out");
+        var el = document.getElementById("splash");
+        if (!el || el.dataset.closing) return;
+        el.dataset.closing = "1";
+        el.classList.add("meno-splash--out");
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
         setTimeout(function () {
-          if (splash && splash.parentNode) splash.remove();
-        }, 500);
+          if (el && el.parentNode) el.remove();
+        }, 350);
       }
 
-      var ready = Promise.race([
-        new Promise(function (resolve) {
-          if (document.readyState === "complete") resolve();
-          else window.addEventListener("load", resolve, { once: true });
-        }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, maxWait);
-        })
-      ]);
+      setTimeout(hideSplash, hardCap);
 
-      ready.then(function () {
+      window.addEventListener("load", function () {
         var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
         setTimeout(hideSplash, remaining);
-      });
+      }, { once: true });
     })();
   </script>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,7 +80,6 @@
   </header>
 
   <main class="container annuaire-page" id="contenu">
-    <!-- 1. Barre de localisation unique en haut + SOS Médecin et Pharmacie de garde -->
     <section class="meno-sos-card" aria-labelledby="titre-localisation">
       <div class="meno-sos-card__head">
         <span class="meno-sos-card__icon" aria-hidden="true">◎</span>
@@ -143,7 +137,6 @@
       </div>
     </section>
 
-    <!-- 2. Trouver mon médecin -->
     <section class="meno-hub-card meno-hub-card--lilac" aria-labelledby="hub-medecin-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-medecin" id="toggle-medecin">
         <span class="meno-hub-top">
@@ -198,7 +191,6 @@
       </div>
     </section>
 
-    <!-- 3. Trouver un psychologue -->
     <section class="meno-hub-card meno-hub-card--psy" aria-labelledby="hub-psy-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-psy" id="toggle-psy">
         <span class="meno-hub-top">
@@ -261,7 +253,6 @@
       </div>
     </section>
 
-    <!-- 4. Médecine douce -->
     <section class="meno-hub-card meno-hub-card--salmon" aria-labelledby="hub-douce-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-douce" id="toggle-douce">
         <span class="meno-hub-top">
@@ -299,7 +290,6 @@
       </div>
     </section>
 
-    <!-- 5. Coach pratique douce -->
     <section class="meno-hub-card meno-hub-card--plum" aria-labelledby="hub-coach-title">
       <button type="button" class="meno-hub-trigger" aria-expanded="false" aria-controls="panel-coach" id="toggle-coach">
         <span class="meno-hub-top">
