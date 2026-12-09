@@ -397,7 +397,11 @@ section[id], header[id] { scroll-margin-top: 5rem; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-.annuaire-page { display: grid; gap: 1.5rem; }
+.annuaire-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
 
 .meno-sos-card {
   background: linear-gradient(160deg, var(--violet-soft-card) 0%, #f8f1fc 58%, #fbe9e2 100%);
