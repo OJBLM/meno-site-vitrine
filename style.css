@@ -270,6 +270,64 @@ body {
 .page-hero.has-photo h1.title-brute { font-size: clamp(2.5rem, 6vw, 4.2rem); max-width: 14ch; }
 .page-hero.has-photo p { color: rgba(255, 255, 255, 0.94); max-width: 38rem; margin: 0; }
 
+/* ===== Variante éditoriale pour le header de « Mon histoire » ===== */
+.page-hero--editorial.has-photo {
+  min-height: clamp(500px, 78vh, 720px);
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  padding-top: 56vh;
+  padding-bottom: 3.5rem;
+}
+
+.page-hero--editorial.has-photo::before {
+  background-image:
+    linear-gradient(
+      95deg,
+      rgba(36, 10, 44, 0.84) 0%,
+      rgba(59, 18, 69, 0.68) 55%,
+      rgba(59, 18, 69, 0.36) 100%
+    ),
+    var(--hero-img, url("./mon_histoire_page.avif"));
+}
+
+.page-hero--editorial .page-hero__inner {
+  max-width: 52rem;
+  text-align: left;
+}
+
+.page-hero--editorial h1.title-brute.page-hero__title {
+  max-width: none;
+  text-align: left;
+  margin-bottom: 0.9rem;
+}
+
+.page-hero--editorial .page-hero__subtitle {
+  margin: 0 0 1.35rem;
+  max-width: 44rem;
+  text-align: left;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.page-hero--editorial .page-hero__lead {
+  margin: 0;
+  max-width: 48rem;
+  text-align: left;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+@media (max-width: 860px) {
+  .page-hero--editorial.has-photo {
+    padding-top: 44vh;
+    padding-bottom: 2.75rem;
+  }
+}
+
 /* ===== Écran de chargement ===== */
 .meno-splash {
   position: fixed; inset: 0; z-index: 90;
