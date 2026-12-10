@@ -1241,7 +1241,7 @@ body {
   opacity: 0.85;
 }
 
-/* ===== Mon histoire : aligné sur l'index (onglets sans fond blanc, découpe nette, 2 colonnes) ===== */
+/* ===== Mon histoire : bas droit (sans diagonale), sous-titre sur 1 ligne, 2 colonnes ===== */
 .home-page .main-nav {
   position: fixed;
   top: 0;
@@ -1264,11 +1264,10 @@ body {
   padding: 0;
   border-radius: 0 !important;
   border-bottom: none !important;
+  clip-path: none !important;
   background-color: var(--plum-deep, #3b1245);
   overflow: hidden;
   display: flex;
-  /* Découpe angulaire nette sans arrondi */
-  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
 }
 
 .home-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo::before {
@@ -1304,9 +1303,10 @@ body {
 }
 
 .home-page .page-hero--editorial .page-hero__left {
-  flex: 0 1 30rem;
+  flex: 0 1 auto;
   min-width: 0;
   margin-top: auto;
+  margin-bottom: 0;
 }
 
 .home-page .page-hero--editorial h1.title-brute.page-hero__title {
@@ -1317,12 +1317,13 @@ body {
   text-shadow: 0 2px 14px rgba(44, 19, 40, 0.38);
 }
 
-/* Sous-titre : plus fin, plus petit, juste sous le titre et séparé du grand paragraphe */
+/* Sous-titre sur une ligne, fin et petit, séparé du grand paragraphe */
 .home-page .page-hero--editorial .page-hero__subtitle {
   margin: 0;
-  max-width: 26rem;
+  max-width: none;
+  white-space: nowrap;
   text-align: left;
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
   font-weight: 400;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.88);
@@ -1345,16 +1346,26 @@ body {
   color: rgba(255, 255, 255, 0.96);
 }
 
-/* Masque tout éventuel badge crédit photo résiduel dans le hero */
-.home-page .site-header .photo-credit,
-.home-page .site-header .photo-credit-wrap {
+.home-page .page-hero--editorial .page-hero__lead strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Masque tout badge crédit photo éventuel sur le hero */
+.home-page .photo-credit,
+.home-page .photo-credit-wrap,
+.home-page .page-hero--editorial + [class*="credit"],
+.home-page .page-hero--editorial ~ [class*="credit"] {
   display: none !important;
 }
 
 @media (max-width: 900px) {
+  .home-page .hero-content {
+    margin-bottom: 2rem;
+  }
+
   .home-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo {
     min-height: auto;
-    clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
   }
 
   .home-page .page-hero--editorial .page-hero__inner {
@@ -1363,6 +1374,10 @@ body {
     align-items: flex-start;
     padding: 5.5rem clamp(1.25rem, 5vw, 3rem) 3.5rem;
     gap: 1.75rem;
+  }
+
+  .home-page .page-hero--editorial .page-hero__subtitle {
+    white-space: normal;
   }
 
   .home-page .page-hero--editorial .page-hero__left,
