@@ -1408,3 +1408,80 @@ body {
     max-width: 100%;
   }
 }
+/* ===== Section « Ma conviction » sur Mon histoire (hors .home-page) ===== */
+.story-follow-up .blog-spotlight {
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--background);
+}
+
+.story-follow-up .blog-spotlight__container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.story-follow-up .blog-spotlight__media {
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 540px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--salmon-soft, #f1e5dd);
+  box-shadow: var(--shadow-soft);
+}
+
+.story-follow-up .blog-spotlight__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: cover;
+  margin: 0 auto;
+}
+
+.story-follow-up .blog-spotlight__content {
+  max-width: 34rem;
+}
+
+.story-follow-up .blog-spotlight__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--lilac-deep);
+}
+
+.story-follow-up .blog-spotlight__title {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.12;
+  color: var(--plum);
+}
+
+.story-follow-up .blog-spotlight__text {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 860px) {
+  .story-follow-up .blog-spotlight__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .story-follow-up .blog-spotlight__media {
+    max-width: 100%;
+  }
+
+  .story-follow-up .blog-spotlight__content {
+    max-width: none;
+  }
+}
