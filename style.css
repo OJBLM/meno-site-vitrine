@@ -272,59 +272,105 @@ body {
 
 /* ===== Variante éditoriale pour le header de « Mon histoire » ===== */
 .page-hero--editorial.has-photo {
+  position: relative;
+  overflow: hidden;
   min-height: clamp(500px, 78vh, 720px);
-  justify-content: flex-start;
-  align-items: flex-start;
+  display: flex;
+  align-items: flex-end;
   text-align: left;
-  padding-top: 56vh;
-  padding-bottom: 3.5rem;
+  padding: 5.5rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  color: #ffffff;
+  border-bottom: none;
+  border-radius: 0;
+  background-color: var(--plum-deep, #3b1245);
+  /* Découpe angulaire nette / biseautée (ajuste les % si tu veux accentuer la pente) */
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
 }
 
 .page-hero--editorial.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-image:
     linear-gradient(
       95deg,
-      rgba(36, 10, 44, 0.84) 0%,
-      rgba(59, 18, 69, 0.68) 55%,
-      rgba(59, 18, 69, 0.36) 100%
+      rgba(36, 10, 44, 0.86) 0%,
+      rgba(59, 18, 69, 0.68) 52%,
+      rgba(59, 18, 69, 0.34) 100%
     ),
     var(--hero-img, url("./mon_histoire_page.avif"));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.page-hero--editorial.has-photo > * {
+  position: relative;
+  z-index: 1;
 }
 
 .page-hero--editorial .page-hero__inner {
-  max-width: 52rem;
-  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.page-hero--editorial .page-hero__left {
+  flex: 0 1 30rem;
+  min-width: 0;
 }
 
 .page-hero--editorial h1.title-brute.page-hero__title {
   max-width: none;
   text-align: left;
-  margin-bottom: 0.9rem;
+  margin: 0 0 0.45rem;
+  color: #ffffff;
 }
 
+/* Sous-titre : plus fin, plus petit, collé sous le titre et séparé du grand paragraphe */
 .page-hero--editorial .page-hero__subtitle {
-  margin: 0 0 1.35rem;
-  max-width: 44rem;
+  margin: 0;
+  max-width: 28rem;
   text-align: left;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  font-weight: 700;
-  line-height: 1.35;
-  color: #ffffff;
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Grand paragraphe placé à droite */
+.page-hero--editorial .page-hero__right {
+  flex: 1 1 34rem;
+  max-width: 44rem;
+  min-width: 0;
 }
 
 .page-hero--editorial .page-hero__lead {
   margin: 0;
-  max-width: 48rem;
   text-align: left;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   line-height: 1.68;
   color: rgba(255, 255, 255, 0.96);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .page-hero--editorial.has-photo {
-    padding-top: 44vh;
-    padding-bottom: 2.75rem;
+    padding: 5rem clamp(1.25rem, 5vw, 3rem) 2.75rem;
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+  }
+
+  .page-hero--editorial .page-hero__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .page-hero--editorial .page-hero__right {
+    max-width: 100%;
   }
 }
 
