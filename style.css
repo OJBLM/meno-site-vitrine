@@ -901,22 +901,33 @@ body {
 }
 
 /* ===== Index : titre aligné à gauche en bas, comme sur « Mon histoire » ===== */
-.home-page .hero-content {
-  margin-top: auto;
-  margin-bottom: 0;
+.home-page .site-header.hero.hero--hinge .hero-inner {
+  align-items: flex-end;
 }
 
-@media (max-width: 900px) {
-  .home-page .hero-content {
-    margin-top: auto;
-    margin-bottom: 0;
-  }
+.home-page .site-header.hero.hero--hinge .hero-content {
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  align-self: flex-start;
+  text-align: left;
 }
 
 .home-page .site-header.hero.hero--hinge h1,
+.home-page .site-header.hero.hero--hinge h1.title-brute,
 .home-page .site-header.hero.hero--hinge .subtitle {
   color: #fff;
+  text-align: left;
+  margin-left: 0;
   text-shadow: 0 2px 14px rgba(44, 19, 40, 0.38);
+}
+
+@media (max-width: 900px) {
+  .home-page .site-header.hero.hero--hinge .hero-content {
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    text-align: left;
+  }
 }
 
 .home-page .main-nav {
