@@ -276,7 +276,7 @@ body {
   overflow: hidden;
   min-height: clamp(500px, 78vh, 720px);
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   text-align: left;
   padding: 5.5rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
   color: #ffffff;
@@ -314,14 +314,16 @@ body {
 .page-hero--editorial .page-hero__inner {
   width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-top: clamp(2.5rem, 7vh, 5rem);
 }
 
 .page-hero--editorial .page-hero__left {
   flex: 0 1 30rem;
   min-width: 0;
+  transform: translateY(-1.5rem);
 }
 
 .page-hero--editorial h1.title-brute.page-hero__title {
