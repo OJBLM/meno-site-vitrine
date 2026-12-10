@@ -68,58 +68,144 @@
       <span>Meno mon cycle</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <ul class="nav-links" id="nav-links"><li><a href="mon-histoire.html" aria-current="page">Mon histoire</a></li><li><a href="application.html">L'application</a></li><li><a href="livre-blanc.html">Tout savoir</a></li><li><a href="blog.html">Blog</a></li><li><a href="marketplace.html">Marketplace</a></li><li><a href="annuaire.html">Annuaire</a></li><li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li></ul>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="mon-histoire.html" aria-current="page">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
+      <li><a href="livre-blanc.html">Tout savoir</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="annuaire.html">Annuaire</a></li>
+      <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
+    </ul>
   </nav>
 
-  <header class="page-hero has-photo" style="--hero-img: url('./mon_histoire_page.avif');"><h1 class="title-brute">Mon histoire</h1><p>Mon parcours et la démarche que je porte au quotidien.</p></header>
+  <header class="page-hero has-photo" style="--hero-img: url('./mon_histoire_page.avif');">
+    <h1 class="title-brute">Mon histoire</h1>
+    <p>Mon parcours et la démarche que je porte au quotidien.</p>
+  </header>
 
-  <main class="container" id="contenu">
-    <section class="card">
-      <p>
-        <span class="meno-brand">Meno Mon Cycle</span> pensée pour toutes les femmes, des premières règles jusqu'à la ménopause, avec ou sans cycle, 
-        qui ressentent des signaux que personne ne comprend, ne relie ou n'écoute vraiment. 
-        Je crois profondément que la technologie, mise au service des femmes, peut accélérer les chemins vers le diagnostic de 
-        pathologies douloureuses et invalidantes. Pour nous soigner, il faut faciliter le travail des profesionnels de santé grâce à
-        une description claire, précise et rigoureuse de nos symptômes. Parce que notre santé mérite d'être remise au cœur du village,
-        avec douceur, clarté et solidarité.
-      </p>
-      <p>22 ans de règles douloureuses longtemps restées sans explication, dont cinq années d'errance 
-        médicale en Bretagne. Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde, 
-        associée à une adénomyose avancée et à des adhérences touchant plusieurs organes. Je suis aujourd'hui reconnue en 
-        Affection Longue Durée (ALD).
-       </p>
-       <p>Depuis l'adolescence, j'ai souvent entendu des phrases qui banalisaient ce que je vivais : « Spasfon, mademoiselle, 
-         c'est le sort des femmes », ou encore, après quatre mois sans règles, « Ça vous dérange ? Non ? Le SOPK, 
-         ce n'est pas un drame ». Pourtant, il ne s'agissait pas d'un SOPK, mais d'ovaires globuleux interprétés à tort comme 
-         des kystes.
-       </p>
-      <p>Ce parcours m'a appris beaucoup sur ce qu'il manque aujourd'hui :
-      </p>
-      <p>Une vision d'ensemble plutôt que des morceaux isolés. Douleurs de règles, troubles digestifs, migraines importantes, 
-      hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils 
-      entre eux.
-      </p>
-      <p>Des parcours parfois loin et longs. Un examen d'IRM à Paris faute de place en Bretagne, un suivi neurologique à Bordeaux, 
-        des rendez-vous de gastro-entérologie ou de kinésithérapie spécialisée repoussés à 2027 : s'orienter demande énormément d'énergie et
-        d'organisation.
-      </p>
-      <p>Un entre-deux souvent solitaire. Entre deux rendez-vous médicaux, il est fréquent de se retrouver seule pour apprivoiser 
-        la douleur au quotidien, ajuster son alimentation ou échanger avec d'autres personnes qui comprennent vraiment. 
-        J'ai dû explorer et apprendre beaucoup de choses par moi-même.
-      </p>
-      <p>Inventer d'autres façons de travailler et d'agir. Vivre avec des douleurs chroniques multisymptômes rend le salariat 
-        classique difficile, une réalité que partagent de nombreuses femmes. Plutôt que de subir cette impasse, 
-        j'ai eu envie de transformer cette expérience en un élan utile pour nous toutes.
-       </p>  
-       <p>C'est de cette conviction qu'est né Meno mon cycle</p>  
-      <p>Meno Mon Cycle propose des informations et des outils d'accompagnement doux. Il ne remplace en aucun cas un avis médical, 
-        un diagnostic ou une prise en charge médicale.</p>
-    </section>
+  <main id="contenu" class="story-editorial">
+    <!-- Bloc 1 : Photo à gauche / Texte à droite -->
+    <article class="story-block story-block--media-left">
+      <div class="story-block__media photo-credit-wrap">
+        <img
+          src="./histoire-1.avif"
+          alt="Illustration éditoriale pour Meno mon cycle"
+          class="story-block__img"
+          loading="lazy"
+        />
+        <span class="photo-credit">Photo : Crédit à compléter</span>
+      </div>
+      <div class="story-block__content">
+        <p>
+          <span class="meno-brand">Meno Mon Cycle</span> pensée pour toutes les femmes, des premières règles jusqu'à la ménopause, avec ou sans cycle,
+          qui ressentent des signaux que personne ne comprend, ne relie ou n'écoute vraiment.
+          Je crois profondément que la technologie, mise au service des femmes, peut accélérer les chemins vers le diagnostic de
+          pathologies douloureuses et invalidantes. Pour nous soigner, il faut faciliter le travail des profesionnels de santé grâce à
+          une description claire, précise et rigoureuse de nos symptômes. Parce que notre santé mérite d'être remise au cœur du village,
+          avec douceur, clarté et solidarité.
+        </p>
+        <p>
+          22 ans de règles douloureuses longtemps restées sans explication, dont cinq années d'errance
+          médicale en Bretagne. Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde,
+          associée à une adénomyose avancée et à des adhérences touchant plusieurs organes. Je suis aujourd'hui reconnue en
+          Affection Longue Durée (ALD).
+        </p>
+      </div>
+    </article>
+
+    <!-- Bloc 2 : Texte à gauche / Photo à droite -->
+    <article class="story-block story-block--media-right">
+      <div class="story-block__content">
+        <p>
+          Depuis l'adolescence, j'ai souvent entendu des phrases qui banalisaient ce que je vivais : « Spasfon, mademoiselle,
+          c'est le sort des femmes », ou encore, après quatre mois sans règles, « Ça vous dérange ? Non ? Le SOPK,
+          ce n'est pas un drame ». Pourtant, il ne s'agissait pas d'un SOPK, mais d'ovaires globuleux interprétés à tort comme
+          des kystes.
+        </p>
+      </div>
+      <div class="story-block__media photo-credit-wrap">
+        <img
+          src="./histoire-2.avif"
+          alt="Illustration éditoriale sur l'écoute et le parcours de soin"
+          class="story-block__img"
+          loading="lazy"
+        />
+        <span class="photo-credit">Photo : Crédit à compléter</span>
+      </div>
+    </article>
+
+    <!-- Bloc 3 : Bandeau pleine largeur avec photo de fond au format paysage -->
+    <article class="story-banner" style="--story-banner-bg: url('./histoire-bandeau-paysage.avif');">
+      <div class="story-banner__inner">
+        <h2 class="story-banner__title">Ce parcours m'a appris beaucoup sur ce qu'il manque aujourd'hui</h2>
+        <p class="story-banner__text">
+          Une vision d'ensemble plutôt que des morceaux isolés. Douleurs de règles, troubles digestifs, migraines importantes,
+          hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils
+          entre eux.
+        </p>
+      </div>
+      <span class="photo-credit">Photo : Crédit à compléter</span>
+    </article>
+
+    <!-- Bloc 4 : Photo à gauche / Texte à droite -->
+    <article class="story-block story-block--media-left">
+      <div class="story-block__media photo-credit-wrap">
+        <img
+          src="./histoire-4.avif"
+          alt="Illustration éditoriale sur les parcours médicaux et l'organisation"
+          class="story-block__img"
+          loading="lazy"
+        />
+        <span class="photo-credit">Photo : Crédit à compléter</span>
+      </div>
+      <div class="story-block__content">
+        <p>
+          Des parcours parfois loin et longs. Un examen d'IRM à Paris faute de place en Bretagne, un suivi neurologique à Bordeaux,
+          des rendez-vous de gastro-entérologie ou de kinésithérapie spécialisée repoussés à 2027 : s'orienter demande énormément d'énergie et
+          d'organisation.
+        </p>
+        <p>
+          Un entre-deux souvent solitaire. Entre deux rendez-vous médicaux, il est fréquent de se retrouver seule pour apprivoiser
+          la douleur au quotidien, ajuster son alimentation ou échanger avec d'autres personnes qui comprennent vraiment.
+          J'ai dû explorer et apprendre beaucoup de choses par moi-même.
+        </p>
+      </div>
+    </article>
+
+    <!-- Bloc 5 : Texte à gauche / Photo à droite -->
+    <article class="story-block story-block--media-right">
+      <div class="story-block__content">
+        <p>
+          Inventer d'autres façons de travailler et d'agir. Vivre avec des douleurs chroniques multisymptômes rend le salariat
+          classique difficile, une réalité que partagent de nombreuses femmes. Plutôt que de subir cette impasse,
+          j'ai eu envie de transformer cette expérience en un élan utile pour nous toutes.
+        </p>
+        <p>
+          C'est de cette conviction qu'est né Meno mon cycle
+        </p>
+        <p class="story-block__disclaimer">
+          Meno Mon Cycle propose des informations et des outils d'accompagnement doux. Il ne remplace en aucun cas un avis médical,
+          un diagnostic ou une prise en charge médicale.
+        </p>
+      </div>
+      <div class="story-block__media photo-credit-wrap">
+        <img
+          src="./histoire-5.avif"
+          alt="Illustration éditoriale Meno mon cycle"
+          class="story-block__img"
+          loading="lazy"
+        />
+        <span class="photo-credit">Photo : Crédit à compléter</span>
+      </div>
+    </article>
   </main>
 
   <footer class="site-footer">
     <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="footer-logo" width="30" height="30" />
     <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p class="footer-credits">Crédits photos : libres de droits par Nick Fancher sur Pexels.</p>
+    <p class="footer-credits">Logos Meno mon cycle : créations originales d'Oriane Jasmin Laroche (dépôt e-Soleau INPI Novembre 2026).</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
   <script src="./script.js" defer></script>
