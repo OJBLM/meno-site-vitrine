@@ -1114,3 +1114,8 @@ body {
     max-width: none;
   }
 }
+/* ===== Pied de page : crédit visuels ===== */
+.footer-credits {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
