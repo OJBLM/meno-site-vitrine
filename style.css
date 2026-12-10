@@ -900,8 +900,17 @@ body {
   filter: drop-shadow(0 8px 20px rgba(59, 18, 69, 0.22));
 }
 
+/* ===== Index : titre aligné à gauche en bas, comme sur « Mon histoire » ===== */
 .home-page .hero-content {
   margin-top: auto;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .home-page .hero-content {
+    margin-top: auto;
+    margin-bottom: 0;
+  }
 }
 
 .home-page .site-header.hero.hero--hinge h1,
