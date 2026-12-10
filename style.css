@@ -1487,3 +1487,68 @@ body {
     max-width: none;
   }
 }
+/* ===== Positionnement identique des titres : à gauche, juste sous le milieu de l'image ===== */
+.home-page .site-header.hero.hero--hinge,
+.page-hero--editorial.has-photo {
+  position: relative !important;
+  min-height: clamp(540px, 82vh, 760px) !important;
+}
+
+/* 1. Accueil : « Mon cycle, à mon rythme » */
+.home-page .site-header.hero.hero--hinge .hero-content {
+  position: absolute !important;
+  top: 56% !important;
+  left: clamp(1.25rem, 5vw, 4rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: min(36rem, 85vw) !important;
+  text-align: left !important;
+  z-index: 2 !important;
+}
+
+.home-page .site-header.hero.hero--hinge h1.title-brute {
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+/* 2. Mon histoire : « Meno mon cycle » + sous-titre au même niveau à gauche */
+.page-hero--editorial.has-photo .page-hero__left {
+  position: absolute !important;
+  top: 56% !important;
+  left: clamp(1.25rem, 5vw, 4rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: min(30rem, 44vw) !important;
+  text-align: left !important;
+  transform: none !important;
+  z-index: 2 !important;
+}
+
+.page-hero--editorial.has-photo .page-hero__title,
+.page-hero--editorial.has-photo .page-hero__subtitle {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+/* Garde le paragraphe de droite en bas à droite sur Mon histoire */
+.page-hero--editorial.has-photo .page-hero__right {
+  margin-left: auto !important;
+  margin-top: auto !important;
+  align-self: flex-end !important;
+}
+
+/* Mobile : retour en flux normal pour éviter tout chevauchement */
+@media (max-width: 900px) {
+  .home-page .site-header.hero.hero--hinge .hero-content,
+  .page-hero--editorial.has-photo .page-hero__left {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    max-width: 100% !important;
+    margin-top: 8rem !important;
+  }
+}
