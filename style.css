@@ -1552,3 +1552,13 @@ body {
     margin-top: 8rem !important;
   }
 }
+/* ===== Respiration entre le titre et le sous-titre sur Mon histoire ===== */
+.page-hero--editorial.has-photo h1.title-brute.page-hero__title {
+  margin-bottom: 1.15rem !important;
+  line-height: 1.05 !important;
+}
+
+.page-hero--editorial.has-photo .page-hero__subtitle {
+  margin-top: 0.35rem !important;
+  line-height: 1.45 !important;
+}
