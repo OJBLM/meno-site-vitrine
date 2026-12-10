@@ -1161,25 +1161,32 @@ body {
 }
 
 /* ===== Forçage cadrage Meno Blog en fin de fichier ===== */
+.home-page .blog-spotlight__media,
 .blog-spotlight__media {
   position: relative;
+  display: block;
   justify-self: center;
-  width: fit-content;
-  max-width: 100%;
+  width: 100%;
+  max-width: 540px;
   border-radius: 1.25rem;
   overflow: hidden;
   background: #f1e5dd;
   box-shadow: var(--shadow-soft);
+  opacity: 1;
+  visibility: visible;
 }
 
+.home-page .blog-spotlight__img,
 .blog-spotlight__img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
   max-height: 540px;
-  object-fit: contain;
+  object-fit: cover;
   margin: 0 auto;
+  opacity: 1;
+  visibility: visible;
 }
 
 .photo-credit,
@@ -1229,6 +1236,10 @@ body {
   .blog-spotlight__container {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .blog-spotlight__media {
+    max-width: 100%;
   }
 
   .blog-spotlight__content {
