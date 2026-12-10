@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mon histoire — Meno mon cycle</title>
-  <meta name="description" content="Mon parcours et ce qui m'a poussée à lancer Meno mon cycle." />
+  <title>Meno mon cycle — Marketplace, application, tout savoir, blog & annuaire</title>
+  <meta name="description" content="Meno mon cycle : explorez la marketplace, découvrez l'univers avant l'arrivée de l'application, mon histoire, tout savoir, blog et annuaire." />
   <meta name="theme-color" content="#efe9f8" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
   <link rel="alternate icon" href="./favicon.png?v=2" />
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body class="home-page">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
     <div class="meno-splash__bg" aria-hidden="true"></div>
     <div class="meno-splash__veil" aria-hidden="true"></div>
@@ -64,148 +64,109 @@
 
   <nav class="main-nav" aria-label="Navigation principale">
     <a href="index.html" class="nav-brand">
-      <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="nav-logo" width="30" height="30" />
+      <img src="./favicon.svg?v=2" alt="" class="nav-logo" width="30" height="30" />
       <span>Meno mon cycle</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="mon-histoire.html" aria-current="page">Mon histoire</a></li>
-      <li><a href="application.html">L'application</a></li>
       <li><a href="livre-blanc.html">Tout savoir</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="marketplace.html">Marketplace</a></li>
       <li><a href="annuaire.html">Annuaire</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="#meno-blog">Blog</a></li>
+      <li><a href="mon-histoire.html">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
       <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
     </ul>
   </nav>
 
-  <header class="page-hero page-hero--editorial has-photo" style="--hero-img: url('./mon_histoire_page.avif');">
-    <div class="page-hero__inner">
-      <h1 class="title-brute page-hero__title">Meno mon cycle</h1>
-      <p class="page-hero__subtitle">Mon histoire, mon parcours, et la démarche que je porte au quotidien.</p>
-      <p class="page-hero__lead">
-        Meno Mon Cycle pensée pour toutes les femmes, des premières règles jusqu'à la ménopause, avec ou sans cycle,
-        qui ressentent des signaux que personne ne comprend, ne relie ou n'écoute vraiment.
-        Je crois profondément que la technologie, mise au service des femmes, peut accélérer les chemins vers le diagnostic de
-        pathologies douloureuses et invalidantes. Pour nous soigner, il faut faciliter le travail des profesionnels de santé grâce à
-        une description claire, précise et rigoureuse de nos symptômes. Parce que notre santé mérite d'être remise au cœur du village,
-        avec douceur, clarté et solidarité.
-      </p>
+  <header id="accueil" class="site-header hero hero--hinge" style="--hero-img: url('./accueil_photo.avif');">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1 class="title-brute">Mon cycle, à mon rythme</h1>
+      </div>
+      <div class="hero-visual">
+        <img src="./logo-meno.png" alt="Logo officiel Meno mon cycle" class="hero-logo" />
+      </div>
     </div>
   </header>
 
-  <main id="contenu" class="story-editorial">
-    <!-- Bloc 1 : Photo à gauche / Texte à droite -->
-    <article class="story-block story-block--media-left">
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-1.avif"
-          alt="Illustration éditoriale pour Meno mon cycle"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
-      </div>
-      <div class="story-block__content">
-        <p>
-          22 ans de règles douloureuses longtemps restées sans explication, dont cinq années d'errance
-          médicale en Bretagne. Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde,
-          associée à une adénomyose avancée et à des adhérences touchant plusieurs organes. Je suis aujourd'hui reconnue en
-          Affection Longue Durée (ALD).
-        </p>
-      </div>
-    </article>
+  <main id="contenu" class="hero-follow-up">
+    <section class="approach-section" aria-labelledby="approach-title">
+      <div class="approach-container">
+        <div class="approach-header">
+          <p class="approach-eyebrow">Notre approche</p>
+          <h2 id="approach-title" class="approach-title">
+            Faîtes de votre<br />
+            bien-être, votre
+            <span class="approach-highlight">
+              priorité.
+              <svg class="approach-circle" viewBox="0 0 260 95" fill="none" aria-hidden="true">
+                <path
+                  d="M238 24C198 7 82 5 34 25C-8 43 4 74 56 83C118 93 218 84 246 57C266 38 232 16 174 14"
+                  stroke="currentColor"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+        </div>
 
-    <!-- Bloc 2 : Texte à gauche / Photo à droite -->
-    <article class="story-block story-block--media-right">
-      <div class="story-block__content">
-        <p>
-          Depuis l'adolescence, j'ai souvent entendu des phrases qui banalisaient ce que je vivais : « Spasfon, mademoiselle,
-          c'est le sort des femmes », ou encore, après quatre mois sans règles, « Ça vous dérange ? Non ? Le SOPK,
-          ce n'est pas un drame ». Pourtant, il ne s'agissait pas d'un SOPK, mais d'ovaires globuleux interprétés à tort comme
-          des kystes.
-        </p>
-      </div>
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-2.avif"
-          alt="Illustration éditoriale sur l'écoute et le parcours de soin"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
-      </div>
-    </article>
+        <div class="approach-arrow-wrap" aria-hidden="true">
+          <svg class="approach-arrow" viewBox="0 0 90 120" fill="none">
+            <path
+              d="M12 8C16 54 42 88 78 106"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M58 109L80 107L72 86"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
 
-    <!-- Bloc 3 : Bandeau pleine largeur avec photo de fond au format paysage -->
-    <article class="story-banner" style="--story-banner-bg: url('./histoire-bandeau-paysage.avif');">
-      <div class="story-banner__inner">
-        <h2 class="story-banner__title">Ce parcours m'a appris beaucoup sur ce qu'il manque aujourd'hui</h2>
-        <p class="story-banner__text">
-          Une vision d'ensemble plutôt que des morceaux isolés. Douleurs de règles, troubles digestifs, migraines importantes,
-          hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils
-          entre eux.
-        </p>
+        <div class="approach-body">
+          <p>
+            Meno mon cycle est parti de la conviction que chaque femme qui cherche à se sentir bien doit être capable de trouver toutes les solutions possibles pour. En plus du site, l'application est pensée par une femme pour des femmes, donc nous avons toutes les clefs pour vous comprendre, vous suivre, et vous écouter. Nous sommes à vos côtés et à portée de main.
+          </p>
+          <a href="application.html" class="btn-approach">Découvrir notre approche</a>
+        </div>
       </div>
-      <span class="photo-credit">Photo : Crédit à compléter</span>
-    </article>
+    </section>
 
-    <!-- Bloc 4 : Photo à gauche / Texte à droite -->
-    <article class="story-block story-block--media-left">
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-4.avif"
-          alt="Illustration éditoriale sur les parcours médicaux et l'organisation"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
-      </div>
-      <div class="story-block__content">
-        <p>
-          Des parcours parfois loin et longs. Un examen d'IRM à Paris faute de place en Bretagne, un suivi neurologique à Bordeaux,
-          des rendez-vous de gastro-entérologie ou de kinésithérapie spécialisée repoussés à 2027 : s'orienter demande énormément d'énergie et
-          d'organisation.
-        </p>
-        <p>
-          Un entre-deux souvent solitaire. Entre deux rendez-vous médicaux, il est fréquent de se retrouver seule pour apprivoiser
-          la douleur au quotidien, ajuster son alimentation ou échanger avec d'autres personnes qui comprennent vraiment.
-          J'ai dû explorer et apprendre beaucoup de choses par moi-même.
-        </p>
-      </div>
-    </article>
+    <section id="meno-blog" class="blog-spotlight" aria-labelledby="meno-blog-title">
+    <div class="blog-spotlight__container">
+        <div class="photo-credit-wrap blog-spotlight__media">
+          <img
+            src="./blog-page.avif"
+            alt="Portrait artistique avec fumée violette et lunettes, par Nick Fancher sur Pexels"
+            class="blog-spotlight__img"
+            loading="lazy"
+          />
+          <span class="photo-credit">Photo : Nick Fancher sur Pexels</span>
+        </div>
 
-    <!-- Bloc 5 : Texte à gauche / Photo à droite -->
-    <article class="story-block story-block--media-right">
-      <div class="story-block__content">
-        <p>
-          Inventer d'autres façons de travailler et d'agir. Vivre avec des douleurs chroniques multisymptômes rend le salariat
-          classique difficile, une réalité que partagent de nombreuses femmes. Plutôt que de subir cette impasse,
-          j'ai eu envie de transformer cette expérience en un élan utile pour nous toutes.
-        </p>
-        <p>
-          C'est de cette conviction qu'est né Meno mon cycle
-        </p>
-        <p class="story-block__disclaimer">
-          Meno Mon Cycle propose des informations et des outils d'accompagnement doux. Il ne remplace en aucun cas un avis médical,
-          un diagnostic ou une prise en charge médicale.
-        </p>
+        <div class="blog-spotlight__content">
+          <p class="blog-spotlight__eyebrow">Meno Blog</p>
+          <h2 id="meno-blog-title" class="blog-spotlight__title">
+            Nous ne sommes pas des scientifiques!
+          </h2>
+          <p class="blog-spotlight__text">
+            Les femmes qui témoignent, conseillent, et partagent leur retour d'expérience, le font pour que nous puissions mieux vous comprendre et vous aider. Nous pouvons toujours nous améliorer et progresser ensemble dans notre quête de guidance et de bien-être.
+          </p>
+        </div>
       </div>
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-5.avif"
-          alt="Illustration éditoriale Meno mon cycle"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
-      </div>
-    </article>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="footer-logo" width="30" height="30" />
-    <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+ <footer class="site-footer">
+    <img src="./favicon.svg?v=2" alt="" class="footer-logo" width="30" height="30" />
+    <p>Meno mon cycle — Marketplace, application à venir, tout savoir, blog et annuaire.</p>
     <p class="footer-credits">Crédits photos : libres de droits par Nick Fancher sur Pexels.</p>
     <p class="footer-credits">Logos Meno mon cycle : créations originales d'Oriane Jasmin Laroche (dépôt e-Soleau INPI Novembre 2026).</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
