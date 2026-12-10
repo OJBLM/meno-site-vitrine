@@ -1231,3 +1231,134 @@ body {
   font-size: 0.8rem;
   opacity: 0.85;
 }
+
+/* ===== Mon histoire : aligné sur l'index (onglets sans fond blanc, découpe nette, 2 colonnes) ===== */
+.home-page .main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.home-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo {
+  position: relative;
+  min-height: 100svh;
+  height: auto;
+  width: 100%;
+  padding: 0;
+  border-radius: 0 !important;
+  border-bottom: none !important;
+  background-color: var(--plum-deep, #3b1245);
+  overflow: hidden;
+  display: flex;
+  /* Découpe angulaire nette sans arrondi */
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+}
+
+.home-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      95deg,
+      rgba(36, 10, 44, 0.84) 0%,
+      rgba(59, 18, 69, 0.66) 52%,
+      rgba(59, 18, 69, 0.34) 100%
+    ),
+    var(--hero-img, url("./mon_histoire_page.avif"));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.home-page .page-hero--editorial .page-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100svh;
+  padding: 5.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.home-page .page-hero--editorial .page-hero__left {
+  flex: 0 1 30rem;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.home-page .page-hero--editorial h1.title-brute.page-hero__title {
+  max-width: none;
+  text-align: left;
+  margin: 0 0 0.45rem;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(44, 19, 40, 0.38);
+}
+
+/* Sous-titre : plus fin, plus petit, juste sous le titre et séparé du grand paragraphe */
+.home-page .page-hero--editorial .page-hero__subtitle {
+  margin: 0;
+  max-width: 26rem;
+  text-align: left;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: none;
+}
+
+/* Grand paragraphe à droite */
+.home-page .page-hero--editorial .page-hero__right {
+  flex: 1 1 34rem;
+  max-width: 44rem;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.home-page .page-hero--editorial .page-hero__lead {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+/* Masque tout éventuel badge crédit photo résiduel dans le hero */
+.home-page .site-header .photo-credit,
+.home-page .site-header .photo-credit-wrap {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .home-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo {
+    min-height: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+  }
+
+  .home-page .page-hero--editorial .page-hero__inner {
+    min-height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5.5rem clamp(1.25rem, 5vw, 3rem) 3.5rem;
+    gap: 1.75rem;
+  }
+
+  .home-page .page-hero--editorial .page-hero__left,
+  .home-page .page-hero--editorial .page-hero__right {
+    margin-top: 0;
+    max-width: 100%;
+  }
+}
