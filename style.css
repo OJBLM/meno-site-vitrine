@@ -2190,18 +2190,20 @@ body {
 
 #ma-reaction .blog-spotlight__media {
   order: 1;
+  display: flex;
+  justify-content: center;
 }
 
 #ma-reaction .blog-spotlight__content {
   order: 2;
 }
 
-/* ===== Recadrage propre du visuel cliquable (#ma-reaction) ===== */
+/* ===== Recadrage propre du visuel cliquable (#ma-reaction) : sans coupure ===== */
 #ma-reaction .blog-spotlight__motion-link {
   display: block;
+  width: 100%;
+  max-width: 340px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-height: 460px;
   border-radius: 18px;
   box-shadow: 0 14px 32px rgba(45, 13, 56, 0.16);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -2216,9 +2218,9 @@ body {
 #ma-reaction .blog-spotlight__img,
 #ma-reaction .blog-spotlight__img--motion {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
   display: block;
 }
 
@@ -2236,15 +2238,18 @@ body {
 }
 
 @media (max-width: 900px) {
-  #ma-reaction .blog-spotlight__motion-link {
-    aspect-ratio: 3 / 4;
-    max-height: 420px;
+  #ma-reaction .blog-spotlight__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
-}
 
   #ma-reaction .blog-spotlight__media,
   #ma-reaction .blog-spotlight__content {
     order: initial;
+  }
+
+  #ma-reaction .blog-spotlight__motion-link {
+    max-width: 280px;
   }
 }
 
