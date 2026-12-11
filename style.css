@@ -2256,71 +2256,102 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #ma-reaction .blog-spotlight__img--motion {
     animation: none;
-  }
-}
-.ts-edito {
+  }/* ==========================================================================
+   Page Tout savoir — Édito "Vos besoins" (3 lignes max, cercle main levée),
+   flèche courbe vers le quiz et cartes quiz en slide (50 % de largeur, centré)
+   ========================================================================== */
+
+.tout-savoir-page .ts-home-section {
   background: #f5effa;
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
   color: #3a1247;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 7vw, 6rem);
 }
 
-.ts-edito__inner {
+.ts-home-section__wrap {
   max-width: 1240px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
 }
 
-.ts-edito__kicker {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
+.ts-home-section__top {
+  max-width: 980px;
+}
+
+.ts-home-section__kicker {
+  margin: 0 0 1.15rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #3a1247;
 }
 
-.ts-edito__title {
+.ts-home-section__title {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.55rem);
-  line-height: 1.12;
+  font-size: clamp(1.32rem, 1.9vw, 1.78rem);
+  line-height: 1.38;
   font-weight: 600;
   color: #3a1247;
 }
 
-.ts-edito__cta-word {
+.ts-home-section__ring-wrap {
+  position: relative;
   display: inline-block;
-  padding: 0.04em 0.35em;
-  border: 2px solid #8b63c7;
-  border-radius: 999px;
+  padding: 0.08em 0.25em;
+  white-space: nowrap;
 }
 
-.ts-edito__arrow {
-  margin-top: 1.25rem;
+.ts-home-section__ring-label {
+  position: relative;
+  z-index: 1;
+}
+
+.ts-home-section__ring-svg {
+  position: absolute;
+  inset: -0.22em -0.24em;
+  width: calc(100% + 0.48em);
+  height: calc(100% + 0.44em);
+  color: #8b63c7;
+  pointer-events: none;
+}
+
+.ts-home-section__arrow {
+  display: inline-flex;
+  margin-top: 1.15rem;
+  margin-left: clamp(2rem, 12vw, 9rem);
   padding: 0;
   border: 0;
   background: none;
-  color: #e28a6b;
+  color: #e48c6e;
   cursor: pointer;
   transition: transform 0.25s ease;
 }
 
-.ts-edito__arrow:hover {
-  transform: translate(4px, 4px);
+.ts-home-section__arrow:hover {
+  transform: translate(5px, 6px);
 }
 
-.ts-edito__arrow svg {
-  width: 78px;
+.ts-home-section__arrow svg {
+  width: 112px;
   height: auto;
 }
 
-.ts-quiz-box {
+.ts-home-section__quiz-row {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ts-quiz-card-shell {
+  width: 50vw;
+  min-width: 300px;
+  max-width: 720px;
   background: #ffffff;
-  border-radius: 24px;
-  padding: 1.75rem;
-  box-shadow: 0 18px 40px rgba(58, 18, 71, 0.08);
+  border-radius: 26px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  box-shadow: 0 20px 46px rgba(58, 18, 71, 0.09);
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .ts-quiz-track {
@@ -2329,7 +2360,10 @@ body {
 }
 
 .ts-quiz-slide {
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
 }
 
@@ -2342,25 +2376,28 @@ body {
 }
 
 .ts-quiz-question {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.25rem;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.35rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   line-height: 1.3;
   color: #2d0d38;
 }
 
 .ts-quiz-options {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .ts-quiz-option {
+  width: 100%;
   text-align: left;
-  padding: 0.85rem 1rem;
+  padding: 0.92rem 1.1rem;
   border-radius: 14px;
-  border: 1px solid #e3d6f2;
+  border: 1px solid #e2d5f2;
   background: #faf7fd;
   color: #2d0d38;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.96rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -2371,7 +2408,7 @@ body {
   border-color: #7b52ab;
 }
 
-.ts-quiz-nav {
+.ts-quiz-controls {
   margin-top: 1.5rem;
   display: flex;
   align-items: center;
@@ -2379,13 +2416,13 @@ body {
   gap: 0.75rem;
 }
 
-.ts-quiz-btn {
-  padding: 0.45rem 0.9rem;
+.ts-quiz-navbtn {
+  padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid #d5c2ec;
   background: #ffffff;
   color: #3a1247;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2412,7 +2449,12 @@ body {
 }
 
 @media (max-width: 900px) {
-  .ts-edito__inner {
-    grid-template-columns: 1fr;
+  .ts-quiz-card-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ts-home-section__arrow {
+    margin-left: 1.25rem;
   }
 }
