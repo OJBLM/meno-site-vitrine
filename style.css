@@ -2037,3 +2037,124 @@ body {
 .common-points--violet .common-points__frame {
   box-shadow: 0 20px 42px rgba(10, 2, 14, 0.42);
 }
+/* ===== Bandeau violet sans illustration + phrase & bouton en bas à droite ===== */
+.common-points--violet {
+  background: var(--plum, #2d0d38);
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__eyebrow {
+  color: #e6c6f2;
+}
+
+.common-points--violet .common-points__title,
+.common-points--violet .common-points__lead {
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__copy,
+.common-points--violet .common-points__status {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.common-points--violet .common-points__nav {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__nav:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.common-points--violet .common-points__dot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.common-points--violet .common-points__dot.is-active {
+  background: #ffffff;
+}
+
+.common-points__lead {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.common-points__body {
+  margin: 0;
+}
+
+.common-points--no-stage .common-points__container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 2.5rem;
+}
+
+.common-points__aside-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1.15rem;
+}
+
+.common-points__closing {
+  margin: 0;
+  max-width: 30rem;
+}
+
+.common-points__quote-mark {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.25rem;
+}
+
+.common-points__closing-text {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.common-points__pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--plum, #2d0d38);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(10, 2, 14, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.common-points__pill-btn:hover,
+.common-points__pill-btn:focus-visible {
+  background: #f3e6f7;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(10, 2, 14, 0.36);
+}
+
+@media (max-width: 900px) {
+  .common-points--no-stage .common-points__container {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .common-points__aside-bottom {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
