@@ -1785,3 +1785,134 @@ body {
   line-height: 1;
   color: var(--lilac-deep);
 }
+/* ===== Section « Nos points communs » : texte + paragraphe lié à gauche, 3 photos à droite ===== */
+.common-points {
+  width: 100%;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--background, #ffffff);
+  color: var(--plum, #2d0d38);
+}
+
+.common-points__container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.common-points__left {
+  text-align: left;
+  position: sticky;
+  top: 6.5rem;
+}
+
+.common-points__eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--lilac-deep, #6d287d);
+}
+
+.common-points__title {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: var(--plum, #2d0d38);
+}
+
+.common-points__copy-wrap {
+  position: relative;
+  min-height: 10.5rem;
+  display: grid;
+  align-items: start;
+}
+
+.common-points__copy {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--muted-foreground, #4a3b52);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+  pointer-events: none;
+}
+
+.common-points__copy.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.common-points__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  align-items: stretch;
+}
+
+.common-points__card {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--salmon-soft, #f1e5dd);
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  opacity: 0.72;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.common-points__card:hover,
+.common-points__card:focus-visible {
+  opacity: 0.95;
+  transform: translateY(-4px);
+}
+
+.common-points__card.is-active {
+  opacity: 1;
+  border-color: var(--plum, #2d0d38);
+  box-shadow: 0 14px 30px rgba(45, 13, 56, 0.16);
+}
+
+.common-points__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .common-points__container {
+    grid-template-columns: 1fr;
+  }
+
+  .common-points__left {
+    position: static;
+  }
+
+  .common-points__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .common-points__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .common-points__card {
+    aspect-ratio: 4 / 3;
+  }
+}
