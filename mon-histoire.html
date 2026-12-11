@@ -281,110 +281,142 @@
           J’en suis la preuve vivante : derrière les phrases qui banalisent, il y avait une endométriose profonde, une adénomyose avancée et des adhérences touchant plusieurs organes, qui, faute d’écoute, ont eu le temps de se développer, de se répandre et de m’épuiser chaque jour un peu plus.
         </p>
       </div>
+
+      <div class="common-points__controls" aria-label="Faire défiler les photos et paragraphes">
+        <button type="button" class="common-points__nav" data-point-prev aria-label="Photo et paragraphe précédents">←</button>
+        <div class="common-points__dots" role="tablist" aria-label="Choisir l'étape">
+          <button type="button" class="common-points__dot is-active" data-point-dot="0" aria-label="Étape 1 sur 3" aria-selected="true"></button>
+          <button type="button" class="common-points__dot" data-point-dot="1" aria-label="Étape 2 sur 3" aria-selected="false"></button>
+          <button type="button" class="common-points__dot" data-point-dot="2" aria-label="Étape 3 sur 3" aria-selected="false"></button>
+        </div>
+        <button type="button" class="common-points__nav" data-point-next aria-label="Photo et paragraphe suivants">→</button>
+        <span class="common-points__status" data-point-status>1 / 3</span>
+      </div>
     </div>
 
-    <div class="common-points__gallery" role="group" aria-label="Choisir l'un des trois moments liés aux paragraphes">
-      <button type="button" class="common-points__card is-active" data-point-btn="0" aria-pressed="true">
+    <div class="common-points__stage">
+      <figure class="common-points__frame is-active" data-point-slide="0">
         <img
           src="./paragraphe_1_ado_story.avif"
           alt="Illustration liée au premier paragraphe : après quatre mois sans règles et la banalisation du SOPK"
           class="common-points__img"
           loading="lazy"
         />
-      </button>
+      </figure>
 
-      <button type="button" class="common-points__card" data-point-btn="1" aria-pressed="false">
+      <figure class="common-points__frame" data-point-slide="1">
         <img
           src="./paragraphe_2_ado_story.avif"
           alt="Illustration liée au deuxième paragraphe : nuance sur le SOPK et les follicules immatures"
           class="common-points__img"
           loading="lazy"
         />
-      </button>
+      </figure>
 
-      <button type="button" class="common-points__card" data-point-btn="2" aria-pressed="false">
+      <figure class="common-points__frame" data-point-slide="2">
         <img
           src="./paragraphe_3_ado_story.avif"
           alt="Illustration liée au troisième paragraphe : diagnostic d'endométriose profonde, adénomyose et adhérences"
           class="common-points__img"
           loading="lazy"
         />
-      </button>
+      </figure>
     </div>
   </div>
 
   <script>
     (function () {
-      function initCommonPointsCarousel() {
+      function initCommonPointsSpinner() {
         var section = document.querySelector("[data-common-points]");
         if (!section) return;
 
-        var buttons = section.querySelectorAll("[data-point-btn]");
+        var slides = section.querySelectorAll("[data-point-slide]");
         var copies = section.querySelectorAll("[data-point-copy]");
-        var total = Math.min(buttons.length, copies.length);
+        var dots = section.querySelectorAll("[data-point-dot]");
+        var prevBtn = section.querySelector("[data-point-prev]");
+        var nextBtn = section.querySelector("[data-point-next]");
+        var statusEl = section.querySelector("[data-point-status]");
+        var total = Math.min(slides.length, copies.length);
         if (!total) return;
 
         var current = 0;
         var timer = null;
         var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        function selectPoint(index) {
+        function render(index) {
           current = (index + total) % total;
 
           for (var i = 0; i < copies.length; i++) {
             copies[i].classList.toggle("is-active", i === current);
           }
 
-          for (var j = 0; j < buttons.length; j++) {
-            var active = j === current;
-            buttons[j].classList.toggle("is-active", active);
-            buttons[j].setAttribute("aria-pressed", active ? "true" : "false");
+          for (var j = 0; j < slides.length; j++) {
+            slides[j].classList.toggle("is-active", j === current);
+          }
+
+          for (var d = 0; d < dots.length; d++) {
+            var active = d === current;
+            dots[d].classList.toggle("is-active", active);
+            dots[d].setAttribute("aria-selected", active ? "true" : "false");
+          }
+
+          if (statusEl) {
+            statusEl.textContent = (current + 1) + " / " + total;
           }
         }
 
-        function startCarousel() {
-          stopCarousel();
+        function startTimer() {
+          stopTimer();
           if (reducedMotion || total < 2) return;
           timer = setInterval(function () {
-            selectPoint(current + 1);
+            render(current + 1);
           }, 5500);
         }
 
-        function stopCarousel() {
+        function stopTimer() {
           if (timer) {
             clearInterval(timer);
             timer = null;
           }
         }
 
-        for (var k = 0; k < buttons.length; k++) {
-          (function (btn) {
-            var idx = parseInt(btn.getAttribute("data-point-btn"), 10);
-            btn.addEventListener("click", function () {
-              if (!isNaN(idx)) {
-                selectPoint(idx);
-                startCarousel();
-              }
-            });
-            btn.addEventListener("mouseenter", function () {
-              if (!isNaN(idx)) {
-                selectPoint(idx);
-                stopCarousel();
-              }
-            });
-          })(buttons[k]);
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            render(current - 1);
+            startTimer();
+          });
         }
 
-        section.addEventListener("mouseleave", startCarousel);
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            render(current + 1);
+            startTimer();
+          });
+        }
 
-        selectPoint(0);
-        startCarousel();
+        for (var m = 0; m < dots.length; m++) {
+          (function (dot) {
+            var idx = parseInt(dot.getAttribute("data-point-dot"), 10);
+            dot.addEventListener("click", function () {
+              if (!isNaN(idx)) {
+                render(idx);
+                startTimer();
+              }
+            });
+          })(dots[m]);
+        }
+
+        section.addEventListener("mouseenter", stopTimer);
+        section.addEventListener("mouseleave", startTimer);
+
+        render(0);
+        startTimer();
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initCommonPointsCarousel);
+        document.addEventListener("DOMContentLoaded", initCommonPointsSpinner);
       } else {
-        initCommonPointsCarousel();
+        initCommonPointsSpinner();
       }
     })();
   </script>
