@@ -429,18 +429,183 @@
   </script>
 </section>
   
-    <!-- Bloc 3 : Bandeau pleine largeur avec photo de fond au format paysage -->
-    <article class="story-banner" style="--story-banner-bg: url('./histoire-bandeau-paysage.avif');">
-      <div class="story-banner__inner">
-        <h2 class="story-banner__title">Ce parcours m'a appris beaucoup sur ce qu'il manque aujourd'hui</h2>
-        <p class="story-banner__text">
-          Une vision d'ensemble plutôt que des morceaux isolés. Douleurs de règles, troubles digestifs, migraines importantes,
-          hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils
-          entre eux.
-        </p>
+  <section id="mes-observations" class="common-points common-points--violet" aria-labelledby="observations-title" data-common-points>
+  <div class="common-points__container">
+    <div class="common-points__left">
+      <p class="common-points__eyebrow">Mes observations</p>
+      <h2 id="observations-title" class="common-points__title">
+        Ce qu’il nous manque à toutes aujourd’hui
+      </h2>
+
+      <div class="common-points__copy-wrap">
+        <div class="common-points__copy is-active" data-point-copy="0">
+          <p class="common-points__lead">Une vision d’ensemble plutôt que des morceaux isolés.</p>
+          <p class="common-points__body">
+            Douleurs de règles, troubles digestifs, migraines importantes, hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils entre eux.
+          </p>
+        </div>
+
+        <div class="common-points__copy" data-point-copy="1">
+          <p class="common-points__lead">Des parcours longs et coûteux.</p>
+          <p class="common-points__body">
+            Un examen d’IRM à Paris faute de place en Bretagne, un suivi neurologique à Bordeaux, des rendez-vous de gastro-entérologie ou de kinésithérapie spécialisée repoussés à 2027 : s’orienter demande énormément d’énergie, de temps et de moyens que nous n’avons pas toutes .
+          </p>
+        </div>
+
+        <div class="common-points__copy" data-point-copy="2">
+          <p class="common-points__lead">Un parcours du combattant en solitaire.</p>
+          <p class="common-points__body">
+            Entre deux rendez-vous médicaux, il est fréquent de se retrouver seule pour apprivoiser la douleur au quotidien, ajuster son alimentation, allier vie pro/perso bouleversées par les fluctuations hormonales et/ou de santé générale. Je n’ai jamais pu échanger avec d’autres personnes qui comprennent vraiment. J’ai dû explorer et apprendre beaucoup de choses par moi-même.
+          </p>
+        </div>
       </div>
-      <span class="photo-credit">Photo : Crédit à compléter</span>
-    </article>
+
+      <div class="common-points__controls" aria-label="Faire défiler les photos et paragraphes">
+        <button type="button" class="common-points__nav" data-point-prev aria-label="Photo et paragraphe précédents">←</button>
+        <div class="common-points__dots" role="tablist" aria-label="Choisir l'étape">
+          <button type="button" class="common-points__dot is-active" data-point-dot="0" aria-label="Étape 1 sur 3" aria-selected="true"></button>
+          <button type="button" class="common-points__dot" data-point-dot="1" aria-label="Étape 2 sur 3" aria-selected="false"></button>
+          <button type="button" class="common-points__dot" data-point-dot="2" aria-label="Étape 3 sur 3" aria-selected="false"></button>
+        </div>
+        <button type="button" class="common-points__nav" data-point-next aria-label="Photo et paragraphe suivants">→</button>
+        <span class="common-points__status" data-point-status>1 / 3</span>
+      </div>
+    </div>
+
+    <div class="common-points__stage">
+      <figure class="common-points__frame is-active" data-point-slide="0">
+        <img
+          src="./observation_1.avif"
+          alt="Illustration liée à la première observation : une vision d'ensemble plutôt que des morceaux isolés"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure class="common-points__frame" data-point-slide="1">
+        <img
+          src="./observation_2.avif"
+          alt="Illustration liée à la deuxième observation : des parcours longs et coûteux"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure class="common-points__frame" data-point-slide="2">
+        <img
+          src="./observation_3.avif"
+          alt="Illustration liée à la troisième observation : un parcours du combattant en solitaire"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initCommonPointsSpinners() {
+        var sections = document.querySelectorAll("[data-common-points]");
+        if (!sections.length) return;
+
+        for (var s = 0; s < sections.length; s++) {
+          (function (section) {
+            if (section.getAttribute("data-spinner-initialized") === "true") return;
+            section.setAttribute("data-spinner-initialized", "true");
+
+            var slides = section.querySelectorAll("[data-point-slide]");
+            var copies = section.querySelectorAll("[data-point-copy]");
+            var dots = section.querySelectorAll("[data-point-dot]");
+            var prevBtn = section.querySelector("[data-point-prev]");
+            var nextBtn = section.querySelector("[data-point-next]");
+            var statusEl = section.querySelector("[data-point-status]");
+            var total = Math.min(slides.length, copies.length);
+            if (!total) return;
+
+            var current = 0;
+            var timer = null;
+            var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function render(index) {
+              current = (index + total) % total;
+
+              for (var i = 0; i < copies.length; i++) {
+                copies[i].classList.toggle("is-active", i === current);
+              }
+
+              for (var j = 0; j < slides.length; j++) {
+                slides[j].classList.toggle("is-active", j === current);
+              }
+
+              for (var d = 0; d < dots.length; d++) {
+                var active = d === current;
+                dots[d].classList.toggle("is-active", active);
+                dots[d].setAttribute("aria-selected", active ? "true" : "false");
+              }
+
+              if (statusEl) {
+                statusEl.textContent = (current + 1) + " / " + total;
+              }
+            }
+
+            function startTimer() {
+              stopTimer();
+              if (reducedMotion || total < 2) return;
+              timer = setInterval(function () {
+                render(current + 1);
+              }, 5500);
+            }
+
+            function stopTimer() {
+              if (timer) {
+                clearInterval(timer);
+                timer = null;
+              }
+            }
+
+            if (prevBtn) {
+              prevBtn.addEventListener("click", function () {
+                render(current - 1);
+                startTimer();
+              });
+            }
+
+            if (nextBtn) {
+              nextBtn.addEventListener("click", function () {
+                render(current + 1);
+                startTimer();
+              });
+            }
+
+            for (var m = 0; m < dots.length; m++) {
+              (function (dot) {
+                var idx = parseInt(dot.getAttribute("data-point-dot"), 10);
+                dot.addEventListener("click", function () {
+                  if (!isNaN(idx)) {
+                    render(idx);
+                    startTimer();
+                  }
+                });
+              })(dots[m]);
+            }
+
+            section.addEventListener("mouseenter", stopTimer);
+            section.addEventListener("mouseleave", startTimer);
+
+            render(0);
+            startTimer();
+          })(sections[s]);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCommonPointsSpinners);
+      } else {
+        initCommonPointsSpinners();
+      }
+    })();
+  </script>
+</section>
 
     <!-- Bloc 4 : Photo à gauche / Texte à droite -->
     <article class="story-block story-block--media-left">
