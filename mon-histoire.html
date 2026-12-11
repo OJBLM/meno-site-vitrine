@@ -429,7 +429,7 @@
   </script>
 </section>
   
-  <section id="mes-observations" class="common-points common-points--violet" aria-labelledby="observations-title" data-common-points>
+  <section id="mes-observations" class="common-points common-points--violet common-points--no-stage" aria-labelledby="observations-title" data-common-points>
   <div class="common-points__container">
     <div class="common-points__left">
       <p class="common-points__eyebrow">Mes observations</p>
@@ -459,53 +459,40 @@
           </p>
         </div>
 
-         <div class="common-points__copy" data-point-copy="2">
-          <p class="common-points__lead">Inventer d'autres façons de travailler et d'agir. </p>
+        <div class="common-points__copy" data-point-copy="3">
+          <p class="common-points__lead">Inventer d’autres façons de travailler et d’agir.</p>
           <p class="common-points__body">
-         Vivre avec des douleurs chroniques multisymptômes rend le salariat classique difficile, une réalité que partagent de nombreuses femmes.
+            Vivre avec des douleurs chroniques multisymptômes rend le salariat classique difficile, une réalité que partagent de nombreuses femmes.
           </p>
         </div>
       </div>
 
-      <div class="common-points__controls" aria-label="Faire défiler les photos et paragraphes">
-        <button type="button" class="common-points__nav" data-point-prev aria-label="Photo et paragraphe précédents">←</button>
+      <div class="common-points__controls" aria-label="Faire défiler les paragraphes">
+        <button type="button" class="common-points__nav" data-point-prev aria-label="Paragraphe précédent">←</button>
         <div class="common-points__dots" role="tablist" aria-label="Choisir l'étape">
-          <button type="button" class="common-points__dot is-active" data-point-dot="0" aria-label="Étape 1 sur 3" aria-selected="true"></button>
-          <button type="button" class="common-points__dot" data-point-dot="1" aria-label="Étape 2 sur 3" aria-selected="false"></button>
-          <button type="button" class="common-points__dot" data-point-dot="2" aria-label="Étape 3 sur 3" aria-selected="false"></button>
+          <button type="button" class="common-points__dot is-active" data-point-dot="0" aria-label="Étape 1 sur 4" aria-selected="true"></button>
+          <button type="button" class="common-points__dot" data-point-dot="1" aria-label="Étape 2 sur 4" aria-selected="false"></button>
+          <button type="button" class="common-points__dot" data-point-dot="2" aria-label="Étape 3 sur 4" aria-selected="false"></button>
+          <button type="button" class="common-points__dot" data-point-dot="3" aria-label="Étape 4 sur 4" aria-selected="false"></button>
         </div>
-        <button type="button" class="common-points__nav" data-point-next aria-label="Photo et paragraphe suivants">→</button>
-        <span class="common-points__status" data-point-status>1 / 3</span>
+        <button type="button" class="common-points__nav" data-point-next aria-label="Paragraphe suivant">→</button>
+        <span class="common-points__status" data-point-status>1 / 4</span>
       </div>
     </div>
 
-    <div class="common-points__stage">
-      <figure class="common-points__frame is-active" data-point-slide="0">
-        <img
-          src="./observation_1.avif"
-          alt="Illustration liée à la première observation : une vision d'ensemble plutôt que des morceaux isolés"
-          class="common-points__img"
-          loading="lazy"
-        />
-      </figure>
+    <div class="common-points__aside-bottom">
+      <blockquote class="common-points__closing">
+        <span class="common-points__quote-mark" aria-hidden="true">“</span>
+        <p class="common-points__closing-text">
+          Plutôt que de subir cette impasse, j’ai eu envie de transformer cette expérience en un élan utile pour nous toutes.
+        </p>
+      </blockquote>
 
-      <figure class="common-points__frame" data-point-slide="1">
-        <img
-          src="./observation_2.avif"
-          alt="Illustration liée à la deuxième observation : des parcours longs et coûteux"
-          class="common-points__img"
-          loading="lazy"
-        />
-      </figure>
-
-      <figure class="common-points__frame" data-point-slide="2">
-        <img
-          src="./observation_3.avif"
-          alt="Illustration liée à la troisième observation : un parcours du combattant en solitaire"
-          class="common-points__img"
-          loading="lazy"
-        />
-      </figure>
+      <div class="common-points__closing-action">
+        <a href="./application.html" class="common-points__pill-btn">
+          L’application faite pour vous
+        </a>
+      </div>
     </div>
   </div>
 
@@ -526,7 +513,7 @@
             var prevBtn = section.querySelector("[data-point-prev]");
             var nextBtn = section.querySelector("[data-point-next]");
             var statusEl = section.querySelector("[data-point-status]");
-            var total = Math.min(slides.length, copies.length);
+            var total = slides.length ? Math.min(slides.length, copies.length) : copies.length;
             if (!total) return;
 
             var current = 0;
