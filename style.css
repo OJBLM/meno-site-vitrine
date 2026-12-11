@@ -2257,26 +2257,26 @@ body {
   #ma-reaction .blog-spotlight__img--motion {
     animation: none;
   }
-} /* fermeture de sécurité du bloc précédent si besoin */
+ /* fermeture de sécurité du bloc précédent si besoin */
 
 /* Section Tout savoir : édito "Vos besoins" (3 lignes max, cercle main levée), flèche vers le quiz et slider quiz centré sur 50 % de la largeur */
-.tout-savoir-page .ts-page-main,
-.tout-savoir-page .ts-edito-block {
+.tout-savoir-page .ts-home-section {
   display: block;
   background: #f5effa;
   color: #3a1247;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 7vw, 5.5rem);
 }
 
-.tout-savoir-page .ts-edito-block {
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 7vw, 5.5rem);
-}
-
-.tout-savoir-page .ts-edito-block__inner {
-  max-width: 1120px;
+.tout-savoir-page .ts-home-section__wrap {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.tout-savoir-page .ts-edito-kicker {
+.tout-savoir-page .ts-home-section__top {
+  max-width: 820px;
+}
+
+.tout-savoir-page .ts-home-section__kicker {
   margin: 0 0 1rem;
   font-family: "Nunito", sans-serif;
   font-size: 0.9rem;
@@ -2284,24 +2284,24 @@ body {
   color: #3a1247;
 }
 
-.tout-savoir-page .ts-edito-title {
+.tout-savoir-page .ts-home-section__title {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.25rem, 1.75vw, 1.65rem);
-  line-height: 1.35;
+  line-height: 1.38;
   font-weight: 600;
   color: #3a1247;
-  max-width: 58ch;
+  max-width: 44ch;
 }
 
-.tout-savoir-page .ts-ring-wrap {
+.tout-savoir-page .ts-ring-box {
   position: relative;
   display: inline-block;
-  padding: 0.04em 0.22em;
+  padding: 0.04em 0.25em;
   white-space: nowrap;
 }
 
-.tout-savoir-page .ts-ring-text {
+.tout-savoir-page .ts-ring-label {
   position: relative;
   z-index: 1;
 }
@@ -2319,17 +2319,13 @@ body {
   pointer-events: none;
 }
 
-.tout-savoir-page .ts-arrow-row {
-  margin-top: 1.2rem;
-  margin-left: clamp(2rem, 14vw, 10rem);
-}
-
-.tout-savoir-page .ts-arrow-trigger {
+.tout-savoir-page .ts-arrow-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-top: 1.15rem;
+  margin-left: clamp(2rem, 14vw, 10rem);
   padding: 0;
-  margin: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -2339,12 +2335,13 @@ body {
   transition: transform 0.25s ease;
 }
 
-.tout-savoir-page .ts-arrow-trigger:hover {
+.tout-savoir-page .ts-arrow-btn:hover,
+.tout-savoir-page .ts-arrow-btn:focus-visible {
   background: transparent;
   transform: translate(5px, 6px);
 }
 
-.tout-savoir-page .ts-arrow-trigger svg {
+.tout-savoir-page .ts-arrow-btn svg {
   width: 96px;
   height: 86px;
   max-width: none;
@@ -2352,14 +2349,14 @@ body {
   display: block;
 }
 
-.tout-savoir-page .ts-quiz-center {
+.tout-savoir-page .ts-quiz-area {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-.tout-savoir-page .ts-quiz-card-box {
+.tout-savoir-page .ts-quiz-box {
   width: 50vw;
   min-width: 300px;
   max-width: 720px;
@@ -2370,12 +2367,12 @@ body {
   box-sizing: border-box;
 }
 
-.tout-savoir-page .ts-quiz-mask {
+.tout-savoir-page .ts-quiz-viewport {
   overflow: hidden;
   width: 100%;
 }
 
-.tout-savoir-page .ts-quiz-slider {
+.tout-savoir-page .ts-quiz-track {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -2383,7 +2380,7 @@ body {
   transition: transform 0.35s ease;
 }
 
-.tout-savoir-page .ts-quiz-panel {
+.tout-savoir-page .ts-quiz-slide {
   flex: 0 0 100%;
   width: 100%;
   min-width: 100%;
@@ -2391,7 +2388,7 @@ body {
   box-sizing: border-box;
 }
 
-.tout-savoir-page .ts-quiz-badge {
+.tout-savoir-page .ts-quiz-step {
   display: inline-block;
   margin-bottom: 0.45rem;
   font-size: 0.82rem;
@@ -2399,7 +2396,7 @@ body {
   color: #7b52ab;
 }
 
-.tout-savoir-page .ts-quiz-heading {
+.tout-savoir-page .ts-quiz-question {
   margin: 0 0 1.15rem;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.2rem, 1.7vw, 1.48rem);
@@ -2407,13 +2404,13 @@ body {
   color: #2d0d38;
 }
 
-.tout-savoir-page .ts-quiz-choices {
+.tout-savoir-page .ts-quiz-options {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.tout-savoir-page .ts-quiz-choice {
+.tout-savoir-page .ts-quiz-option {
   width: 100%;
   text-align: left;
   padding: 0.88rem 1.05rem;
@@ -2428,12 +2425,12 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.tout-savoir-page .ts-quiz-choice:hover {
+.tout-savoir-page .ts-quiz-option:hover {
   background: #efe4fa;
   border-color: #7b52ab;
 }
 
-.tout-savoir-page .ts-quiz-bar {
+.tout-savoir-page .ts-quiz-controls {
   margin-top: 1.4rem;
   display: flex;
   align-items: center;
@@ -2441,7 +2438,7 @@ body {
   gap: 0.75rem;
 }
 
-.tout-savoir-page .ts-quiz-btn {
+.tout-savoir-page .ts-quiz-navbtn {
   padding: 0.48rem 0.95rem;
   border-radius: 999px;
   border: 1px solid #d5c2ec;
@@ -2475,12 +2472,12 @@ body {
 }
 
 @media (max-width: 900px) {
-  .tout-savoir-page .ts-quiz-card-box {
+  .tout-savoir-page .ts-quiz-box {
     width: 100%;
     max-width: 100%;
   }
 
-  .tout-savoir-page .ts-arrow-row {
+  .tout-savoir-page .ts-arrow-btn {
     margin-left: 1rem;
   }
 }
