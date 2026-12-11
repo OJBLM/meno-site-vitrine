@@ -1562,3 +1562,27 @@ body {
   margin-top: 0.35rem !important;
   line-height: 1.45 !important;
 }
+/* ===== Phrase manifeste en mode éditorial sous le paragraphe ===== */
+.story-conviction__quote {
+  position: relative;
+  margin: 1.75rem 0 0;
+  padding: 0.25rem 0 0 2.1rem;
+  border: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--plum);
+}
+
+.story-conviction__quote::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: -0.45rem;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--lilac-deep);
+}
