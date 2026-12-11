@@ -124,29 +124,48 @@
     </div>
   </section>
 </main>
-    <!-- Bloc 1 : Photo à gauche / Texte à droite -->
-    <article class="story-block story-block--media-left">
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-1.avif"
-          alt="Illustration éditoriale pour Meno mon cycle"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
+   <section id="mon-parcours" class="story-band" aria-labelledby="parcours-title">
+    <div class="story-band__inner">
+      <p class="story-band__eyebrow">mon parcours</p>
+      <h2 id="parcours-title" class="story-band__title">
+        Car comme vous, je n’ai pas toujours la force de sortir.
+      </h2>
+
+      <div class="story-band__ticker" data-story-ticker>
+        <div class="story-band__slides">
+          <p class="story-band__slide is-active" data-slide="0">
+            Comme dans un groupe de parole, mais depuis chez moi, je veux vous parler de moi, de mon retour d’expérience en tant que femme qui subit son quotidien et doit combattre son corps tout en étant son alliée (quel destin avons-nous les femmes?)
+          </p>
+          <p class="story-band__slide" data-slide="1">
+            22 ans de règles douloureuses, longtemps restées sans explication, dont cinq années d’errance médicale en Bretagne.
+          </p>
+          <p class="story-band__slide" data-slide="2">
+            Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde, associée à une adénomyose avancée et à des adhérences touchant plusieurs organes.
+          </p>
+        </div>
+
+        <div class="story-band__controls" aria-label="Navigation des extraits du parcours">
+          <button type="button" class="story-band__btn" data-prev aria-label="Extrait précédent">←</button>
+          <div class="story-band__dots" role="tablist" aria-label="Choisir un extrait">
+            <button type="button" class="story-band__dot is-active" data-dot="0" aria-label="Extrait 1 sur 3" aria-selected="true"></button>
+            <button type="button" class="story-band__dot" data-dot="1" aria-label="Extrait 2 sur 3" aria-selected="false"></button>
+            <button type="button" class="story-band__dot" data-dot="2" aria-label="Extrait 3 sur 3" aria-selected="false"></button>
+          </div>
+          <button type="button" class="story-band__btn" data-next aria-label="Extrait suivant">→</button>
+        </div>
       </div>
-      <div class="story-block__content">
-        <p>
-          <span class="meno-brand">Meno Mon Cycle</span> 
+
+      <div class="story-band__footer">
+        <p class="story-band__ald">
+          <span class="story-band__ald-quote" aria-hidden="true">“</span>
+          <span>Je suis aujourd’hui reconnue en Affection Longue Durée (ALD)</span>
         </p>
-        <p>
-          22 ans de règles douloureuses longtemps restées sans explication, dont cinq années d'errance
-          médicale en Bretagne. Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde,
-          associée à une adénomyose avancée et à des adhérences touchant plusieurs organes. Je suis aujourd'hui reconnue en
-          Affection Longue Durée (ALD).
-        </p>
+        <a href="./livre-blanc.html#quiz" class="story-band__cta">
+          Espace ressources &amp; quiz
+        </a>
       </div>
-    </article>
+    </div>
+  </section>
 
     <!-- Bloc 2 : Texte à gauche / Photo à droite -->
     <article class="story-block story-block--media-right">
