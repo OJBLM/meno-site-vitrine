@@ -1556,13 +1556,15 @@ body {
   text-align: left;
   color: rgba(255, 255, 255, 0.94);
   opacity: 0;
+  visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
   pointer-events: none;
 }
 
 .story-band__slide.is-active {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
 }
