@@ -2196,9 +2196,12 @@ body {
   order: 2;
 }
 
+/* ===== Recadrage propre du visuel cliquable (#ma-reaction) ===== */
 #ma-reaction .blog-spotlight__motion-link {
   display: block;
   overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 460px;
   border-radius: 18px;
   box-shadow: 0 14px 32px rgba(45, 13, 56, 0.16);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -2213,7 +2216,9 @@ body {
 #ma-reaction .blog-spotlight__img,
 #ma-reaction .blog-spotlight__img--motion {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -2230,36 +2235,12 @@ body {
   }
 }
 
-#ma-reaction .blog-spotlight__actions {
-  margin-top: 1.5rem;
-}
-
-#ma-reaction .blog-spotlight__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.72rem 1.4rem;
-  border-radius: 999px;
-  background: var(--plum, #2d0d38);
-  color: #ffffff;
-  font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 0.9rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-#ma-reaction .blog-spotlight__btn:hover,
-#ma-reaction .blog-spotlight__btn:focus-visible {
-  opacity: 0.92;
-  transform: translateY(-2px);
-}
-
 @media (max-width: 900px) {
-  #ma-reaction .blog-spotlight__container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  #ma-reaction .blog-spotlight__motion-link {
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
   }
+}
 
   #ma-reaction .blog-spotlight__media,
   #ma-reaction .blog-spotlight__content {
