@@ -2201,7 +2201,7 @@ body {
 /* ===== Recadrage propre du visuel cliquable (#ma-reaction) : sans coupure ===== */
 #ma-reaction .blog-spotlight__motion-link {
   display: block;
-  width: 100%;
+  width: fit-content;
   max-width: 340px;
   overflow: hidden;
   border-radius: 18px;
