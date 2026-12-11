@@ -262,26 +262,57 @@
   </script>
   </section>
 
-    <!-- Bloc 2 : Texte à gauche / Photo à droite -->
-    <article class="story-block story-block--media-right">
-      <div class="story-block__content">
-        <p>
-          Depuis l'adolescence, j'ai souvent entendu des phrases qui banalisaient ce que je vivais : « Spasfon, mademoiselle,
-          c'est le sort des femmes », ou encore, après quatre mois sans règles, « Ça vous dérange ? Non ? Le SOPK,
-          ce n'est pas un drame ». Pourtant, il ne s'agissait pas d'un SOPK, mais d'ovaires globuleux interprétés à tort comme
-          des kystes.
-        </p>
+   <section id="nos-points-communs" class="common-points" aria-labelledby="common-points-title" data-common-points>
+    <div class="common-points__container">
+      <div class="common-points__left">
+        <p class="common-points__eyebrow">Nos points communs</p>
+        <h2 id="common-points-title" class="common-points__title">
+          Spasfon, mademoiselle, c’est le sort des femmes.
+        </h2>
+
+        <div class="common-points__copy-wrap">
+          <p class="common-points__copy is-active" data-point-copy="0">
+            Ou encore, après quatre mois sans règles : « Ça vous dérange ? Non ? Le SOPK, ce n’est pas un drame. »
+          </p>
+          <p class="common-points__copy" data-point-copy="1">
+            Pourtant, chez moi, ce n’était pas un SOPK. Un aspect d’ovaires dit « polykystique » ne suffit pas à poser ce diagnostic, et ces prétendus kystes sont souvent de petits follicules immatures. D’autres pathologies peuvent coexister, se ressembler à l’image, ou être manquées si l’on s’arrête à la première étiquette.
+          </p>
+          <p class="common-points__copy" data-point-copy="2">
+            J’en suis la preuve vivante : derrière les phrases qui banalisent, il y avait une endométriose profonde, une adénomyose avancée et des adhérences touchant plusieurs organes, qui, faute d’écoute, ont eu le temps de se développer, de se répandre et de m’épuiser chaque jour un peu plus.
+          </p>
+        </div>
       </div>
-      <div class="story-block__media photo-credit-wrap">
-        <img
-          src="./histoire-2.avif"
-          alt="Illustration éditoriale sur l'écoute et le parcours de soin"
-          class="story-block__img"
-          loading="lazy"
-        />
-        <span class="photo-credit">Photo : Crédit à compléter</span>
+
+      <div class="common-points__gallery" role="group" aria-label="Choisir l'un des trois moments liés aux paragraphes">
+        <button type="button" class="common-points__card is-active" data-point-btn="0" aria-pressed="true">
+          <img
+            src="./paragraphe_1_ado_story.avif"
+            alt="Illustration liée au premier paragraphe : après quatre mois sans règles et la banalisation du SOPK"
+            class="common-points__img"
+            loading="lazy"
+          />
+        </button>
+
+        <button type="button" class="common-points__card" data-point-btn="1" aria-pressed="false">
+          <img
+            src="./paragraphe_2_ado_story.avif"
+            alt="Illustration liée au deuxième paragraphe : nuance sur le SOPK et les follicules immatures"
+            class="common-points__img"
+            loading="lazy"
+          />
+        </button>
+
+        <button type="button" class="common-points__card" data-point-btn="2" aria-pressed="false">
+          <img
+            src="./paragraphe_3_ado_story.avif"
+            alt="Illustration liée au troisième paragraphe : diagnostic d'endométriose profonde, adénomyose et adhérences"
+            class="common-points__img"
+            loading="lazy"
+          />
+        </button>
       </div>
-    </article>
+    </div>
+  </section>
 
     <!-- Bloc 3 : Bandeau pleine largeur avec photo de fond au format paysage -->
     <article class="story-banner" style="--story-banner-bg: url('./histoire-bandeau-paysage.avif');">
