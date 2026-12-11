@@ -1957,3 +1957,31 @@ body {
     min-height: 11.5rem;
   }
 }
+/* ===== Bouton « Votre assistant qui vous entend » dans « Nos points communs » ===== */
+.common-points__action {
+  margin-top: 1.5rem;
+}
+
+.common-points__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  background: var(--plum, #2d0d38);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(45, 13, 56, 0.16);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.common-points__cta:hover,
+.common-points__cta:focus-visible {
+  background: var(--lilac-deep, #6d287d);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(45, 13, 56, 0.22);
+}
