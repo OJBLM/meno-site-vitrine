@@ -1985,3 +1985,55 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(45, 13, 56, 0.22);
 }
+/* ===== Variante bandeau violet + sous-titre de paragraphe dans le carrousel ===== */
+.common-points__lead {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.common-points__body {
+  margin: 0;
+}
+
+.common-points--violet {
+  background: var(--plum, #2d0d38);
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__eyebrow {
+  color: #e6c6f2;
+}
+
+.common-points--violet .common-points__title,
+.common-points--violet .common-points__lead {
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__copy,
+.common-points--violet .common-points__status {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.common-points--violet .common-points__nav {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.common-points--violet .common-points__nav:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.common-points--violet .common-points__dot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.common-points--violet .common-points__dot.is-active {
+  background: #ffffff;
+}
+
+.common-points--violet .common-points__frame {
+  box-shadow: 0 20px 42px rgba(10, 2, 14, 0.42);
+}
