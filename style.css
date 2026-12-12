@@ -2182,22 +2182,65 @@ body {
 }
 /* ===== Section finale (#ma-reaction) : visuel animé à gauche, texte & bouton à droite ===== */
 #ma-reaction .blog-spotlight__container {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
-#ma-reaction .blog-spotlight__media { order: 1;
+#ma-reaction .blog-spotlight__media {
+  order: 2;
   display: flex;
   justify-content: center;
+  justify-self: center;
   width: fit-content;
   max-width: 340px;
   background: transparent;
   box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
 
 #ma-reaction .blog-spotlight__content {
-  order: 2;
+  position: relative;
+  order: 1;
+}
+
+#ma-reaction .reaction-arrow {
+  position: absolute;
+  right: -168px;
+  bottom: 4px;
+  width: 184px;
+  height: 92px;
+  color: var(--peach, #f2a98b);
+  z-index: 3;
+}
+
+#ma-reaction .reaction-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#ma-reaction .reaction-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#ma-reaction .reaction-arrow:hover,
+#ma-reaction .reaction-arrow:focus-visible {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  #ma-reaction .reaction-arrow {
+    display: none;
+  }
 }
 
 /* ===== Recadrage propre du visuel cliquable (#ma-reaction) : sans coupure ===== */
