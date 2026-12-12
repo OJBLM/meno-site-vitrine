@@ -2203,16 +2203,15 @@ body {
 }
 
 #ma-reaction .blog-spotlight__content {
-  position: relative;
   order: 1;
 }
 
 #ma-reaction .reaction-arrow {
   position: absolute;
-  right: -168px;
-  bottom: 4px;
-  width: 184px;
-  height: 92px;
+  left: 46%;
+  bottom: 16%;
+  width: min(220px, 19%);
+  aspect-ratio: 2 / 1;
   color: var(--peach, #f2a98b);
   z-index: 3;
 }
@@ -2252,7 +2251,7 @@ body {
   border-radius: 18px;
   box-shadow: 0 14px 32px rgba(45, 13, 56, 0.16);
   transition: box-shadow 0.25s ease;
-  animation: menoAppFloat 5.5s ease-in-out infinite;
+  animation: menoAppFloat 5s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -2279,7 +2278,7 @@ body {
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-6px) scale(1.025);
+    transform: translateY(-8px) scale(1.04);
   }
 }
 
