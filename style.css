@@ -2188,11 +2188,13 @@ body {
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
-#ma-reaction .blog-spotlight__media {
-  order: 1;
+#ma-reaction .blog-spotlight__media { order: 1;
   display: flex;
   justify-content: center;
-}
+  width: fit-content;
+  max-width: 340px;
+  background: transparent;
+  box-shadow: none;
 
 #ma-reaction .blog-spotlight__content {
   order: 2;
