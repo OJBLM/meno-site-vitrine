@@ -79,9 +79,19 @@
     </ul>
   </nav>
 
-  <header class="page-hero has-photo" style="--hero-img: url('./livre_blanc.avif');">
-    <h1 class="title-brute">Tout savoir</h1>
-    <p>Repères clés et guide en cours de rédaction autour du cycle et du bien-être.</p>
+  <header class="site-header hero hero--hinge page-hero--editorial has-photo" style="--hero-img: url('./livre_blanc.avif');">
+    <div class="hero-inner page-hero__inner">
+      <div class="hero-content page-hero__left">
+        <h1 class="title-brute page-hero__title">Tout savoir</h1>
+        <p class="page-hero__subtitle">Repères clés, quiz et actualités guidées autour du cycle et du bien-être féminin.</p>
+      </div>
+
+      <div class="page-hero__right">
+        <p class="page-hero__lead">
+          Un espace pour retrouver les repères clés, des explications claires, en somme un guide autour du cycle et du bien-être des femmes.
+        </p>
+      </div>
+    </div>
   </header>
 
 <main id="contenu" class="hero-follow-up">
@@ -90,7 +100,7 @@
         <div class="approach-header">
           <p class="approach-eyebrow">Vos besoins</p>
           <h2 id="tout-savoir-title" class="approach-title">
-            Retrouvez vos repères,<br />
+            On vous guide pas à pas.<br />
             Faites le
             <span class="approach-highlight">
               Quiz
@@ -106,7 +116,7 @@
           </h2>
         </div>
 
-        <a class="approach-arrow-wrap" href="#quiz-slides" aria-label="Aller au quiz" data-go-quiz>
+        <a class="approach-arrow-wrap" href="#quiz-start" aria-label="Aller au bouton Commencer le quiz">
           <svg class="approach-arrow" viewBox="0 0 90 120" fill="none" aria-hidden="true">
             <path d="M12 8C16 54 42 88 78 106" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <path d="M58 109L80 107L72 86" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -114,10 +124,7 @@
         </a>
 
         <div class="approach-body">
-          <p>
-            Un espace pour retrouver les repères clés, des explications claires, en somme un guide autour du cycle et du bien-être des femmes.
-          </p>
-          <a href="#quiz-slides" class="btn-approach" data-go-quiz>Commencer le quiz</a>
+          <a id="quiz-start" href="#quiz-slides" class="btn-approach" data-go-quiz>Commencer le quiz</a>
         </div>
       </div>
     </section>
@@ -128,34 +135,41 @@
         <div class="ts-quiz-box">
           <div class="ts-quiz-viewport">
             <div class="ts-quiz-track">
-              <article class="ts-quiz-slide">
+              <article class="ts-quiz-slide" data-quiz-card>
                 <span class="ts-quiz-step">Carte 1 / 3</span>
-                <h3 class="ts-quiz-question">Quel repère souhaitez-vous explorer en priorité ?</h3>
-                <div class="ts-quiz-options">
-                  <button type="button" class="ts-quiz-option" data-next>Comprendre les phases du cycle</button>
-                  <button type="button" class="ts-quiz-option" data-next>Décrypter mes symptômes au quotidien</button>
-                  <button type="button" class="ts-quiz-option" data-next>Préparer ou accompagner la ménopause</button>
+                <h3 class="ts-quiz-question">Quelle est la durée moyenne d’un cycle menstruel ?</h3>
+                <div class="ts-quiz-options" role="radiogroup" aria-label="Réponses carte 1">
+                  <button type="button" class="ts-quiz-option" data-option>7 jours exactement</button>
+                  <button type="button" class="ts-quiz-option" data-option data-correct>Environ 28 jours, avec des variations normales</button>
+                  <button type="button" class="ts-quiz-option" data-option>60 jours</button>
                 </div>
+                <p class="ts-quiz-feedback" data-feedback aria-live="polite"></p>
+                <button type="button" class="ts-quiz-validate" data-validate>Valider ma réponse</button>
               </article>
 
-              <article class="ts-quiz-slide">
+              <article class="ts-quiz-slide" data-quiz-card>
                 <span class="ts-quiz-step">Carte 2 / 3</span>
-                <h3 class="ts-quiz-question">Qu'est-ce qui pèse le plus sur votre équilibre en ce moment ?</h3>
-                <div class="ts-quiz-options">
-                  <button type="button" class="ts-quiz-option" data-next>La fatigue ou les troubles du sommeil</button>
-                  <button type="button" class="ts-quiz-option" data-next>Les variations d'humeur ou de stress</button>
-                  <button type="button" class="ts-quiz-option" data-next>Les douleurs ou inconforts physiques</button>
+                <h3 class="ts-quiz-question">Comment s’appelle la phase des règles ?</h3>
+                <div class="ts-quiz-options" role="radiogroup" aria-label="Réponses carte 2">
+                  <button type="button" class="ts-quiz-option" data-option data-correct>La phase menstruelle</button>
+                  <button type="button" class="ts-quiz-option" data-option>La phase lutéale</button>
+                  <button type="button" class="ts-quiz-option" data-option>La ménopause</button>
                 </div>
+                <p class="ts-quiz-feedback" data-feedback aria-live="polite"></p>
+                <button type="button" class="ts-quiz-validate" data-validate>Valider ma réponse</button>
               </article>
 
-              <article class="ts-quiz-slide">
+              <article class="ts-quiz-slide" data-quiz-card>
                 <span class="ts-quiz-step">Carte 3 / 3</span>
-                <h3 class="ts-quiz-question">Comment souhaitez-vous poursuivre votre lecture ?</h3>
-                <div class="ts-quiz-options">
-                  <button type="button" class="ts-quiz-option" data-next>Lire les explications essentielles</button>
-                  <button type="button" class="ts-quiz-option" data-next>Découvrir l'application Meno mon cycle</button>
-                  <button type="button" class="ts-quiz-option" data-reset>Recommencer le quiz</button>
+                <h3 class="ts-quiz-question">Une image d’ovaires dits « polykystiques » suffit-elle, à elle seule, à diagnostiquer un SOPK ?</h3>
+                <div class="ts-quiz-options" role="radiogroup" aria-label="Réponses carte 3">
+                  <button type="button" class="ts-quiz-option" data-option>Oui, toujours</button>
+                  <button type="button" class="ts-quiz-option" data-option data-correct>Non, il faut une lecture globale</button>
+                  <button type="button" class="ts-quiz-option" data-option>Oui, seulement avant 20 ans</button>
                 </div>
+                <p class="ts-quiz-feedback" data-feedback aria-live="polite"></p>
+                <button type="button" class="ts-quiz-validate" data-validate>Valider ma réponse</button>
+                <button type="button" class="ts-quiz-reset" data-reset>Recommencer le quiz</button>
               </article>
             </div>
           </div>
@@ -190,54 +204,74 @@
       var slides = Array.prototype.slice.call(section.querySelectorAll(".ts-quiz-slide"));
       var dots = Array.prototype.slice.call(section.querySelectorAll(".ts-quiz-dot"));
       var prevBtn = section.querySelector("[data-prev]");
-      var nextBtns = Array.prototype.slice.call(section.querySelectorAll("[data-next]"));
+      var nextBtn = section.querySelector(".ts-quiz-controls [data-next]");
       var resetBtn = section.querySelector("[data-reset]");
-      var arrowBtn = section.querySelector("[data-go-quiz]");
+      var startBtn = document.getElementById("quiz-start");
       var quizTarget = document.getElementById("quiz-slides");
       var current = 0;
 
       function goToSlide(index) {
         current = (index + slides.length) % slides.length;
-        if (track) {
-          track.style.transform = "translateX(-" + (current * 100) + "%)";
-        }
-        dots.forEach(function (dot, i) {
-          dot.classList.toggle("is-active", i === current);
-        });
+        if (track) track.style.transform = "translateX(-" + (current * 100) + "%)";
+        dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === current); });
       }
 
-      if (arrowBtn) {
-        arrowBtn.addEventListener("click", function () {
-          goToSlide(0);
-          if (quizTarget) {
-            quizTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+      function burstConfetti(card) {
+        var box = card.closest(".ts-quiz-box");
+        if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = ["#7c58b8", "#f2a98b", "#dcd0ef", "#4e1a5a", "#fbd8c8"];
+        for (var i = 0; i < 28; i++) {
+          var piece = document.createElement("span");
+          piece.className = "ts-confetti";
+          piece.style.background = colors[i % colors.length];
+          piece.style.left = (45 + Math.random() * 10) + "%";
+          piece.style.setProperty("--x", ((Math.random() - 0.5) * 320) + "px");
+          piece.style.setProperty("--y", (-80 - Math.random() * 180) + "px");
+          piece.style.setProperty("--r", ((Math.random() - 0.5) * 540) + "deg");
+          piece.style.animationDelay = (Math.random() * 0.12) + "s";
+          box.appendChild(piece);
+          setTimeout(function (el) { el.remove(); }, 1600, piece);
+        }
+      }
+
+      slides.forEach(function (card) {
+        var options = Array.prototype.slice.call(card.querySelectorAll("[data-option]"));
+        var validate = card.querySelector("[data-validate]");
+        var feedback = card.querySelector("[data-feedback]");
+        var selected = null;
+        options.forEach(function (option) {
+          option.addEventListener("click", function () {
+            selected = option;
+            options.forEach(function (item) {
+              item.classList.toggle("is-selected", item === option);
+              item.classList.remove("is-correct", "is-wrong");
+              item.setAttribute("aria-checked", item === option ? "true" : "false");
+            });
+            if (feedback) feedback.textContent = "";
+          });
+        });
+        if (validate) validate.addEventListener("click", function () {
+          if (!selected) { if (feedback) feedback.textContent = "Choisissez une réponse avant de valider."; return; }
+          var correct = selected.hasAttribute("data-correct");
+          selected.classList.add(correct ? "is-correct" : "is-wrong");
+          if (correct) {
+            if (feedback) feedback.textContent = "Bonne réponse !";
+            burstConfetti(card);
+            setTimeout(function () { goToSlide(current + 1); }, 900);
+          } else if (feedback) {
+            feedback.textContent = "Pas tout à fait. Essayez une autre réponse.";
           }
         });
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-          goToSlide(current - 1);
-        });
-      }
-
-      nextBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          goToSlide(current + 1);
-        });
       });
 
-      if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-          goToSlide(0);
-        });
-      }
-
-      dots.forEach(function (dot) {
-        dot.addEventListener("click", function () {
-          goToSlide(Number(dot.getAttribute("data-slide")) || 0);
-        });
+      if (startBtn) startBtn.addEventListener("click", function (event) {
+        event.preventDefault(); goToSlide(0);
+        if (quizTarget) quizTarget.scrollIntoView({ behavior: "smooth", block: "center" });
       });
+      if (prevBtn) prevBtn.addEventListener("click", function () { goToSlide(current - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { goToSlide(current + 1); });
+      if (resetBtn) resetBtn.addEventListener("click", function () { goToSlide(0); });
+      dots.forEach(function (dot) { dot.addEventListener("click", function () { goToSlide(Number(dot.getAttribute("data-slide")) || 0); }); });
     })();
   </script>
 </body>
