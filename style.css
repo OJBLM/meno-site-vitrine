@@ -2251,12 +2251,13 @@ body {
   overflow: hidden;
   border-radius: 18px;
   box-shadow: 0 14px 32px rgba(45, 13, 56, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.25s ease;
+  animation: menoAppFloat 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 #ma-reaction .blog-spotlight__motion-link:hover,
 #ma-reaction .blog-spotlight__motion-link:focus-visible {
-  transform: translateY(-3px);
   box-shadow: 0 20px 38px rgba(45, 13, 56, 0.24);
 }
 
@@ -2270,15 +2271,15 @@ body {
 }
 
 #ma-reaction .blog-spotlight__img--motion {
-  animation: menoSubtleFloat 6s ease-in-out infinite;
+  animation: none;
 }
 
-@keyframes menoSubtleFloat {
+@keyframes menoAppFloat {
   0%, 100% {
-    transform: scale(1) translateY(0);
+    transform: translateY(0) scale(1);
   }
   50% {
-    transform: scale(1.02) translateY(-4px);
+    transform: translateY(-6px) scale(1.025);
   }
 }
 
@@ -2299,7 +2300,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ma-reaction .blog-spotlight__img--motion {
+  #ma-reaction .blog-spotlight__motion-link {
     animation: none;
   }
 }
