@@ -2257,7 +2257,7 @@ body {
   #ma-reaction .blog-spotlight__img--motion {
     animation: none;
   }
- /* fermeture de sécurité du bloc précédent si besoin */
+}
 
 /* Section Tout savoir : édito "Vos besoins" (3 lignes max, cercle main levée), flèche vers le quiz et slider quiz centré sur 50 % de la largeur */
 .tout-savoir-page .ts-home-section {
