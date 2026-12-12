@@ -84,44 +84,46 @@
     <p>Repères clés et guide en cours de rédaction autour du cycle et du bien-être.</p>
   </header>
 
-<main id="contenu" class="ts-home-section">
-    <div class="ts-home-section__wrap">
-      <div class="ts-home-section__top">
-        <p class="ts-home-section__kicker">Vos besoins</p>
+<main id="contenu" class="hero-follow-up">
+    <section class="approach-section" aria-labelledby="tout-savoir-title">
+      <div class="approach-container">
+        <div class="approach-header">
+          <p class="approach-eyebrow">Vos besoins</p>
+          <h2 id="tout-savoir-title" class="approach-title">
+            Retrouvez vos repères,<br />
+            Faites le
+            <span class="approach-highlight">
+              Quiz
+              <svg class="approach-circle" viewBox="0 0 260 95" fill="none" aria-hidden="true">
+                <path
+                  d="M238 24C198 7 82 5 34 25C-8 43 4 74 56 83C118 93 218 84 246 57C266 38 232 16 174 14"
+                  stroke="currentColor"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+        </div>
 
-        <h2 class="ts-home-section__title">
-          Un espace pour retrouver les repères clés, des explications claires, en somme un guide autour du cycle et du bien-être des femmes.
-          <span class="ts-ring-box">
-            <span class="ts-ring-label">Faîtes le Quiz</span>
-            <svg class="ts-ring-svg" width="190" height="58" viewBox="0 0 190 58" fill="none" aria-hidden="true">
-              <path
-                d="M12 34C10 14 54 6 98 7C146 8 180 18 177 33C174 48 134 53 90 52C48 51 16 42 18 30C20 20 48 14 82 14"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
-        </h2>
-
-        <button
-          type="button"
-          class="ts-arrow-btn"
-          aria-label="Aller aux cartes quiz"
-          data-go-quiz
-        >
-          <svg width="96" height="86" viewBox="0 0 96 86" fill="none" aria-hidden="true">
-            <path
-              d="M18 10C10 38 28 62 78 72M78 72L60 56M78 72L58 82"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+        <a class="approach-arrow-wrap" href="#quiz-slides" aria-label="Aller au quiz" data-go-quiz>
+          <svg class="approach-arrow" viewBox="0 0 90 120" fill="none" aria-hidden="true">
+            <path d="M12 8C16 54 42 88 78 106" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M58 109L80 107L72 86" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </button>
-      </div>
+        </a>
 
+        <div class="approach-body">
+          <p>
+            Un espace pour retrouver les repères clés, des explications claires, en somme un guide autour du cycle et du bien-être des femmes.
+          </p>
+          <a href="#quiz-slides" class="btn-approach" data-go-quiz>Commencer le quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-home-section" aria-label="Quiz Tout savoir">
+      <div class="ts-home-section__wrap">
       <div id="quiz-slides" class="ts-quiz-area" aria-live="polite">
         <div class="ts-quiz-box">
           <div class="ts-quiz-viewport">
@@ -169,7 +171,8 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -180,7 +183,7 @@
 
 <script>
     (function () {
-      var section = document.querySelector(".ts-home-section");
+      var section = document.querySelector(".tout-savoir-page");
       if (!section) return;
 
       var track = section.querySelector(".ts-quiz-track");
