@@ -284,7 +284,7 @@ body {
   border-radius: 0;
   background-color: var(--plum-deep, #3b1245);
   /* Découpe angulaire nette / biseautée (ajuste les % si tu veux accentuer la pente) */
-  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  clip-path: none;
 }
 
 .page-hero--editorial.has-photo::before {
@@ -362,7 +362,7 @@ body {
 @media (max-width: 900px) {
   .page-hero--editorial.has-photo {
     padding: 5rem clamp(1.25rem, 5vw, 3rem) 2.75rem;
-    clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+    clip-path: none;
   }
 
   .page-hero--editorial .page-hero__inner {
