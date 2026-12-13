@@ -116,7 +116,7 @@
           </h2>
         </div>
 
-        <a class="approach-arrow-wrap" href="#quiz-start" aria-label="Aller au bouton Commencer le quiz">
+        <a class="approach-arrow-wrap" href="#quiz-start" aria-label="Aller au quiz Quel type de femme êtes-vous ?">
           <svg class="approach-arrow" viewBox="0 0 90 120" fill="none" aria-hidden="true">
             <path d="M12 8C16 54 42 88 78 106" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <path d="M58 109L80 107L72 86" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -124,13 +124,49 @@
         </a>
 
         <div class="approach-body">
-          <a id="quiz-start" href="#quiz-slides" class="btn-approach" data-go-quiz>Commencer le quiz</a>
+         <a id="quiz-start" href="#quiz-slides" class="btn-approach" data-go-quiz>Quel type de femme êtes-vous ?<br />A, B, C, D</a>
         </div>
       </div>
     </section>
 
     <section class="ts-home-section" aria-label="Quiz Tout savoir">
       <div class="ts-home-section__wrap">
+           <div class="quiz-maquette" aria-hidden="true">
+        <div class="quiz-maquette-emojis">
+          <span style="top:6%;left:16%;transform:rotate(-14deg)">🤣</span>
+          <span style="top:0%;left:38%;transform:rotate(8deg)">🫦</span>
+          <span style="top:4%;left:58%;transform:rotate(-6deg)">😭</span>
+          <span style="top:10%;left:76%;transform:rotate(12deg)">🩷</span>
+          <span style="top:24%;left:4%;transform:rotate(-10deg)">🫂</span>
+          <span style="top:20%;left:26%;transform:rotate(16deg)">🤘</span>
+          <span style="top:16%;left:47%;transform:rotate(-12deg)">😬</span>
+          <span style="top:22%;left:66%;transform:rotate(6deg)">🤩</span>
+          <span style="top:28%;left:86%;transform:rotate(-8deg)">🥵</span>
+          <span style="top:40%;left:12%;transform:rotate(10deg)">👿</span>
+          <span style="top:36%;left:33%;transform:rotate(-16deg)">😻</span>
+          <span style="top:34%;left:54%;transform:rotate(14deg)">💖</span>
+          <span style="top:42%;left:73%;transform:rotate(-4deg)">❤️‍🔥</span>
+          <span style="top:56%;left:6%;transform:rotate(18deg)">💋</span>
+          <span style="top:52%;left:25%;transform:rotate(-10deg)">🫀</span>
+          <span style="top:50%;left:44%;transform:rotate(8deg)">👀</span>
+          <span style="top:54%;left:63%;transform:rotate(-14deg)">💪</span>
+          <span style="top:60%;left:82%;transform:rotate(10deg)">🫶</span>
+          <span style="top:70%;left:16%;transform:rotate(-6deg)">🌧️</span>
+          <span style="top:66%;left:36%;transform:rotate(12deg)">🌞</span>
+          <span style="top:68%;left:56%;transform:rotate(-18deg)">✨</span>
+          <span style="top:74%;left:74%;transform:rotate(6deg)">🦄</span>
+          <span style="top:82%;left:44%;transform:rotate(-10deg)">🍆</span>
+        </div>
+        <p class="quiz-maquette-word">QUIZ</p>
+        <svg class="quiz-maquette-brain" viewBox="0 0 220 96" fill="none" aria-hidden="true">
+          <path d="M110 14v68M110 14c-8-6-22-7-32-2-12 6-18 18-15 30-9 3-14 12-12 22 2 11 12 18 24 17 6 6 16 8 25 5" stroke="#4e1a5a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M110 14c8-6 22-7 32-2 12 6 18 18 15 30 9 3 14 12 12 22-2 11-12 18-24 17-6 6-16 8-25 5" stroke="#4e1a5a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M78 34c6-4 14-3 18 3M72 56c7 4 15 3 20-3M142 34c-6-4-14-3-18 3M148 56c-7 4-15 3-20-3" stroke="#4e1a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="quiz-types-title">Le saviez-vous ? Il existe 4 types de profils.</h3>
+      <p class="quiz-types-intro">Fonceuse, sereine, masque ou submergée : répondez en 2 minutes, sans réfléchir. Votre personnalité en dit plus sur votre corps qu'une consultation de médecine générale n'a le temps d'entendre.</p>
+
       <div id="quiz-slides" class="ts-quiz-area" aria-live="polite">
         <div class="ts-quiz-box">
           <div class="ts-quiz-viewport">
@@ -173,7 +209,19 @@
               </article>
             </div>
           </div>
-
+   <div class="quiz-result" data-quiz-result hidden>
+            <h3 class="quiz-result-title" data-result-title></h3>
+            <div class="quiz-result-images" data-result-images></div>
+            <p class="quiz-result-hint">Touchez votre visuel pour découvrir l'application.</p>
+            <p class="quiz-retournement">On vous a peut-être déjà dit que c'était votre caractère. Électrique, perfectionniste, fragile, « trop » ceci ou « pas assez » cela. Et si ce n'était pas votre caractère ? Le corps est le premier vecteur de nos variations : sommeil, douleur, hormones, cycle — quand le corps parle et qu'on ne l'écoute pas, c'est tout le comportement qui s'adapte. Ce quiz ne vous colle pas une étiquette. Il vous invite à écouter ce que votre corps essaie de dire.</p>
+            <div class="quiz-result-texts" data-result-texts></div>
+            <p class="quiz-result-disclaimer">Ce quiz est un repère pour mieux vous décrire, pas un diagnostic. En cas de douleur intense, de fièvre ou de symptôme inquiétant, consultez un professionnel de santé ou appelez le 15.</p>
+            <div class="quiz-result-actions">
+              <a class="btn-approach" href="./preinscription.html">Préinscription gratuite</a>
+              <a class="quiz-result-selection" href="./marketplace.html">Découvrir la sélection</a>
+              <button type="button" class="ts-quiz-reset" data-restart>Refaire le quiz</button>
+            </div>
+          </div>
           <div class="ts-quiz-controls">
             <button type="button" class="ts-quiz-navbtn" data-prev>Précédent</button>
             <div class="ts-quiz-dots" role="tablist" aria-label="Cartes quiz">
