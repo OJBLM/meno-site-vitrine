@@ -2929,3 +2929,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .quiz-words span { animation: none; opacity: 0.5; }
 }
+
+/* Quiz du site — bandeau : titre saviez-vous et citation guillemet lavande */
+.quiz-bandeau__title {
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  color: var(--plum);
+}
+.quiz-bandeau__quote {
+  position: relative;
+  margin: 0;
+  padding: 0.25rem 0 0 2.4rem;
+  border: none;
+  max-width: 26rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--plum);
+  text-align: left;
+}
+.quiz-bandeau__quote::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: -0.5rem;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--lilac-deep);
+}
