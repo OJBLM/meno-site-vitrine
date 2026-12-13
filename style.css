@@ -3000,3 +3000,70 @@ body {
     white-space: nowrap;
   }
 }
+
+/* Quiz — carte violet foncé, question et réponses lavande (retour Oriane 13/12) */
+.tout-savoir-page .ts-quiz-box {
+  background: var(--plum-deep);
+  box-shadow: 0 22px 48px rgba(45, 13, 56, 0.28);
+}
+.tout-savoir-page .ts-quiz-step {
+  background: var(--plum-deep);
+  color: #f3e8fa;
+  border: 2px solid #f3e8fa;
+}
+.tout-savoir-page .ts-quiz-question {
+  background: #f3e8fa;
+  color: var(--plum-deep);
+}
+.tout-savoir-page .ts-quiz-option {
+  background: #e9dcf7;
+  border: 0;
+  color: var(--plum-deep);
+}
+.tout-savoir-page .ts-quiz-option::before {
+  background: var(--plum-deep);
+  color: #f3e8fa;
+}
+.tout-savoir-page .ts-quiz-option:hover {
+  background: #f3e8fa;
+}
+.tout-savoir-page .ts-quiz-option.is-selected {
+  background: #ffffff;
+  color: var(--plum-deep);
+  box-shadow: 0 0 0 3px #b79ade;
+}
+.tout-savoir-page .ts-quiz-validate,
+.tout-savoir-page .ts-quiz-reset {
+  background: #e9dcf7;
+  color: var(--plum-deep);
+}
+.tout-savoir-page .ts-quiz-feedback {
+  color: #f3e8fa;
+}
+.tout-savoir-page .ts-quiz-navbtn {
+  background: transparent;
+  border: 0;
+  color: #e9dcf7;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(233, 220, 247, 0.55);
+}
+.tout-savoir-page .ts-quiz-dot {
+  background: rgba(233, 220, 247, 0.4);
+}
+.tout-savoir-page .ts-quiz-dot.is-active {
+  background: #f3e8fa;
+}
+.tout-savoir-page .quiz-result {
+  color: #efe7fa;
+}
+.tout-savoir-page .quiz-result-title,
+.tout-savoir-page .quiz-result-texts h4 {
+  color: #f3e8fa;
+}
+.tout-savoir-page .quiz-result-hint,
+.tout-savoir-page .quiz-result-disclaimer {
+  color: #d8c8eb;
+}
+.tout-savoir-page .quiz-result-selection {
+  color: #e9dcf7;
+}
