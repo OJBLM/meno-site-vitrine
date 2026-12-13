@@ -404,6 +404,14 @@
       };
 
       
+      
+      var PURE = {
+        A: { name: "Le Moteur en Surchauffe", hook: "Vous êtes une femme d'action, rapide et efficace, qui avance à l'énergie pure… mais votre corps fonctionne trop souvent en surrégime jusqu'au coup de frein brutal.", reflex: "Ne laissez jamais votre carburant tomber à zéro : un vrai petit-déjeuner riche en protéines pour calmer le pic de cortisol matinal, et du mouvement qui décharge la tension sans vider vos réserves nerveuses." },
+        B: { name: "L'Équilibre Ancré", hook: "Vous avez une écoute naturelle de vos besoins et une belle capacité d'adaptation : vous savez avancer sans vous faire la guerre ni épuiser vos réserves.", reflex: "Restez attentive aux signaux discrets lors des périodes de transition : votre capacité à relativiser est un atout, mais ne minimisez pas un symptôme inhabituel qui mériterait un bilan préventif." },
+        C: { name: "L'Éponge Silencieuse", hook: "Vous êtes le pilier fiable et bienveillant sur lequel tout le monde s'appuie, mais vous portez une charge mentale et émotionnelle lourde en silence.", reflex: "Autorisez-vous à déposer le masque au moins une fois par jour : un sas de décompression rien que pour vous — écriture libre, respiration lente ou simple moment seule." },
+        D: { name: "Le Terrain Hypersensible", hook: "Votre corps et vos émotions fonctionnent comme un radar ultra-sensible : lorsque la douleur, la fatigue ou le stress s'installent, tout votre quotidien devient lourd.", reflex: "Cessez de lutter contre votre sensibilité et travaillez avec elle en douceur : repas simples, chauds et à index glycémique bas, et des pratiques douces chaque jour, sans jamais forcer sur un corps douloureux." }
+      };
+
       var MIXED = {
         "AC": {
           name: "La Locomotrice Dévouée",
@@ -492,14 +500,20 @@
           var visual = null;
           if (res.pure) {
             var t0 = winners[0];
-            resultTitle.textContent = "Vous êtes plutôt Type " + t0 + " — " + RESULTS[t0].name;
+            resultTitle.textContent = "Vous êtes plutôt Type " + t0 + " — " + PURE[t0].name;
             visual = { src: RESULTS[t0].img, alt: RESULTS[t0].alt };
             var h0 = document.createElement("h4");
-            h0.textContent = "Type " + t0 + " — " + RESULTS[t0].name;
+            h0.textContent = PURE[t0].name;
             var p0 = document.createElement("p");
-            p0.textContent = RESULTS[t0].text;
+            p0.textContent = PURE[t0].hook;
+            var hr0 = document.createElement("h4");
+            hr0.textContent = "Votre premier réflexe clé";
+            var pr0 = document.createElement("p");
+            pr0.textContent = PURE[t0].reflex;
             resultTexts.appendChild(h0);
             resultTexts.appendChild(p0);
+            resultTexts.appendChild(hr0);
+            resultTexts.appendChild(pr0);
           } else {
             var key = winners.join("");
             var mix = (key.indexOf("B") !== -1) ? MIXED.B : MIXED[key];
