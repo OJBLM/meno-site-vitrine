@@ -2968,3 +2968,35 @@ body {
   box-shadow: 0 4px 14px rgba(78, 26, 90, 0.18);
   margin-bottom: -0.85rem;
 }
+
+/* ===== Quiz mobile — débordements corrigés (13 décembre 2026) =====
+   Carte : la largeur minimale de 300px rogne les très petits écrans.
+   Ancre : le menu fixe recouvre le badge quand on arrive sur le quiz.
+   Contrôles : Précédent / points / Suivant doivent tenir à 320px. */
+.tout-savoir-page .quiz-bandeau,
+.tout-savoir-page #quiz-slides {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 900px) {
+  .tout-savoir-page .ts-quiz-box {
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  .tout-savoir-page .ts-quiz-box {
+    padding: 1.4rem 1rem 1.2rem;
+  }
+  .tout-savoir-page .ts-quiz-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .tout-savoir-page .ts-quiz-dots {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .tout-savoir-page .ts-quiz-navbtn {
+    white-space: nowrap;
+  }
+}
