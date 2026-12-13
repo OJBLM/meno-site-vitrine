@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tout savoir — Meno mon cycle</title>
+  <title>Tout savoir : Meno mon cycle</title>
   <meta name="description" content="Tout savoir : repères clés, explications et guide en cours de rédaction autour du cycle et du bien-être." />
   <meta name="theme-color" content="#efe9f8" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
@@ -14,6 +14,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+<style>
+.quiz-gate{text-align:center;padding:1rem 0}
+.quiz-gate h3{font-family:var(--font-display);color:#f3e8fa;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .6rem}
+.quiz-gate p{color:#efe7fa;font-weight:600}
+.quiz-gate input[type=email]{width:100%;padding:16px;border:0;border-radius:14px;font-size:1.05rem;color:#3b1245;margin:12px 0}
+.quiz-gate button{width:100%;border:0;border-radius:999px;background:#efe7fa;color:#3b1245;padding:17px;font-weight:800;font-size:1.02rem;cursor:pointer}
+.quiz-slides .qslide{display:none;min-height:420px}
+.quiz-slides .qslide.active{display:block}
+.quiz-slides h4{font-family:var(--font-display);color:#f3e8fa;font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 .8rem}
+.quiz-slides p,.quiz-slides li{color:#efe7fa;font-weight:600;line-height:1.55;font-size:1.08rem}
+.quiz-slides .big{font-family:var(--font-display);color:#f2a98b;font-size:clamp(2rem,7vw,3.2rem);margin:18px 0 2px}
+.quiz-slides .emoji{font-size:3.4rem}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.qnav button{border:0;border-radius:999px;background:#efe7fa;color:#3b1245;padding:12px 22px;font-weight:800;cursor:pointer}
+</style>
 </head>
 <body class="home-page menu-accueil tout-savoir-page">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
@@ -314,9 +329,18 @@
             </div>
           </div>
           <div class="quiz-result" data-quiz-result hidden>
+            <div class="quiz-gate" data-quiz-gate>
+              <h3>Accédez à vos résultats</h3>
+              <p>Votre profil est prêt. Laissez votre e-mail pour le débloquer.</p>
+              <form data-gate-form>
+                <input type="email" required autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail">
+                <button type="submit">Accédez à vos résultats</button>
+              </form>
+            </div>
+            <div data-result-content hidden>
             <h3 class="quiz-result-title" data-result-title></h3>
             <div class="quiz-result-images" data-result-images></div>
-            <p class="quiz-result-hint">Votre guide complet des 4 types de femme, en PDF, vous sera envoyé par e-mail après confirmation de votre inscription.</p>
+            <p class="quiz-result-hint">Vos slides de profil, dans l’ordre de votre type.</p>
           
             <div class="quiz-result-texts" data-result-texts></div>
             <p class="quiz-result-disclaimer">Ce quiz est un repère pour mieux vous décrire, pas un diagnostic. En cas de douleur intense, de fièvre ou de symptôme inquiétant, consultez un professionnel de santé ou appelez le 15.</p>
@@ -324,6 +348,8 @@
               <a class="btn-approach" data-guide-link href="./preinscription.html?source=quiz">Accédez à vos résultats</a>
               <a class="quiz-result-selection" href="./marketplace.html">Découvrir la sélection</a>
               <button type="button" class="ts-quiz-reset" data-restart>Refaire le quiz</button>
+            </div>
+            <div class="quiz-slides" data-quiz-slides hidden></div>
             </div>
           </div>
           <div class="ts-quiz-controls">
@@ -351,7 +377,7 @@
 
   <footer class="site-footer">
     <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="footer-logo" width="30" height="30" />
-    <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p>Meno mon cycle : Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
 <script src="./script.js" defer></script>
@@ -380,25 +406,25 @@
         A: {
           name: "La fonceuse",
           img: "./type_a.jpg",
-          alt: "Type A — Fonceuse, sous pression, électrique",
+          alt: "Type A : Fonceuse, sous pression, électrique",
           text: "Fonceuse, sous pression, électrique. Un corps qui ne dort pas assez et serre les dents sur ses douleurs produit exactement ça : de l'électricité. Votre guide complet vous aide à écouter vos signaux avant qu'ils ne crient."
         },
         B: {
           name: "La sereine",
           img: "./type_b.jpg",
-          alt: "Type B — Détendue, équilibrée, sereine",
+          alt: "Type B : Détendue, équilibrée, sereine",
           text: "Détendue, équilibrée, sereine. Votre sérénité n'est pas qu'un trait de caractère : c'est un corps qu'on entend. Votre guide complet vous aide à protéger cet équilibre et à repérer tôt ce qui le fait bouger."
         },
         C: {
           name: "Le masque",
           img: "./type_c.jpg",
-          alt: "Type C — Perfectionniste, masque social, épuisement caché",
+          alt: "Type C : Perfectionniste, masque social, épuisement caché",
           text: "Perfectionniste, sourire en place, épuisement caché. Tenir le masque devient souvent la seule façon de continuer quand le corps souffre en silence. Votre guide complet vous donne des mots pour ce que vous portez sans le montrer."
         },
         D: {
           name: "La submergée",
           img: "./type_d.jpg",
-          alt: "Type D — Submergée, en retrait, brouillard mental",
+          alt: "Type D : Submergée, en retrait, brouillard mental",
           text: "Submergée, en retrait, brouillard mental. Ce retrait n'est pas un abandon, c'est une protection quand tout est trop. Votre guide complet vient vers vous doucement, à votre rythme, sans rien à prouver."
         }
       };
@@ -408,7 +434,7 @@
       var PURE = {
         A: { name: "Le Moteur en Surchauffe", hook: "Vous êtes une femme d'action, rapide et efficace, qui avance à l'énergie pure… mais votre corps fonctionne trop souvent en surrégime jusqu'au coup de frein brutal.", reflex: "Ne laissez jamais votre carburant tomber à zéro : un vrai petit-déjeuner riche en protéines pour calmer le pic de cortisol matinal, et du mouvement qui décharge la tension sans vider vos réserves nerveuses." },
         B: { name: "L'Équilibre Ancré", hook: "Vous avez une écoute naturelle de vos besoins et une belle capacité d'adaptation : vous savez avancer sans vous faire la guerre ni épuiser vos réserves.", reflex: "Restez attentive aux signaux discrets lors des périodes de transition : votre capacité à relativiser est un atout, mais ne minimisez pas un symptôme inhabituel qui mériterait un bilan préventif." },
-        C: { name: "L'Éponge Silencieuse", hook: "Vous êtes le pilier fiable et bienveillant sur lequel tout le monde s'appuie, mais vous portez une charge mentale et émotionnelle lourde en silence.", reflex: "Autorisez-vous à déposer le masque au moins une fois par jour : un sas de décompression rien que pour vous — écriture libre, respiration lente ou simple moment seule." },
+        C: { name: "L'Éponge Silencieuse", hook: "Vous êtes le pilier fiable et bienveillant sur lequel tout le monde s'appuie, mais vous portez une charge mentale et émotionnelle lourde en silence.", reflex: "Autorisez-vous à déposer le masque au moins une fois par jour : un sas de décompression rien que pour vous : écriture libre, respiration lente ou simple moment seule." },
         D: { name: "Le Terrain Hypersensible", hook: "Votre corps et vos émotions fonctionnent comme un radar ultra-sensible : lorsque la douleur, la fatigue ou le stress s'installent, tout votre quotidien devient lourd.", reflex: "Cessez de lutter contre votre sensibilité et travaillez avec elle en douceur : repas simples, chauds et à index glycémique bas, et des pratiques douces chaque jour, sans jamais forcer sur un corps douloureux." }
       };
 
@@ -425,13 +451,13 @@
         },
         "CD": {
           name: "La Sensible Retenue",
-          hook: "Vous ressentez tout avec une grande intensité — les douleurs, la fatigue, les remarques — mais vous gardez tout derrière un sourire pour ne peser sur personne.",
-          reflex: "Libérez la soupape sans culpabilité : chaque jour, un espace où vous n'avez plus à faire bonne figure — écriture libre, respiration lente ou isolement assumé."
+          hook: "Vous ressentez tout avec une grande intensité : les douleurs, la fatigue, les remarques : mais vous gardez tout derrière un sourire pour ne peser sur personne.",
+          reflex: "Libérez la soupape sans culpabilité : chaque jour, un espace où vous n'avez plus à faire bonne figure : écriture libre, respiration lente ou isolement assumé."
         },
         "B": {
           name: "L'Équilibre en Vigilance",
           hook: "Vous avez une boussole intérieure précieuse qui vous aide à garder le cap, mais votre rythme de vie actuel tire parfois sur la corde.",
-          reflex: "Utilisez vos variations corporelles comme un tableau de bord préventif : dès que votre part A, C ou D prend le contrôle, revenez à vos fondamentaux — sommeil régulier, assiette simple, temps calme non négociable."
+          reflex: "Utilisez vos variations corporelles comme un tableau de bord préventif : dès que votre part A, C ou D prend le contrôle, revenez à vos fondamentaux : sommeil régulier, assiette simple, temps calme non négociable."
         }
       };
 
@@ -492,6 +518,48 @@
         }
       }
 
+
+      var SLIDES_A = [
+        "<h4>Une femme d’action</h4><p>Rapide et efficace, qui avance à l’énergie pure, mais votre corps fonctionne trop souvent en surrégime jusqu’au coup de frein brutal.</p><div class='emoji'>💪</div>",
+        "<h4>Votre fonctionnement au quotidien</h4><p>🔥 Votre moteur tourne en mode Type A quasi permanent.</p><p>⚡ Vous aimez que les choses avancent vite, vous attaquez les tâches d’un bloc.</p><p>😠 Vous supportez mal l’inaction ou la lenteur.</p><p>Quand l’énergie est là, rien ne vous arrête. Dès que le corps demande une pause, vous le vivez comme une frustration, ce qui vous pousse à tirer encore un peu plus sur la corde.</p>",
+        "<h4>Ce qui se passe dans votre corps et vos hormones</h4><div class='emoji'>🧠</div><ul><li>Ce rythme maintient votre système nerveux sympathique, l’accélérateur biologique, en hyperactivité.</li><li>Vos glandes surrénales libèrent régulièrement de l’adrénaline et du cortisol pour soutenir la cadence.</li><li>Sur le plan féminin, cet excès de cortisol peut freiner la production de progestérone en seconde partie de cycle, favorisant :</li></ul><p><strong>SYNDROME PRÉMENSTRUEL IRRITABLE · NUITS HACHÉES · TENSIONS MUSCULAIRES · COUPURE NETTE DU DÉSIR QUAND LA PRESSION MONTE</strong></p>",
+        "<h4>Les signaux de votre corps</h4><p><strong>Vous reconnaissez-vous ?</strong></p><ol><li>Irritabilité et impatience qui montent en seconde partie de cycle</li><li>Nuits hachées, réveils en pleine nuit, esprit qui ne décroche pas</li><li>Tensions dans la mâchoire, les épaules, le dos</li><li>Le crash brutal après des jours à tenir à pleine vitesse</li><li>Le désir qui se coupe net dès que la pression mentale monte</li></ol><div class='emoji'>🔥</div>",
+        "<h4>Les phrases pour la consultation</h4><p><strong>Dire les choses, sans s’excuser</strong></p><p>« Je tiens à pleine vitesse, puis je m’effondre d’un coup. Ce n’est pas de la fatigue ordinaire, et ça revient à chaque cycle. »</p><p>« Voici mes signaux datés sur trois mois : sommeil, irritabilité, tensions. Je voudrais qu’on regarde le rythme ensemble. »</p><p>« Quand je dis que je suis épuisée, ce n’est pas que je ne sais pas me reposer : mon corps ne redescend pas. »</p><p>Préparer ses phrases, c’est déjà être crue plus tôt.</p>",
+        "<h4>Votre premier réflexe clé</h4><p><strong>Ne laissez jamais votre carburant tomber à zéro</strong></p><p>🥗 Commencez la journée par un vrai petit-déjeuner riche en protéines, pour calmer le pic de cortisol matinal.</p><p>🧘‍♀️ Remplacez les séances de sport épuisantes par du mouvement qui décharge la tension sans vider vos réserves nerveuses.</p>",
+        "<h4>Être crue aux urgences</h4><p class='big'>62 % / 49 %</p><p>à douleur thoracique identique, les hommes classés en urgence vitale contre les femmes (France, Suisse, Belgique, Monaco, 2024)</p><p class='big'>+30 minutes</p><p>de retard moyen de prise en charge de l’infarctus chez les femmes en France (Académie nationale de médecine, 2025)</p><p class='big'>7 à 10 ans</p><p>de délai de diagnostic de l’endométriose en France (Santé.fr, cohorte ComPaRe-Inserm)</p>",
+        "<h4>Canaliser votre énergie, sans brûler</h4><p>Votre énergie est une force, à condition de ne pas brûler votre moteur de l’intérieur. Les conseils classiques pour « booster » votre vitalité ne font souvent qu’accentuer votre surchauffe hormonale.</p><div class='emoji'>⚡ 💪 🔥</div>"
+      ];
+      function buildSlides(winners) {
+        var box = root.querySelector("[data-quiz-slides]");
+        if (!box) return;
+        box.innerHTML = "";
+        if (!(winners.length === 1 && winners[0] === "A")) { box.hidden = true; return; }
+        SLIDES_A.forEach(function (html, n) {
+          var d = document.createElement("div");
+          d.className = "qslide" + (n === 0 ? " active" : "");
+          d.innerHTML = html;
+          box.appendChild(d);
+        });
+        var nav = document.createElement("div");
+        nav.className = "qnav";
+        nav.innerHTML = "<button type='button' data-qprev>Précédent</button><span data-qcount>1 / " + SLIDES_A.length + "</span><button type='button' data-qnext>Suivant</button>";
+        box.appendChild(nav);
+        var i = 0, items = box.querySelectorAll(".qslide"), count = nav.querySelector("[data-qcount]");
+        function show(n) { i = Math.max(0, Math.min(items.length - 1, n)); items.forEach(function (el, k) { el.classList.toggle("active", k === i); }); count.textContent = (i + 1) + " / " + items.length; }
+        nav.querySelector("[data-qprev]").onclick = function () { show(i - 1); };
+        nav.querySelector("[data-qnext]").onclick = function () { show(i + 1); };
+        box.hidden = false;
+      }
+      var gateForm = root.querySelector("[data-gate-form]");
+      if (gateForm) gateForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var gate = root.querySelector("[data-quiz-gate]");
+        var content = root.querySelector("[data-result-content]");
+        if (gate) gate.hidden = true;
+        if (content) content.hidden = false;
+        root.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
         function showResult() {
           var res = computeResult(answers);
           var winners = res.types;
@@ -500,7 +568,7 @@
           var visual = null;
           if (res.pure) {
             var t0 = winners[0];
-            resultTitle.textContent = "Vous êtes plutôt Type " + t0 + " — " + PURE[t0].name;
+            resultTitle.textContent = "Vous êtes plutôt Type " + t0 +  : " + PURE[t0].name;
             visual = { src: RESULTS[t0].img, alt: RESULTS[t0].alt };
             var h0 = document.createElement("h4");
             h0.textContent = PURE[t0].name;
@@ -517,8 +585,8 @@
           } else {
             var key = winners.join("");
             var mix = (key.indexOf("B") !== -1) ? MIXED.B : MIXED[key];
-            resultTitle.textContent = "Votre profil mixte : Types " + winners[0] + " et " + winners[1] + " — " + mix.name;
-            visual = { src: "./type_miste_2-maximum.png", alt: "Profil mixte — deux types de femmes" };
+            resultTitle.textContent = "Votre profil mixte : Types " + winners[0] + " et " + winners[1] +  : " + mix.name;
+            visual = { src: "./type_miste_2-maximum.png", alt: "Profil mixte : deux types de femmes" };
             var hm = document.createElement("h4");
             hm.textContent = mix.name;
             var pm = document.createElement("p");
@@ -545,15 +613,20 @@
           var guideLink = root.querySelector("[data-guide-link]");
           if (guideLink) {
               if (winners.length === 1 && winners[0] === "A") {
-                guideLink.href = "./resultat-profil-a.html";
+                guideLink.href = "./preinscription.html?source=quiz&type=A";
               } else {
                 guideLink.href = "./preinscription.html?source=quiz&type=" + winners.join("-");
               }
-              guideLink.textContent = "Accédez à vos résultats";
+              guideLink.textContent = "Meno mon cycle est là pour vous écouter et vous aider";
             }
         if (viewport) viewport.hidden = true;
         if (controls) controls.hidden = true;
         if (resultBox) resultBox.hidden = false;
+        var gate = root.querySelector("[data-quiz-gate]");
+        var content = root.querySelector("[data-result-content]");
+        if (gate) gate.hidden = false;
+        if (content) content.hidden = true;
+        buildSlides(winners);
         burstConfetti();
         root.scrollIntoView({ behavior: "smooth", block: "center" });
       }
