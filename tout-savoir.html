@@ -321,7 +321,7 @@
             <div class="quiz-result-texts" data-result-texts></div>
             <p class="quiz-result-disclaimer">Ce quiz est un repère pour mieux vous décrire, pas un diagnostic. En cas de douleur intense, de fièvre ou de symptôme inquiétant, consultez un professionnel de santé ou appelez le 15.</p>
             <div class="quiz-result-actions">
-              <a class="btn-approach" data-guide-link href="./preinscription.html?source=quiz">Recevoir mon guide complet en PDF</a>
+              <a class="btn-approach" data-guide-link href="./preinscription.html?source=quiz">Accédez à vos résultats</a>
               <a class="quiz-result-selection" href="./marketplace.html">Découvrir la sélection</a>
               <button type="button" class="ts-quiz-reset" data-restart>Refaire le quiz</button>
             </div>
@@ -543,7 +543,14 @@
           link.appendChild(img);
           resultImages.appendChild(link);
           var guideLink = root.querySelector("[data-guide-link]");
-          if (guideLink) guideLink.href = "./preinscription.html?source=quiz&type=" + winners.join("-");
+          if (guideLink) {
+              if (winners.length === 1 && winners[0] === "A") {
+                guideLink.href = "./resultat-profil-a.html";
+              } else {
+                guideLink.href = "./preinscription.html?source=quiz&type=" + winners.join("-");
+              }
+              guideLink.textContent = "Accédez à vos résultats";
+            }
         if (viewport) viewport.hidden = true;
         if (controls) controls.hidden = true;
         if (resultBox) resultBox.hidden = false;
