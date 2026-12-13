@@ -316,12 +316,12 @@
           <div class="quiz-result" data-quiz-result hidden>
             <h3 class="quiz-result-title" data-result-title></h3>
             <div class="quiz-result-images" data-result-images></div>
-            <p class="quiz-result-hint">Touchez votre visuel pour découvrir l'application.</p>
+            <p class="quiz-result-hint">Votre guide complet des 4 types de femme, en PDF, vous sera envoyé par e-mail après confirmation de votre inscription.</p>
           
             <div class="quiz-result-texts" data-result-texts></div>
             <p class="quiz-result-disclaimer">Ce quiz est un repère pour mieux vous décrire, pas un diagnostic. En cas de douleur intense, de fièvre ou de symptôme inquiétant, consultez un professionnel de santé ou appelez le 15.</p>
             <div class="quiz-result-actions">
-              <a class="btn-approach" href="./preinscription.html">Préinscription gratuite</a>
+              <a class="btn-approach" data-guide-link href="./preinscription.html?source=quiz">Recevoir mon guide complet en PDF</a>
               <a class="quiz-result-selection" href="./marketplace.html">Découvrir la sélection</a>
               <button type="button" class="ts-quiz-reset" data-restart>Refaire le quiz</button>
             </div>
@@ -381,25 +381,25 @@
           name: "La fonceuse",
           img: "./type_a.jpg",
           alt: "Type A — Fonceuse, sous pression, électrique",
-          text: "Fonceuse, sous pression, électrique. On vous dit que vous êtes « comme ça », que c'est votre nature. Mais un corps qui ne dort pas assez, qui serre les dents sur ses douleurs, qui vit sous tension permanente, produit exactement ça : de l'électricité. Vous portez tout : la maison, les enfants, le travail, les listes qui ne finissent jamais. « You got this », dit le cadre au mur — mais à quel prix ? Votre corps finit par crier ce que vous ne vous autorisez pas à dire : douleurs, tensions, crises qui arrivent « sans raison ». Elles ont une raison. Vous méritez une médecine qui s'intéresse à VOTRE fonctionnement hormonal, pas seulement à des diagnostics généraux. Meno mon cycle vous aide à écouter vos signaux avant qu'ils ne crient, et à arriver en consultation avec des mots clairs et des faits datés."
+          text: "Fonceuse, sous pression, électrique. Un corps qui ne dort pas assez et serre les dents sur ses douleurs produit exactement ça : de l'électricité. Votre guide complet vous aide à écouter vos signaux avant qu'ils ne crient."
         },
         B: {
           name: "La sereine",
           img: "./type_b.jpg",
           alt: "Type B — Détendue, équilibrée, sereine",
-          text: "Détendue, équilibrée, sereine. On dit de vous que vous avez « bon caractère », que vous êtes naturellement calme. La vérité est plus simple et plus belle : votre corps est en équilibre, et votre comportement suit. Sommeil réparateur, cycle connu, signaux écoutés — la sérénité n'est pas un trait de caractère, c'est un corps qu'on entend. C'est précieux, et ça se protège. Meno mon cycle vous aide à garder ce cap : suivre vos signaux en douceur, repérer ce qui vous fait du bien, et savoir réagir tôt si l'équilibre bouge. Parce qu'une femme sereine aujourd'hui mérite de le rester, et parce que votre expérience peut éclairer celles qui cherchent encore leur chemin."
+          text: "Détendue, équilibrée, sereine. Votre sérénité n'est pas qu'un trait de caractère : c'est un corps qu'on entend. Votre guide complet vous aide à protéger cet équilibre et à repérer tôt ce qui le fait bouger."
         },
         C: {
           name: "Le masque",
           img: "./type_c.jpg",
           alt: "Type C — Perfectionniste, masque social, épuisement caché",
-          text: "Perfectionniste, sourire en place, épuisement caché. On vous admire pour votre « caractère » : forte, impeccable, toujours à la hauteur. Mais le perfectionnisme n'est pas un caractère, c'est souvent une stratégie : quand le corps souffre en silence — fatigue, douleurs minimisées, hormones qui tanguent — tenir le masque devient la seule façon de continuer. Vous tenez tout, pour tout le monde, et personne ne voit ce que ça vous coûte. Ici, vous n'avez rien à prouver. Meno mon cycle est un espace où vos symptômes sont écoutés avant d'être jugés — parce que remettre votre santé au centre, personne ne le fera à votre place, mais vous n'avez pas à le faire seule."
+          text: "Perfectionniste, sourire en place, épuisement caché. Tenir le masque devient souvent la seule façon de continuer quand le corps souffre en silence. Votre guide complet vous donne des mots pour ce que vous portez sans le montrer."
         },
         D: {
           name: "La submergée",
           img: "./type_d.jpg",
           alt: "Type D — Submergée, en retrait, brouillard mental",
-          text: "Submergée, en retrait, brouillard mental. On vous a peut-être dit que vous étiez fragile, instable, « pas comme avant ». Ce n'est pas un trait de caractère : un corps épuisé, un sommeil cassé, des hormones qui débordent, et c'est tout le comportement qui se met en retrait pour survivre. Vous vous êtes retirée parce que tout était trop : trop de douleur, trop d'émotions, trop d'efforts pour expliquer. Ce retrait n'est pas un abandon, c'est une protection — et vous n'avez pas à en sortir seule ni d'un coup. Meno mon cycle vient vers vous doucement : des mots simples pour décrire ce que vous vivez, à votre rythme, depuis chez vous, sans rien à prouver. Le monde peut brûler derrière ; ici, on commence par vous croire."
+          text: "Submergée, en retrait, brouillard mental. Ce retrait n'est pas un abandon, c'est une protection quand tout est trop. Votre guide complet vient vers vous doucement, à votre rythme, sans rien à prouver."
         }
       };
 
@@ -471,6 +471,8 @@
             resultTexts.appendChild(h);
             resultTexts.appendChild(p);
           });
+          var guideLink = root.querySelector("[data-guide-link]");
+          if (guideLink) guideLink.href = "./preinscription.html?source=quiz&type=" + winners.join("-");
         if (viewport) viewport.hidden = true;
         if (controls) controls.hidden = true;
         if (resultBox) resultBox.hidden = false;
