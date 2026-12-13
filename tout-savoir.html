@@ -568,7 +568,7 @@
           var visual = null;
           if (res.pure) {
             var t0 = winners[0];
-            resultTitle.textContent = "Vous êtes plutôt Type " + t0 +  : " + PURE[t0].name;
+            resultTitle.textContent = "Vous êtes plutôt Type " + t0 + " : " + PURE[t0].name;
             visual = { src: RESULTS[t0].img, alt: RESULTS[t0].alt };
             var h0 = document.createElement("h4");
             h0.textContent = PURE[t0].name;
@@ -585,7 +585,7 @@
           } else {
             var key = winners.join("");
             var mix = (key.indexOf("B") !== -1) ? MIXED.B : MIXED[key];
-            resultTitle.textContent = "Votre profil mixte : Types " + winners[0] + " et " + winners[1] +  : " + mix.name;
+            resultTitle.textContent = "Votre profil mixte : Types " + winners[0] + " et " + winners[1] + " : " + mix.name;
             visual = { src: "./type_miste_2-maximum.png", alt: "Profil mixte : deux types de femmes" };
             var hm = document.createElement("h4");
             hm.textContent = mix.name;
