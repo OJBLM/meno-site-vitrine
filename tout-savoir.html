@@ -403,6 +403,56 @@
         }
       };
 
+      
+      var MIXED = {
+        "AC": {
+          name: "La Locomotrice Dévouée",
+          hook: "Vous avancez à cent à l'heure, mais presque toujours pour les autres. Votre super-pouvoir d'efficacité cache une fatigue nerveuse que personne ne soupçonne.",
+          reflex: "Distinguez l'urgence réelle de l'urgence émotionnelle : avant d'accepter une tâche, imposez-vous une pause de 3 minutes et un vrai repas à heure fixe."
+        },
+        "AD": {
+          name: "L'Énergie en Dent de Scie",
+          hook: "Tout ou rien. Dès que vous sentez un regain d'énergie, vous foncez pour rattraper le retard… avant de payer le contrecoup physique et émotionnel dès le lendemain.",
+          reflex: "Appliquez la règle des 70 % : lors d'une journée avec de l'élan, arrêtez-vous avant d'avoir épuisé toute votre batterie et gardez 30 % de réserve."
+        },
+        "CD": {
+          name: "La Sensible Retenue",
+          hook: "Vous ressentez tout avec une grande intensité — les douleurs, la fatigue, les remarques — mais vous gardez tout derrière un sourire pour ne peser sur personne.",
+          reflex: "Libérez la soupape sans culpabilité : chaque jour, un espace où vous n'avez plus à faire bonne figure — écriture libre, respiration lente ou isolement assumé."
+        },
+        "B": {
+          name: "L'Équilibre en Vigilance",
+          hook: "Vous avez une boussole intérieure précieuse qui vous aide à garder le cap, mais votre rythme de vie actuel tire parfois sur la corde.",
+          reflex: "Utilisez vos variations corporelles comme un tableau de bord préventif : dès que votre part A, C ou D prend le contrôle, revenez à vos fondamentaux — sommeil régulier, assiette simple, temps calme non négociable."
+        }
+      };
+
+      function computeScores(list) {
+        var scores = { A: 0, B: 0, C: 0, D: 0 };
+        var weighted = { A: 0, B: 0, C: 0, D: 0 };
+        list.forEach(function (a, i) {
+          if (!a || !scores.hasOwnProperty(a)) return;
+          var w = (i === 5 || i === 6 || i === 7 || i === 9) ? 2 : 1;
+          scores[a] += w;
+          if (w === 2) weighted[a] += w;
+        });
+        return { scores: scores, weighted: weighted };
+      }
+
+      function computeResult(list) {
+        var r = computeScores(list);
+        var order = ["A", "B", "C", "D"].slice().sort(function (x, y) {
+          if (r.scores[y] !== r.scores[x]) return r.scores[y] - r.scores[x];
+          if (r.weighted[y] !== r.weighted[x]) return r.weighted[y] - r.weighted[x];
+          return ["A", "B", "C", "D"].indexOf(x) - ["A", "B", "C", "D"].indexOf(y);
+        });
+        var first = order[0], second = order[1];
+        if (r.scores[first] >= 8 && (r.scores[first] - r.scores[second]) >= 3) {
+          return { pure: true, types: [first], scores: r.scores };
+        }
+        return { pure: false, types: [first, second].sort(), scores: r.scores };
+      }
+
       function computeWinners(list) {
         var scores = { A: 0, B: 0, C: 0, D: 0 };
         list.forEach(function (a) { if (a && scores.hasOwnProperty(a)) scores[a] += 1; });
@@ -435,23 +485,38 @@
       }
 
         function showResult() {
-          var winners = computeWinners(answers);
-          if (winners.length === 1) {
-            resultTitle.textContent = "Vous êtes plutôt Type " + winners[0] + " — " + RESULTS[winners[0]].name;
-          } else if (winners.length === 2) {
-            resultTitle.textContent = "Vous êtes entre le Type " + winners[0] + " et le Type " + winners[1];
-          } else {
-            resultTitle.textContent = "Votre profil est mixte : Types " + winners.join(", ");
-          }
+          var res = computeResult(answers);
+          var winners = res.types;
           resultImages.textContent = "";
           resultTexts.textContent = "";
           var visual = null;
-          if (winners.length === 1) {
-            visual = { src: RESULTS[winners[0]].img, alt: RESULTS[winners[0]].alt };
-          } else if (winners.length === 2) {
-            visual = { src: "./type_miste_2-maximum.png", alt: "Profil mixte — deux types de femmes" };
+          if (res.pure) {
+            var t0 = winners[0];
+            resultTitle.textContent = "Vous êtes plutôt Type " + t0 + " — " + RESULTS[t0].name;
+            visual = { src: RESULTS[t0].img, alt: RESULTS[t0].alt };
+            var h0 = document.createElement("h4");
+            h0.textContent = "Type " + t0 + " — " + RESULTS[t0].name;
+            var p0 = document.createElement("p");
+            p0.textContent = RESULTS[t0].text;
+            resultTexts.appendChild(h0);
+            resultTexts.appendChild(p0);
           } else {
-            visual = { src: "./type_mixte_plus_de_2.jpg", alt: "Profil mixte — plusieurs types de femmes" };
+            var key = winners.join("");
+            var mix = (key.indexOf("B") !== -1) ? MIXED.B : MIXED[key];
+            resultTitle.textContent = "Votre profil mixte : Types " + winners[0] + " et " + winners[1] + " — " + mix.name;
+            visual = { src: "./type_miste_2-maximum.png", alt: "Profil mixte — deux types de femmes" };
+            var hm = document.createElement("h4");
+            hm.textContent = mix.name;
+            var pm = document.createElement("p");
+            pm.textContent = mix.hook;
+            var hr = document.createElement("h4");
+            hr.textContent = "Votre premier réflexe clé";
+            var pr = document.createElement("p");
+            pr.textContent = mix.reflex;
+            resultTexts.appendChild(hm);
+            resultTexts.appendChild(pm);
+            resultTexts.appendChild(hr);
+            resultTexts.appendChild(pr);
           }
           var link = document.createElement("a");
           link.className = "quiz-result-visual";
@@ -463,14 +528,6 @@
           img.loading = "lazy";
           link.appendChild(img);
           resultImages.appendChild(link);
-          winners.forEach(function (t) {
-            var h = document.createElement("h4");
-            h.textContent = "Type " + t + " — " + RESULTS[t].name;
-            var p = document.createElement("p");
-            p.textContent = RESULTS[t].text;
-            resultTexts.appendChild(h);
-            resultTexts.appendChild(p);
-          });
           var guideLink = root.querySelector("[data-guide-link]");
           if (guideLink) guideLink.href = "./preinscription.html?source=quiz&type=" + winners.join("-");
         if (viewport) viewport.hidden = true;
