@@ -2959,3 +2959,12 @@ body {
   line-height: 1;
   color: var(--lilac-deep);
 }
+
+/* Quiz du site — badge Question x/8 : fond distinct de la forme prune */
+.tout-savoir-page .ts-quiz-step {
+  background: #f3e8fa;
+  color: var(--plum-deep);
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(78, 26, 90, 0.18);
+  margin-bottom: -0.85rem;
+}
