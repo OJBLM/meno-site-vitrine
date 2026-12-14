@@ -811,7 +811,7 @@
   function intro(){
     step.textContent="Quiz éducatif";
     body.innerHTML='<p class="test-popup__question">On entend tout et son contraire sur les formes du bas du corps : défaut esthétique pour les uns, gilet pare-balles anti-infarctus pour les autres. Testez vos réflexes en 8 questions pour démêler la physiologie endocrinienne des raccourcis santé.</p>'
-      +'<div class="test-popup__answers"><button type="button" class="test-popup__answer test-popup__answer--2" id="quiz-start">Démarrer le quiz</button></div>';
+      +'<div class="test-popup__answers"><button type="button" class="test-popup__answer" id="quiz-start" style="background:#3b1245;color:#efe7fa;">Démarrer le quiz</button></div>';
     document.getElementById("quiz-start").addEventListener("click",function(){index=0;score=0;show();});
   }
   function show(){
@@ -830,7 +830,7 @@
     step.textContent="Question "+(index+1)+"/"+QUESTIONS.length;
     body.innerHTML='<p class="test-popup__question">'+(good?"Bonne réponse.":"Pas tout à fait.")+'</p>'
       +'<div class="test-result__section"><h4>Le décryptage</h4><p>'+esc(item.why)+'</p></div>'
-      +'<div class="test-popup__answers"><button type="button" class="test-popup__answer test-popup__answer--2" id="quiz-next">'+(index+1<QUESTIONS.length?"Question suivante":"Voir mon résultat")+'</button></div>';
+      +'<div class="test-popup__answers"><button type="button" class="test-popup__answer" id="quiz-next" style="background:#3b1245;color:#efe7fa;">'+(index+1<QUESTIONS.length?"Question suivante":"Voir mon résultat")+'</button></div>';
     document.getElementById("quiz-next").addEventListener("click",function(){
       index++; if(index<QUESTIONS.length)show(); else result();
     });
