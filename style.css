@@ -3164,3 +3164,7 @@ body {
 .test-popup__section-title { color: var(--plum-deep); }
 .test-popup__section-text { color: var(--plum-deep); }
 .test-popup__blurred .test-popup__result-note { color: var(--lilac-deep); }
+
+/* Toute la pop-up résultat en violet lavande, encadré compris, pas seulement la carte intérieure */
+.test-popup__box { background: #e9ddf7; }
+.test-popup__blurred { background: #e9ddf7; border-radius: 0; }
