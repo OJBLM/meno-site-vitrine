@@ -1,7 +1,7 @@
 window.MENO_TEST_RESULTS = {
   "A": {
     "summary": "En résumé : votre moteur tourne vite et fort, jusqu'au coup de frein. Votre corps paie l'addition en tensions, en sommeil haché et en cycles qui se dérèglent quand la pression monte.",
-    "name": "Profil A : Le Moteur en Surchauffe",
+    "name": "Profil A : Le Moteur en Surchauffe 💥",
     "sections": [
       ["Vigilance", "Ne pas réduire ce fonctionnement à un simple « caractère » ni attendre le coup de frein pour ralentir : sécuriser un vrai petit-déjeuner protéiné pour calmer le pic de cortisol matinal et stabiliser la glycémie, privilégier des mouvements doux ou modérés plutôt que du sport épuisant quand les réserves baissent, et consulter un professionnel de santé si les cycles se dérèglent, si la fatigue s'installe ou si des douleurs apparaissent (sans autodiagnostic)."],
       ["Déclencheurs potentiels", "Une dynamique de type A ne vient pas forcément d'un tempérament « fonceur » de naissance ; elle peut être déclenchée ou amplifiée par un dérèglement hormonal ou métabolique (variations de cortisol, déséquilibre œstrogènes/progestérone, pics glycémiques ou manque de sommeil chronique), une douleur ou une gêne physique qui pousse à « faire vite » tant que l'énergie tient, une surcharge de vie ou un besoin de garder le contrôle face à l'incertitude."],

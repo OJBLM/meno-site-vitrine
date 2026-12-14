@@ -3148,3 +3148,11 @@ body {
   .test-popup__unlock-title { font-size: 1.35rem; text-align: center; }
   .test-popup__account-btn, .test-popup__google-btn { padding: 0.7rem 1rem; font-size: 0.92rem; }
 }
+
+/* Carte résultat entièrement violette, textes clairs */
+.test-popup__blurred { background: var(--plum-deep); color: #efe7fa; padding: clamp(1.2rem, 3vw, 2rem); }
+.test-popup__blurred .test-popup__result-type { color: #efe7fa; }
+.test-popup__summary { color: #fbd8c8; }
+.test-popup__section-title { color: #f2a98b; }
+.test-popup__section-text { color: #efe7fa; }
+.test-popup__blurred .test-popup__result-note { color: #d8c8ef; }
