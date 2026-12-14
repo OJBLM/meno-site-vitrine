@@ -23,7 +23,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Envies de sucre qui flambent avant les règles ou lors des variations hormonales du cycle, accompagnées d'une baisse d'élan, d'une fatigue plus nette en phase lutéale ou d'une sensibilité accrue."],
     ["Santé générale", "Épuisement physique ou nerveux, besoin de « tenir » à coups de sucre ou de stimulants, baisse de vigilance et récupération plus lente après l'effort."]
   ]},
-  "equilibre": {"summary": "En résumé : le sucre reste un plaisir ponctuel, sans urgence ni culpabilité. Votre régulation tient.", "name": "L'Appétence Maîtrisée", "sections": [
+  "equilibre": {"summary": "En résumé : le sucre reste un plaisir ponctuel, sans urgence ni culpabilité. Votre régulation tient.", "name": "L'Appétence Maîtrisée 🙏", "sections": [
     ["Vigilance", "Ne pas considérer cet équilibre comme acquis pour toujours : conserver une alimentation simple et régulière, rester attentive aux signaux du corps lors des changements de rythme, de stress ou de transition hormonale et faire un point médical préventif si un symptôme nouveau apparaît (sans autodiagnostic)."],
     ["Mécanisme hormonal", "La régulation entre l'hypothalamus, la glycémie (insuline), la réponse au stress (cortisol) et les neurotransmetteurs (sérotonine, dopamine) reste globalement fluide, permettant une réponse adaptée de la faim et de la satiété sans emballement marqué."],
     ["Déclencheurs potentiels", "Une envie gourmande ponctuelle, un moment de partage ou de convivialité, sans manque énergétique sévère ni recherche de compensation émotionnelle intense."],
