@@ -3176,3 +3176,7 @@ body {
   .test-popup__step { margin-left: auto; }
   .test-popup__title { order: 4; flex-basis: 100%; }
 }
+
+
+/* Navigation Tout savoir : fond plein pour ne plus laisser le titre de section passer sous le nom du site au défilement sur téléphone */
+.tout-savoir-page .main-nav { background: #efe7fa; }
