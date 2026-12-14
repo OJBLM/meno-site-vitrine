@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 <html lang="fr">
-<!DOCTYPE html>
-<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,12 +13,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261214u" />
+  <link rel="stylesheet" href="./style.css?v=20261214v" />
   <style>
     /* ===== Article hormones : photo hero encre violette entière, sans recadrage ===== */
     .page-hero--editorial.has-photo::before {
       background-size: cover, contain;
       background-position: center, right center;
+    }
+
+    /* ===== Article hormones : titre observations sur 2 lignes, décalé à droite ===== */
+    .observations--violet #article-observations-title {
+      max-width: 24ch;
+      margin-left: clamp(0.5rem, 1.6vw, 1.25rem);
+      font-size: clamp(1.55rem, 2.35vw, 2.15rem);
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+
+    /* ===== Article hormones : texte FSH et LH en graisse normale lisible ===== */
+    .observations--violet [data-obs-copy="4"] .observations__lead {
+      font-weight: 400;
+      line-height: 1.55;
     }
   </style>
 </head>

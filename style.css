@@ -3318,3 +3318,49 @@ body {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+
+/* ===== Articles blog : flèches et points défilants toujours visibles =====
+   Contrôles renforcés sur fond violet et fond clair, jamais masqués,
+   taille tactile et contraste suffisants sur ordinateur et téléphone. */
+.story-band__controls,
+.common-points__controls,
+.observations__controls {
+  display: flex;
+  position: relative;
+  z-index: 5;
+  visibility: visible;
+  opacity: 1;
+}
+
+.story-band__btn,
+.common-points__nav,
+.observations__nav {
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  visibility: visible;
+  opacity: 1;
+}
+
+.story-band__btn,
+.observations__nav {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.common-points__nav {
+  border: 1px solid rgba(45, 13, 56, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--plum, #2d0d38);
+}
+
+.story-band__dot,
+.common-points__dot,
+.observations__dot {
+  flex: 0 0 auto;
+  visibility: visible;
+  opacity: 1;
+}
