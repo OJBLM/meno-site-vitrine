@@ -47,7 +47,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Envies de sucre et baisses d'énergie nettement plus prononcées en seconde partie de cycle ou lors des périodes de fatigue hormonale, avec une sensation d'épuisement plus rapide."],
     ["Santé générale", "Alternance de coups de barre, de réveils ou nuits peu réparatrices, de fringales répétées et d'impression de manquer de carburant de base."]
   ]},
-  "emotionnel+fatigue_cycle": {"summary": "En résumé : quand le corps est fatigué, les émotions débordent, et le sucre devient le réconfort. Alléger les périodes sensibles change tout.", "name": "L'Éponge Émotionnelle Épuisée", "sections": [
+  "emotionnel+fatigue_cycle": {"summary": "En résumé : quand le corps est fatigué, les émotions débordent, et le sucre devient le réconfort. Alléger les périodes sensibles change tout.", "name": "L'Éponge Émotionnelle Épuisée 🧽", "sections": [
     ["Vigilance", "Ne pas exiger la même résistance émotionnelle quand le corps est fatigué ou hormonalement sollicité : alléger les exigences sur les périodes sensibles, créer des temps de calme sans nourriture et demander un accompagnement médical ou psychologique si la fatigue ou la détresse durent (sans autodiagnostic)."],
     ["Mécanisme hormonal", "La fatigue et les fluctuations hormonales (œstrogènes, progestérone, sérotonine) réduisent la marge de tolérance au stress, tandis que la charge émotionnelle entretient le cortisol et pousse vers le sucre pour obtenir un soulagement rapide via la dopamine."],
     ["Déclencheurs potentiels", "Manque de sommeil ou fatigue accumulée, période prémenstruelle ou variations hormonales, combinés à des tensions émotionnelles, une surcharge mentale ou le sentiment de devoir tout encaisser."],
