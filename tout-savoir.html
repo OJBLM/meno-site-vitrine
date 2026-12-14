@@ -320,6 +320,7 @@
     })();
     </script>
 
+    <script src="./test-sucre-resultats.js?v=20261214"></script>
     <div class="test-popup" id="test-sucre-popup" hidden role="dialog" aria-modal="true" aria-labelledby="test-sucre-title">
       <div class="test-popup__box">
         <div class="test-popup__head">
@@ -388,25 +389,42 @@
         var ranked = ["glycemie", "emotionnel", "fatigue_cycle", "equilibre"].sort(function (x, y) { return weighted[y] - weighted[x]; });
         var first = ranked[0], second = ranked[1];
         var mixte = (weighted[first] - weighted[second]) <= 1.2;
+        var key;
+        if (!mixte) { key = first; }
+        else if (first === "equilibre" || second === "equilibre") { key = "equilibre_mixte"; }
+        else { key = [first, second].sort().join("+"); }
+        var all = window.MENO_SUCRE_RESULTS || {};
+        var data = all[key];
         var blurred = popup.querySelector("[data-sucre-blurred]");
         blurred.classList.remove("is-clear");
         popup.querySelector("[data-sucre-wrap]").classList.remove("is-clear");
         popup.querySelector("[data-sucre-unlock]").hidden = false;
         blurred.innerHTML = "";
-        var title = document.createElement("p");
-        title.className = "test-popup__result-type";
-        title.textContent = mixte ? LABELS[first] + " + " + LABELS[second] : LABELS[first];
-        blurred.appendChild(title);
-        var summary = document.createElement("p");
-        summary.className = "test-popup__summary";
-        summary.textContent = mixte ? "Deux dynamiques se partagent vos envies de sucre, le détail arrive avec vos résultats." : "Votre dynamique dominante ressort nettement, le détail arrive avec vos résultats.";
-        blurred.appendChild(summary);
-        if (scores.tca >= 6 || weighted.tca >= 7.5) {
-          var tca = document.createElement("p");
-          tca.className = "test-popup__section-text";
-          tca.textContent = "Vigilance : vos réponses évoquent des épisodes de perte de contrôle ou de restriction suivie de craquages. Ce test ne pose aucun diagnostic, mais ce signal mérite un accompagnement dédié aux troubles du comportement alimentaire, sans honte et sans attendre.";
-          blurred.appendChild(tca);
+        function addProfile(profile) {
+          if (!profile) return;
+          var title = document.createElement("p");
+          title.className = "test-popup__result-type";
+          title.textContent = profile.name;
+          blurred.appendChild(title);
+          if (profile.summary) {
+            var summary = document.createElement("p");
+            summary.className = "test-popup__summary";
+            summary.textContent = profile.summary;
+            blurred.appendChild(summary);
+          }
+          profile.sections.forEach(function (section) {
+            var heading = document.createElement("h4");
+            heading.className = "test-popup__section-title";
+            heading.textContent = section[0];
+            var text = document.createElement("p");
+            text.className = "test-popup__section-text";
+            text.textContent = section[1];
+            blurred.appendChild(heading);
+            blurred.appendChild(text);
+          });
         }
+        addProfile(data);
+        if (scores.tca >= 6 || weighted.tca >= 7.5) { addProfile(all.tca); }
         var note = document.createElement("p");
         note.className = "test-popup__result-note";
         note.textContent = "Ce profil est un repère pour mieux vous décrire, pas un diagnostic.";
