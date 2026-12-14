@@ -79,7 +79,7 @@ window.MENO_TEST_RESULTS["C+D"] = {
 };
 window.MENO_TEST_RESULTS["MIXTE_B"] = {
   "summary": "En résumé : votre équilibre tient, mais il a un tableau de bord. Sommeil, digestion, cycle et énergie vous préviennent avant que ça déraille.",
-  "name": "Profil mixte B : L'Équilibre en Vigilance",
+  "name": "Profil mixte B : L'Équilibre en Vigilance ⚠️",
   "sections": [
     ["Vigilance", "Ne pas attendre l'épuisement pour réajuster le cap : lire les variations de sommeil, de digestion, d'énergie ou de cycle comme un tableau de bord préventif, revenir vite aux bases (sommeil régulier, assiette simple, temps calme) dès que la part A, C ou D prend le dessus, et consulter un professionnel de santé si un symptôme s'installe ou s'intensifie (sans autodiagnostic)."],
     ["Déclencheurs potentiels", "Cet équilibre n'est pas un état figé ni une simple « bonne nature » : il repose sur un terrain et un rythme de vie qui permettent généralement de récupérer, mais qui peuvent être bousculés par une période de stress prolongé, une charge mentale accumulée sur plusieurs semaines, un changement de rythme ou une variation hormonale passagère faisant ressortir temporairement la part A, C ou D."],
