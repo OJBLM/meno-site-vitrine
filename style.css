@@ -3156,3 +3156,11 @@ body {
 .test-popup__section-title { color: #f2a98b; }
 .test-popup__section-text { color: #efe7fa; }
 .test-popup__blurred .test-popup__result-note { color: #d8c8ef; }
+
+/* Cartes résultat : fond lavande en entier, textes violet prune */
+.test-popup__blurred { background: #e9ddf7; color: var(--plum-deep); }
+.test-popup__blurred .test-popup__result-type { color: var(--plum-deep); }
+.test-popup__summary { color: var(--plum); }
+.test-popup__section-title { color: var(--plum-deep); }
+.test-popup__section-text { color: var(--plum-deep); }
+.test-popup__blurred .test-popup__result-note { color: var(--lilac-deep); }

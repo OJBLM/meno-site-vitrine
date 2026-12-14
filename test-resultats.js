@@ -12,7 +12,7 @@ window.MENO_TEST_RESULTS = {
   },
   "B": {
     "summary": "En résumé : votre corps et vous avancez plutôt en bonne entente. Votre vigilance à vous, c'est de ne pas minimiser le signal inhabituel le jour où il arrive.",
-    "name": "Profil B : L'Équilibre Ancré",
+    "name": "Profil B : L'Équilibre Ancré 🌞",
     "sections": [
       ["Vigilance", "Ne pas considérer cet équilibre comme définitif ni banaliser un signal inhabituel du corps sous prétexte que l'on gère bien d'habitude : garder une bonne hygiène de sommeil et d'alimentation, rester attentive aux changements de cycle ou d'énergie (notamment en période de transition hormonale) et faire un point médical préventif si un symptôme persiste (sans autodiagnostic)."],
       ["Déclencheurs potentiels", "Un fonctionnement de type B ne reflète pas uniquement une « nature zen » ; il peut résulter d'un terrain physiologique plus apaisé (sommeil réparateur, inflammation basse, douleurs maîtrisées), d'une phase de répit hormonal, d'un environnement plus serein ou d'un réajustement progressif après des périodes d'hyperactivité (A), d'effacement (C) ou d'épuisement/douleur (D)."],
