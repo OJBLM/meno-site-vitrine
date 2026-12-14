@@ -57,7 +57,7 @@ window.MENO_TEST_RESULTS["A+C"] = {
 };
 window.MENO_TEST_RESULTS["A+D"] = {
   "summary": "En résumé : tout ou rien. Les journées d'élan vident la batterie, et le crash du lendemain fait partie du cycle. Garder une réserve change tout.",
-  "name": "Profil mixte A+D : L'Énergie en Dent de Scie",
+  "name": "Profil mixte A+D : L'Énergie en Dent de Scie 🎭",
   "sections": [
     ["Vigilance", "Ne pas juger ce rythme comme un simple manque de constance : éviter de vider 100 % de sa batterie lors des journées d'élan (garder une marge de réserve pour limiter le contrecoup du lendemain), stabiliser les repas pour lisser glycémie et énergie, et consulter un professionnel de santé si les douleurs, ballonnements, migraines ou baisses d'énergie se répètent (sans autodiagnostic)."],
     ["Déclencheurs potentiels", "Cette alternance « tout ou rien » ne traduit pas uniquement un caractère instable ; elle peut résulter d'un dérèglement de la glycémie et de l'énergie (repas sautés suivis de comfort food ou de coups de pompe), d'un terrain sensible à la douleur et à l'inflammation qui réagit vivement aux à-coups, d'un manque de sommeil ou d'une frustration accumulée à force de vouloir forcer quand le corps tire le frein."],
