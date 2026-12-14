@@ -23,7 +23,7 @@ window.MENO_TEST_RESULTS = {
   },
   "C": {
     "summary": "En résumé : vous portez pour tout le monde, en silence, et votre corps encaisse à votre place. Fatigue, thyroïde et inflammation sont vos points de vigilance.",
-    "name": "Profil C : L'Éponge Silencieuse",
+    "name": "Profil C : L'Éponge Silencieuse 🧽",
     "sections": [
       ["Vigilance", "Ne pas confondre l'absence de plainte ou l'altruisme avec un état de santé intact : s'accorder des temps pour extérioriser ce qui pèse (écriture, parole, espace à soi), protéger ses propres repas et son repos, soutenir l'équilibre thyroïdien et anti-inflammatoire (apports en micronutriments comme le sélénium, le zinc et les oméga-3, soin de la digestion) et consulter un médecin en cas de fatigue persistante, frilosité, douleurs ou dérèglement hormonal (sans autodiagnostic)."],
       ["Déclencheurs potentiels", "Un profil de type C n'est pas forcément un « caractère gentil » ou effacé par nature ; il peut s'installer à la suite d'une fatigue chronique, d'un freinage thyroïdien ou d'une baisse d'énergie qui réduit la marge pour s'opposer, de douleurs ou symptômes qu'on garde pour soi face à des remarques minimisantes, d'un contexte relationnel où l'on évite le conflit ou d'une surcharge prolongée où l'on passe en mode « survie silencieuse »."],
