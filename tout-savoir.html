@@ -293,6 +293,10 @@
           note.textContent = "Ce profil est un repère pour mieux vous décrire, pas un diagnostic.";
           blurred.appendChild(note);
         } else {
+          var cta = document.createElement("p");
+          cta.style.cssText = "text-align:center;margin:1.4rem 0 0.4rem;";
+          cta.innerHTML = '<a href="application.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Découvrez l’application Meno mon cycle</a>';
+          blurred.appendChild(cta);
           resultTypeEl.textContent = label;
         }
         stepEl.textContent = "Votre résultat";
@@ -447,6 +451,10 @@
         note.textContent = "Ce profil est un repère pour mieux vous décrire, pas un diagnostic.";
         blurred.appendChild(note);
         stepEl.textContent = "Votre résultat";
+        var cta = document.createElement("p");
+        cta.style.cssText = "text-align:center;margin:1.4rem 0 0.4rem;";
+        cta.innerHTML = '<a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a>';
+        blurred.appendChild(cta);
         questionEl.textContent = "";
         answersEl.innerHTML = "";
         resultEl.hidden = false;
