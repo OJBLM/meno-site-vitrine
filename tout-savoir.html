@@ -392,7 +392,10 @@
         var key;
         if (!mixte) { key = first; }
         else if (first === "equilibre" || second === "equilibre") { key = "equilibre_mixte"; }
-        else { key = [first, second].sort().join("+"); }
+        else {
+          var pair = [first, second].sort().join("+");
+          key = pair === "emotionnel+glycemie" ? "glycemie+emotionnel" : pair;
+        }
         var all = window.MENO_SUCRE_RESULTS || {};
         var data = all[key];
         var blurred = popup.querySelector("[data-sucre-blurred]");
