@@ -3082,3 +3082,27 @@ body {
 .tests-grid__more { margin: 2.5rem auto 0; text-align: center; width: 100%; }
 .tests-grid__more-btn { display: inline-block; padding: 0.9rem 1.8rem; border: 2px solid var(--plum-deep); font-weight: 800; letter-spacing: 0.04em; color: var(--plum-deep); }
 @media (max-width: 760px) { .tests-grid { grid-template-columns: 1fr; } }
+
+/* Test psycho-endocrinien : pop-up simple façon magazine, polices et couleurs du site, réponses en blocs colorés empilés */
+.test-popup { position: fixed; inset: 0; z-index: 1000; background: rgba(59, 18, 69, 0.72); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.test-popup[hidden] { display: none; }
+.test-popup__box { background: #fffaf5; width: min(760px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 0.75rem; padding: clamp(1.2rem, 3vw, 2.2rem); }
+.test-popup__head { display: flex; align-items: flex-start; gap: 1rem; }
+.test-popup__close { border: none; background: none; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--plum-deep); padding: 0; }
+.test-popup__title { flex: 1; margin: 0.2rem 0 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 700; color: var(--plum-deep); }
+.test-popup__step { margin: 0.35rem 0 0; font-weight: 700; color: var(--lilac-deep); white-space: nowrap; }
+.test-popup__question { margin: 2rem 0 1.4rem; font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.8rem); line-height: 1.3; color: var(--plum-deep); text-align: center; }
+.test-popup__answers { display: grid; gap: 0; max-width: 620px; margin: 0 auto; }
+.test-popup__answer { border: none; cursor: pointer; padding: 1.5rem 1.4rem; font: inherit; font-weight: 800; font-size: clamp(0.98rem, 1.8vw, 1.12rem); line-height: 1.45; text-align: center; color: var(--plum-deep); }
+.test-popup__answer--1 { background: #e3d8f3; }
+.test-popup__answer--2 { background: #fbd8c8; }
+.test-popup__answer--3 { background: #dcd0ef; }
+.test-popup__answer--4 { background: #f2a98b; }
+.test-popup__answer:hover, .test-popup__answer:focus-visible { filter: brightness(0.96); outline: 3px solid var(--plum-deep); outline-offset: -3px; }
+.test-popup__result { text-align: center; padding: 1rem 0 0.5rem; }
+.test-popup__result-type { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 700; color: var(--plum-deep); margin: 0 0 0.6rem; }
+.test-popup__result-note { color: var(--lilac-deep); font-weight: 700; }
+.test-popup__mail-label { display: block; margin: 1.6rem 0 0.6rem; font-weight: 800; color: var(--plum-deep); }
+.test-popup__mail { width: min(420px, 100%); padding: 0.9rem 1rem; border: 2px solid var(--lilac-deep); border-radius: 0.5rem; font: inherit; }
+.test-popup__mail-btn { display: block; margin: 1rem auto 0; padding: 0.95rem 1.8rem; border: none; border-radius: 999px; background: var(--plum-deep); color: #efe7fa; font: inherit; font-weight: 800; cursor: pointer; }
+.test-popup__mail-note { font-weight: 700; color: var(--plum); min-height: 1.4em; }
