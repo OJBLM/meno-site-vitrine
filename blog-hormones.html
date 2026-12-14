@@ -40,7 +40,29 @@
       font-weight: 400;
       line-height: 1.55;
     }
-  </style>
+  
+    /* ===== Article hormones : cadre photo cortisol qui épouse la photo unique, sans blanc ni lavande autour, angles ronds et ombre conservés ===== */
+    .common-points .common-points__stage {
+      aspect-ratio: auto;
+      max-width: 34rem;
+      background: transparent;
+    }
+    .common-points .common-points__frame {
+      height: auto;
+      background: transparent;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(36, 10, 44, 0.16);
+      line-height: 0;
+    }
+    .common-points .common-points__frame .common-points__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 1.15rem;
+    }
+</style>
 </head>
 <body class="home-page menu-accueil">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
