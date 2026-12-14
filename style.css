@@ -3168,3 +3168,11 @@ body {
 /* Toute la pop-up résultat en violet lavande, encadré compris, pas seulement la carte intérieure */
 .test-popup__box { background: #e9ddf7; }
 .test-popup__blurred { background: #e9ddf7; border-radius: 0; }
+
+
+/* En-tête pop-up téléphone : logo, croix et étape sur la première ligne, titre en pleine largeur en dessous pour ne plus être écrasé en colonne */
+@media (max-width: 640px) {
+  .test-popup__head { flex-wrap: wrap; }
+  .test-popup__step { margin-left: auto; }
+  .test-popup__title { order: 4; flex-basis: 100%; }
+}
