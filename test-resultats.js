@@ -46,7 +46,7 @@ window.MENO_TEST_RESULTS = {
 };
 window.MENO_TEST_RESULTS["A+C"] = {
   "summary": "En résumé : vous avancez à cent à l'heure, surtout pour les autres, et vous relâchez seulement quand la nuit tombe. Vos réserves s'épuisent en silence.",
-  "name": "Profil mixte A+C : La Locomotrice Dévouée",
+  "name": "Profil mixte A+C : La Locomotrice Dévouée 🫡",
   "sections": [
     ["Vigilance", "Ne pas attendre l'épuisement ni la nuit tombée pour relâcher la pression : apprendre à distinguer l'urgence réelle de l'urgence émotionnelle, s'accorder une courte pause avant d'enchaîner, sécuriser un repas protéiné à heure fixe pour limiter les à-coups surrénaliens et consulter un professionnel de santé en cas de fatigue persistante, de troubles du cycle ou de symptômes durables (sans autodiagnostic)."],
     ["Déclencheurs potentiels", "Ce fonctionnement n'est pas forcément une fatalité de tempérament ; il peut s'installer ou s'accentuer face à une surcharge mentale continue, un environnement familial ou professionnel où l'on se sent responsable de l'ambiance et des autres, un besoin de compenser par l'efficacité pour ne pas montrer ses failles, ou encore une fatigue et un dérèglement hormonal (cortisol, thyroïde, cycle) que l'on masque en continuant d'avancer à l'adrénaline."],
