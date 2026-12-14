@@ -1,5 +1,6 @@
 window.MENO_TEST_RESULTS = {
   "A": {
+    "summary": "En résumé : votre moteur tourne vite et fort, jusqu'au coup de frein. Votre corps paie l'addition en tensions, en sommeil haché et en cycles qui se dérèglent quand la pression monte.",
     "name": "Profil A : Le Moteur en Surchauffe",
     "sections": [
       ["Vigilance", "Ne pas réduire ce fonctionnement à un simple « caractère » ni attendre le coup de frein pour ralentir : sécuriser un vrai petit-déjeuner protéiné pour calmer le pic de cortisol matinal et stabiliser la glycémie, privilégier des mouvements doux ou modérés plutôt que du sport épuisant quand les réserves baissent, et consulter un professionnel de santé si les cycles se dérèglent, si la fatigue s'installe ou si des douleurs apparaissent (sans autodiagnostic)."],
@@ -10,6 +11,7 @@ window.MENO_TEST_RESULTS = {
     ]
   },
   "B": {
+    "summary": "En résumé : votre corps et vous avancez plutôt en bonne entente. Votre vigilance à vous, c'est de ne pas minimiser le signal inhabituel le jour où il arrive.",
     "name": "Profil B : L'Équilibre Ancré",
     "sections": [
       ["Vigilance", "Ne pas considérer cet équilibre comme définitif ni banaliser un signal inhabituel du corps sous prétexte que l'on gère bien d'habitude : garder une bonne hygiène de sommeil et d'alimentation, rester attentive aux changements de cycle ou d'énergie (notamment en période de transition hormonale) et faire un point médical préventif si un symptôme persiste (sans autodiagnostic)."],
@@ -20,6 +22,7 @@ window.MENO_TEST_RESULTS = {
     ]
   },
   "C": {
+    "summary": "En résumé : vous portez pour tout le monde, en silence, et votre corps encaisse à votre place. Fatigue, thyroïde et inflammation sont vos points de vigilance.",
     "name": "Profil C : L'Éponge Silencieuse",
     "sections": [
       ["Vigilance", "Ne pas confondre l'absence de plainte ou l'altruisme avec un état de santé intact : s'accorder des temps pour extérioriser ce qui pèse (écriture, parole, espace à soi), protéger ses propres repas et son repos, soutenir l'équilibre thyroïdien et anti-inflammatoire (apports en micronutriments comme le sélénium, le zinc et les oméga-3, soin de la digestion) et consulter un médecin en cas de fatigue persistante, frilosité, douleurs ou dérèglement hormonal (sans autodiagnostic)."],
@@ -30,6 +33,7 @@ window.MENO_TEST_RESULTS = {
     ]
   },
   "D": {
+    "summary": "En résumé : votre terrain est sensible et la douleur ou l'épuisement dictent trop souvent le rythme. Ce n'est pas un manque de volonté, c'est un corps qui sature.",
     "name": "Profil D : Le Terrain Hypersensible",
     "sections": [
       ["Vigilance", "Ne pas attribuer cet état à un « manque de volonté » ou à un défaut de caractère quand la douleur, l'inflammation ou l'épuisement pèsent sur le quotidien : alléger les exigences les jours où le corps sature, privilégier des repas simples, chauds et à index glycémique bas (associant fibres et protéines pour limiter les variations d'insuline et de glycémie sans se compliquer la cuisine), apaiser le système nerveux en douceur et consulter un médecin ou un spécialiste (gynécologue, endocrinologue, gastro-entérologue) pour faire le point sur les douleurs, la digestion ou le bilan hormonal (sans autodiagnostic)."],

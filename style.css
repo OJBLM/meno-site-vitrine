@@ -3128,3 +3128,6 @@ body {
 .test-popup__blurred .test-popup__result-type { text-align: center; }
 .test-popup__section-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--plum-deep); margin: 1.4rem 0 0.4rem; }
 .test-popup__section-text { line-height: 1.65; margin: 0; }
+
+/* Résumé simple en tête du résultat détaillé */
+.test-popup__summary { font-size: 1.08rem; font-weight: 700; line-height: 1.6; text-align: center; color: var(--plum); margin: 0.4rem 0 0.6rem; }
