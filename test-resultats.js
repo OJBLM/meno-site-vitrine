@@ -44,3 +44,47 @@ window.MENO_TEST_RESULTS = {
     ]
   }
 };
+window.MENO_TEST_RESULTS["A+C"] = {
+  "summary": "En résumé : vous avancez à cent à l'heure, surtout pour les autres, et vous relâchez seulement quand la nuit tombe. Vos réserves s'épuisent en silence.",
+  "name": "Profil mixte A+C : La Locomotrice Dévouée",
+  "sections": [
+    ["Vigilance", "Ne pas attendre l'épuisement ni la nuit tombée pour relâcher la pression : apprendre à distinguer l'urgence réelle de l'urgence émotionnelle, s'accorder une courte pause avant d'enchaîner, sécuriser un repas protéiné à heure fixe pour limiter les à-coups surrénaliens et consulter un professionnel de santé en cas de fatigue persistante, de troubles du cycle ou de symptômes durables (sans autodiagnostic)."],
+    ["Déclencheurs potentiels", "Ce fonctionnement n'est pas forcément une fatalité de tempérament ; il peut s'installer ou s'accentuer face à une surcharge mentale continue, un environnement familial ou professionnel où l'on se sent responsable de l'ambiance et des autres, un besoin de compenser par l'efficacité pour ne pas montrer ses failles, ou encore une fatigue et un dérèglement hormonal (cortisol, thyroïde, cycle) que l'on masque en continuant d'avancer à l'adrénaline."],
+    ["Mécanisme hormonal", "Le rythme soutenu active répétitivement l'axe hypothalamo-hypophyso-surrénalien et le système nerveux sympathique (pics d'adrénaline et de cortisol), tandis que le fait de garder ses émotions et sa fatigue à l'intérieur maintient un cortisol basal élevé en continu. Cette double sollicitation surrénalienne et nerveuse peut freiner la production de progestérone, ralentir la conversion des hormones thyroïdiennes (entretenant une fatigue de fond malgré l'hyperactivité) et réduire la disponibilité mentale nécessaire au désir sexuel."],
+    ["Maladies et troubles associés : cycle et sphère féminine", "Syndromes prémenstruels intenses, nuits hachées, irrégularités du cycle et baisse de libido liée à la fatigue nerveuse et à la charge mentale."],
+    ["Maladies et troubles associés : santé générale", "Fatigue nerveuse silencieuse, épuisement progressif des réserves, baisse d'énergie thyroïdienne ou immunitaire et tensions accumulées lorsque la pression retombe tard le soir. Un profil comportemental agit comme un modulateur du ressenti et de l'équilibre global, sans constituer à lui seul le diagnostic d'une pathologie."]
+  ]
+};
+window.MENO_TEST_RESULTS["A+D"] = {
+  "summary": "En résumé : tout ou rien. Les journées d'élan vident la batterie, et le crash du lendemain fait partie du cycle. Garder une réserve change tout.",
+  "name": "Profil mixte A+D : L'Énergie en Dent de Scie",
+  "sections": [
+    ["Vigilance", "Ne pas juger ce rythme comme un simple manque de constance : éviter de vider 100 % de sa batterie lors des journées d'élan (garder une marge de réserve pour limiter le contrecoup du lendemain), stabiliser les repas pour lisser glycémie et énergie, et consulter un professionnel de santé si les douleurs, ballonnements, migraines ou baisses d'énergie se répètent (sans autodiagnostic)."],
+    ["Déclencheurs potentiels", "Cette alternance « tout ou rien » ne traduit pas uniquement un caractère instable ; elle peut résulter d'un dérèglement de la glycémie et de l'énergie (repas sautés suivis de comfort food ou de coups de pompe), d'un terrain sensible à la douleur et à l'inflammation qui réagit vivement aux à-coups, d'un manque de sommeil ou d'une frustration accumulée à force de vouloir forcer quand le corps tire le frein."],
+    ["Mécanisme hormonal", "Les phases d'élan rapide provoquent des décharges de cortisol et des variations brusques de la glycémie et de l'insuline. Chez la femme, ces pics de cortisol et d'insuline entretiennent l'inflammation de bas grade, amplifient la sensibilité aux douleurs et déstabilisent les neurotransmetteurs liés à l'humeur, favorisant l'alternance entre élan rapide et « crash » physique ou émotionnel."],
+    ["Maladies et troubles associés : cycle et sphère féminine", "Douleurs cycliques ou tensions pelviennes, sensibilité accrue aux variations hormonales du cycle et fluctuations de l'énergie ou de l'humeur après les phases de sur-sollicitation."],
+    ["Maladies et troubles associés : santé générale", "Ballonnements, migraines, fatigue post-effort ou crash inflammatoire, variations glycémiques et irritabilité ou découragement lorsque le corps freine brutalement. Là encore, le profil décrit une dynamique d'adaptation et de modulation, pas un diagnostic médical."]
+  ]
+};
+window.MENO_TEST_RESULTS["C+D"] = {
+  "summary": "En résumé : vous ressentez tout, très fort, et vous gardez tout derrière un sourire. La douleur portée en silence finit par saturer le corps.",
+  "name": "Profil mixte C+D : La Sensible Retenue",
+  "sections": [
+    ["Vigilance", "Ne pas porter la douleur ou la fatigue en silence ni culpabiliser de demander de l'espace ou du soutien : s'aménager un temps quotidien pour relâcher ce qui est retenu (écriture, respiration, retrait calme), privilégier des repas simples, chauds et doux pour la digestion, et consulter un médecin ou un spécialiste si les douleurs, troubles digestifs ou baisses d'énergie persistent (sans autodiagnostic)."],
+    ["Déclencheurs potentiels", "Ce profil ne relève pas uniquement d'une « hypersensibilité » ou d'une timidité de naissance ; il peut être déclenché ou renforcé par des douleurs récurrentes ou un inconfort digestif/pelvien qui épuisent en silence, la peur de déranger ou d'être incomprise face à des symptômes invisibles, un repli protecteur après surcharge ou des variations hormonales et inflammatoires qui rendent le corps plus réactif."],
+    ["Mécanisme hormonal", "L'intériorisation des émotions et le repli face à la surcharge maintiennent une sécrétion continue de cortisol et de messagers inflammatoires (cytokines), agissant comme un amplificateur biologique. Sur le plan féminin, ce terrain favorise l'hypersensibilité viscérale, une fragilité immunitaire accrue, des fluctuations de l'humeur et une baisse du désir sexuel liée à la saturation nerveuse et corporelle."],
+    ["Maladies et troubles associés : cycle et sphère féminine", "Douleurs cycliques, syndrome prémenstruel lourd, retentissement accru sur des terrains comme l'endométriose et baisse de désir sexuel en période de saturation corporelle ou émotionnelle."],
+    ["Maladies et troubles associés : santé générale", "Digestion difficile ou sensible, fatigue persistante, vulnérabilité aux infections ou à l'inflammation et solitude intérieure liée au fait de tout garder pour soi. Ce profil met en lumière un terrain de sensibilité et de modulation, sans remplacer un avis médical."]
+  ]
+};
+window.MENO_TEST_RESULTS["MIXTE_B"] = {
+  "summary": "En résumé : votre équilibre tient, mais il a un tableau de bord. Sommeil, digestion, cycle et énergie vous préviennent avant que ça déraille.",
+  "name": "Profil mixte B : L'Équilibre en Vigilance",
+  "sections": [
+    ["Vigilance", "Ne pas attendre l'épuisement pour réajuster le cap : lire les variations de sommeil, de digestion, d'énergie ou de cycle comme un tableau de bord préventif, revenir vite aux bases (sommeil régulier, assiette simple, temps calme) dès que la part A, C ou D prend le dessus, et consulter un professionnel de santé si un symptôme s'installe ou s'intensifie (sans autodiagnostic)."],
+    ["Déclencheurs potentiels", "Cet équilibre n'est pas un état figé ni une simple « bonne nature » : il repose sur un terrain et un rythme de vie qui permettent généralement de récupérer, mais qui peuvent être bousculés par une période de stress prolongé, une charge mentale accumulée sur plusieurs semaines, un changement de rythme ou une variation hormonale passagère faisant ressortir temporairement la part A, C ou D."],
+    ["Mécanisme hormonal", "L'axe hormonal et le système nerveux disposent d'une bonne capacité d'adaptation, maintenant généralement une régulation fluide du cortisol, de l'équilibre œstrogènes-progestérone, de la thyroïde et de la récupération. Lorsque le stress ou la surcharge s'installent dans la durée, la régulation peut fléchir ponctuellement, faisant apparaître des signaux d'alerte précoces sur le sommeil, la digestion, le cycle ou le désir."],
+    ["Maladies et troubles associés : cycle et sphère féminine", "Équilibre globalement préservé la majeure partie du temps, avec un SPM parfois plus marqué ou des variations du cycle et du désir lors des périodes de surcharge prolongée."],
+    ["Maladies et troubles associés : santé générale", "Bonne capacité de récupération de base, mais risque de laisser passer des signaux discrets si l'on s'appuie trop longtemps sur sa capacité d'adaptation sans lever le pied, ou inconfort digestif et sommeil moins réparateur lors des phases tendues. Une dynamique adaptative reste un repère de prévention et non un diagnostic médical."]
+  ]
+};
