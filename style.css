@@ -3184,3 +3184,9 @@ body {
 
 /* Réponses des tests et quiz : texte aligné à gauche, lisible sur téléphone, surtout les réponses longues en listes */
 .test-popup__answer { text-align: left; }
+
+
+/* Résultat quiz éducatif : espacements resserrés pour que le bouton CTA reste visible sans défiler sur téléphone */
+.test-result__name { margin: 0.6rem 0; }
+.test-result__section h4 { margin: 0.8rem 0 0.3rem; }
+.test-result__section p, .test-result__note { margin: 0.4rem 0; line-height: 1.55; }
