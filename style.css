@@ -3122,3 +3122,9 @@ body {
 .test-popup__or { margin: 0.4rem 0; font-weight: 800; color: var(--lilac-deep); }
 .test-popup__account { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
 .test-popup__account-btn { padding: 0.8rem 1.4rem; border: 2px solid var(--plum-deep); border-radius: 999px; color: var(--plum-deep); font-weight: 800; text-decoration: none; background: #fffaf5; }
+
+/* Résultat détaillé du test : catégories dans la pop-up, texte aligné à gauche */
+.test-popup__blurred { text-align: left; max-height: 62vh; overflow-y: auto; }
+.test-popup__blurred .test-popup__result-type { text-align: center; }
+.test-popup__section-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--plum-deep); margin: 1.4rem 0 0.4rem; }
+.test-popup__section-text { line-height: 1.65; margin: 0; }
