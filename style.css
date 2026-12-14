@@ -3106,3 +3106,14 @@ body {
 .test-popup__mail { width: min(420px, 100%); padding: 0.9rem 1rem; border: 2px solid var(--lilac-deep); border-radius: 0.5rem; font: inherit; }
 .test-popup__mail-btn { display: block; margin: 1rem auto 0; padding: 0.95rem 1.8rem; border: none; border-radius: 999px; background: var(--plum-deep); color: #efe7fa; font: inherit; font-weight: 800; cursor: pointer; }
 .test-popup__mail-note { font-weight: 700; color: var(--plum); min-height: 1.4em; }
+
+/* Résultat du test : contenu flouté dans la pop-up, déblocage par e-mail ou compte */
+.test-popup__blur-wrap { position: relative; max-width: 620px; margin: 0 auto; }
+.test-popup__blurred { filter: blur(9px); user-select: none; padding: 1rem; background: #f3ecfb; border-radius: 0.75rem; }
+.test-popup__blurred.is-clear { filter: none; user-select: auto; }
+.test-popup__unlock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2rem; background: rgba(255, 250, 245, 0.55); border-radius: 0.75rem; }
+.test-popup__unlock[hidden] { display: none; }
+.test-popup__unlock-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 700; color: var(--plum-deep); margin: 0 0 1rem; }
+.test-popup__or { margin: 0.4rem 0; font-weight: 800; color: var(--lilac-deep); }
+.test-popup__account { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+.test-popup__account-btn { padding: 0.8rem 1.4rem; border: 2px solid var(--plum-deep); border-radius: 999px; color: var(--plum-deep); font-weight: 800; text-decoration: none; background: #fffaf5; }

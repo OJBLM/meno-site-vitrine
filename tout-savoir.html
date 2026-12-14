@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261214c" />
+  <link rel="stylesheet" href="./style.css?v=20261214d" />
 <style>
 .quiz-gate{text-align:center;padding:1rem 0}
 .quiz-gate h3{font-family:var(--font-display);color:#f3e8fa;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .6rem}
@@ -176,12 +176,24 @@
           <h3 class="test-popup__question" data-test-question></h3>
           <div class="test-popup__answers" data-test-answers></div>
           <div class="test-popup__result" data-test-result hidden>
-            <p class="test-popup__result-type" data-test-result-type></p>
-            <p class="test-popup__result-note">Ce profil est un repère pour mieux vous décrire, pas un diagnostic.</p>
-            <label class="test-popup__mail-label" for="test-popup-mail">Accédez à vos résultats</label>
-            <input class="test-popup__mail" id="test-popup-mail" type="email" placeholder="Votre e-mail" autocomplete="email" />
-            <button type="button" class="test-popup__mail-btn" data-test-mail-btn>Accédez à vos résultats</button>
-            <p class="test-popup__mail-note" data-test-mail-note></p>
+            <div class="test-popup__blur-wrap">
+              <div class="test-popup__blurred" data-test-blurred aria-hidden="true">
+                <p class="test-popup__result-type" data-test-result-type></p>
+                <p>Votre fonctionnement, vos signaux, vos réflexes au quotidien et les pistes pour retrouver votre équilibre, tout est là, juste derrière.</p>
+                <p>Ce profil est un repère pour mieux vous décrire, pas un diagnostic.</p>
+              </div>
+              <div class="test-popup__unlock" data-test-unlock>
+                <p class="test-popup__unlock-title">Entrez votre mail pour vos résultats</p>
+                <input class="test-popup__mail" id="test-popup-mail" type="email" placeholder="Votre e-mail" autocomplete="email" aria-label="Votre e-mail" />
+                <button type="button" class="test-popup__mail-btn" data-test-mail-btn>Accédez à vos résultats</button>
+                <p class="test-popup__mail-note" data-test-mail-note></p>
+                <p class="test-popup__or">ou</p>
+                <div class="test-popup__account">
+                  <a class="test-popup__account-btn" href="preinscription.html">Créez votre compte</a>
+                  <a class="test-popup__account-btn" href="preinscription.html">Connectez-vous</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -265,7 +277,7 @@
       popup.querySelector("[data-test-mail-btn]").addEventListener("click", function () {
         var mail = document.getElementById("test-popup-mail").value.trim();
         var note = popup.querySelector("[data-test-mail-note]");
-        note.textContent = mail.indexOf("@") > 0 ? "Merci, vos résultats arrivent très bientôt." : "Merci de saisir un e-mail valide.";
+        if (mail.indexOf("@") > 0) { popup.querySelector("[data-test-blurred]").classList.add("is-clear"); popup.querySelector("[data-test-unlock]").hidden = true; } else { note.textContent = "Merci de saisir un e-mail valide."; }
       });
     })();
     </script>
