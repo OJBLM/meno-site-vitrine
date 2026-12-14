@@ -3180,3 +3180,7 @@ body {
 
 /* Navigation Tout savoir : fond plein pour ne plus laisser le titre de section passer sous le nom du site au défilement sur téléphone */
 .tout-savoir-page .main-nav { background: #efe7fa; }
+
+
+/* Réponses des tests et quiz : texte aligné à gauche, lisible sur téléphone, surtout les réponses longues en listes */
+.test-popup__answer { text-align: left; }
