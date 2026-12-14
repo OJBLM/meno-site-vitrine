@@ -63,13 +63,24 @@
       border-radius: 1.15rem;
     }
 
-    /* ===== Article hormones : bouton types de femmes, suffixe sur sa propre ligne en responsive ===== */
+    /* ===== Article hormones : bouton types de femmes, texte en bloc pour éviter les deux colonnes du flex global, suffixe sous la première ligne en responsive ===== */
+    .story-band__cta--types {
+      display: inline-block;
+      max-width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      line-height: 1.35;
+    }
     .story-band__cta-types-suffix {
       display: inline;
     }
     @media (max-width: 640px) {
+      .story-band__cta--types {
+        border-radius: 1.25rem;
+      }
       .story-band__cta-types-suffix {
         display: block;
+        text-align: left;
       }
     }
 </style>
@@ -479,7 +490,7 @@
           <span> Si nos hormones ne fonctionnent pas comme les hommes, pourquoi s'imposer les mêmes assiettes et le même rythme de vie ?
 </span>
         </p>
-        <a href="./tout-savoir.html" class="story-band__cta">Testez-vous: Quel type de femme êtes-vous? <span class="story-band__cta-types-suffix">A, B, C, D ou mixte</span></a>
+        <a href="./tout-savoir.html" class="story-band__cta story-band__cta--types">Testez-vous: Quel type de femme êtes-vous? <span class="story-band__cta-types-suffix">A, B, C, D ou mixte</span></a>
       </div>
     <script>
     (function () {
