@@ -15,7 +15,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Sensibilité émotionnelle accrue en phase prémenstruelle ou lors des fluctuations hormonales, pouvant accentuer le recours au réconfort sucré lorsque la tolérance au stress baisse."],
     ["Santé générale", "Grignotage le soir ou après une journée tendue sans faim physique franche, sensation de saturation mentale, sommeil parfois perturbé par le stress ou l'alimentation tardive et lassitude."]
   ]},
-  "fatigue_cycle": {"summary": "En résumé : vos réserves sont vides, et le sucre sert à tenir. Sommeil et cycle dictent vos envies.", "name": "La Batterie Fatiguée", "sections": [
+  "fatigue_cycle": {"summary": "En résumé : vos réserves sont vides, et le sucre sert à tenir. Sommeil et cycle dictent vos envies.", "name": "La Batterie Fatiguée 😴", "sections": [
     ["Vigilance", "Ne pas exiger le même niveau d'endurance sur des réserves vides : prioriser le sommeil et la récupération, anticiper les périodes sensibles du cycle avec des collations rassasiantes et consulter un médecin si la fatigue, les troubles du sommeil ou les dérèglements du cycle s'installent (sans autodiagnostic)."],
     ["Mécanisme hormonal", "Le manque de sommeil et les variations des hormones reproductives (œstrogènes, progestérone) modifient la régulation hypothalamique de la faim et de la satiété (leptine/ghréline), font fléchir la sérotonine et augmentent le besoin d'énergie rapide perçu par le cerveau."],
     ["Déclencheurs potentiels", "Nuits courtes ou hachées, dette de sommeil accumulée, phase prémenstruelle, variations hormonales du cycle, post-partum ou périménopause."],
