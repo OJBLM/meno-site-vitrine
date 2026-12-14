@@ -951,9 +951,9 @@
   }
   function result(){
     var title, verdict;
-    if(score<=3){title="Encore floue sur la carte hormonale";verdict="Les clichés ont encore la main : une hormone est un messager, les axes se régulent par rétrocontrôle, et aucun quiz ne pose de diagnostic.";}
-    else if(score<=6){title="Sur la bonne piste, encore quelques angles morts";verdict="Vous connaissez les grandes hormones, il reste à affiner les rythmes, les axes et le rôle du sommeil.";}
-    else{title="Lucide sur le terrain";verdict="Vous séparez la vraie physiologie endocrinienne des clichés, avec les bons repères sur les axes, les rythmes et les limites d'un quiz.";}
+    if(score<=3){title="Brouillard hormonal";verdict="Vous mélangez encore les messagers, les glandes et les effets de mode. Vous avez maintenant les bases claires pour comprendre comment les axes hormonaux communiquent sans tout mettre dans le même sac.";}
+    else if(score<=6){title="Bon radar physiologique";verdict="Vous connaissez les grands réflexes (rétrocontrôle, rythme circadien, insuline, cortisol), avec encore quelques nuances fines à consolider entre mécanismes normaux et situations pathologiques.";}
+    else{title="Maîtrise solide du terrain";verdict="Vous ne tombez pas dans les raccourcis faciles et distinguez bien la régulation hormonale fine des idées reçues.";}
     step.textContent="Votre résultat";
     body.innerHTML='<div class="test-result"><h3 class="test-result__name">'+score+" / "+QUESTIONS.length+" : "+esc(title)+'</h3>'
       +'<div class="test-result__section"><h4>Le verdict</h4><p>'+esc(verdict)+'</p></div>'
