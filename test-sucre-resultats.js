@@ -31,7 +31,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Variations d'appétit légères et prévisibles au fil du cycle, sans envies de sucre incontrôlées ni rupture marquée de l'équilibre quotidien."],
     ["Santé générale", "Plaisir alimentaire ponctuel, passage naturel à autre chose après un dessert ou une douceur, peu ou pas de culpabilité alimentaire et énergie globale plus régulière."]
   ]},
-  "glycemie+emotionnel": {"summary": "En résumé : vous courez après le carburant et après l'apaisement en même temps. Repas réguliers et vraies pauses cassent le cercle.", "name": "La Course au Carburant sous Tension", "sections": [
+  "glycemie+emotionnel": {"summary": "En résumé : vous courez après le carburant et après l'apaisement en même temps. Repas réguliers et vraies pauses cassent le cercle.", "name": "La Course au Carburant sous Tension ⚡️", "sections": [
     ["Vigilance", "Ne pas attendre le coup de barre pour manger ni la fin de soirée pour relâcher la pression : structurer des repas complets à heures régulières, ménager de courtes pauses dans la journée et consulter un professionnel de santé si l'épuisement ou les variations glycémiques/émotionnelles s'installent (sans autodiagnostic)."],
     ["Mécanisme hormonal", "Les journées tendues et les repas irréguliers cumulent les pics de cortisol et d'adrénaline liés au stress et les variations de glycémie et d'insuline liées au manque de carburant, entretenant un cercle où l'hypothalamus réclame à la fois de l'énergie rapide et un apaisement via dopamine et sérotonine."],
     ["Déclencheurs potentiels", "Journées enchaînées sans vraie pause, repas décalés ou sautés sous l'effet du rythme, pression mentale continue et besoin de « tenir » puis de décompresser vite."],
