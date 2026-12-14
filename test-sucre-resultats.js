@@ -39,7 +39,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "SPM irritable, tensions corporelles ou fluctuations d'énergie et d'humeur plus marquées lorsque le rythme s'emballe et que l'alimentation devient irrégulière."],
     ["Santé générale", "Coups de pompe suivis de grignotages sucrés, impression de courir après le temps et la nourriture, tension nerveuse et fatigue en fin de journée."]
   ]},
-  "fatigue_cycle+glycemie": {"summary": "En résumé : fatigue et creux glycémiques s'entretiennent en boucle. Stabiliser les repas et le sommeil casse la boucle.", "name": "Le Coup de Pompe en Boucle", "sections": [
+  "fatigue_cycle+glycemie": {"summary": "En résumé : fatigue et creux glycémiques s'entretiennent en boucle. Stabiliser les repas et le sommeil casse la boucle.", "name": "Le Coup de Pompe en Boucle 🥱", "sections": [
     ["Vigilance", "Ne pas attribuer cette boucle à un simple manque de discipline : stabiliser les repas de la journée pour éviter d'ajouter un creux glycémique à une fatigue déjà présente, soigner le sommeil et consulter un médecin si la fatigue, les fringales ou les troubles du cycle persistent (sans autodiagnostic)."],
     ["Mécanisme hormonal", "Le manque de sommeil ou les variations hormonales (œstrogènes, progestérone) fragilisent déjà les signaux hypothalamiques de faim/satiété et la réserve d'énergie ; lorsqu'un repas trop léger ou tardif s'ajoute, les variations de glycémie, d'insuline et de cortisol accentuent l'appel vers le sucre rapide."],
     ["Déclencheurs potentiels", "Sommeil insuffisant ou fragmenté, phase prémenstruelle ou variations hormonales du cycle associées à des apports irréguliers ou pauvres en protéines/fibres."],
