@@ -829,9 +829,26 @@
       btn.addEventListener("click",function(){answer(parseInt(btn.dataset.i,10));});
     });
   }
+
+  function confetti(){
+    var c=document.createElement("canvas");
+    c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
+    document.body.appendChild(c);
+    var ctx=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+    var colors=["#9b6fd6","#f2a98b","#e9ddf7","#3b1245","#fbd0b8"];
+    var parts=[];
+    for(var i=0;i<140;i++)parts.push({x:innerWidth/2+(Math.random()-0.5)*300,y:innerHeight*0.35,vx:(Math.random()-0.5)*14,vy:-Math.random()*11-4,s:Math.random()*9+5,r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,col:colors[i%colors.length]});
+    var start=performance.now();
+    (function frame(t){
+      ctx.clearRect(0,0,c.width,c.height);
+      parts.forEach(function(pt){pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.35;pt.r+=pt.vr;
+        ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.r);ctx.fillStyle=pt.col;ctx.fillRect(-pt.s/2,-pt.s/2,pt.s,pt.s*0.6);ctx.restore();});
+      if(t-start<2200)requestAnimationFrame(frame);else c.remove();
+    })(start);
+  }
   function answer(choice){
     var item=QUESTIONS[index], good=choice===item.good;
-    if(good)score++;
+    if(good){score++;confetti();}
     step.textContent="Question "+(index+1)+"/"+QUESTIONS.length;
     body.innerHTML='<p class="test-popup__question">'+(good?"Bonne réponse.":"Pas tout à fait.")+'</p>'
       +'<div class="test-result__section"><h4>Le décryptage</h4><p>'+esc(item.why)+'</p></div>'
