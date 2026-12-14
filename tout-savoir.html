@@ -435,7 +435,13 @@
           });
         }
         addProfile(data);
-        if (scores.tca >= 6 || weighted.tca >= 7.5) { addProfile(all.tca); }
+        if ((scores.tca >= 6 || weighted.tca >= 7.5) && key !== "tca") {
+          var introTca = document.createElement("p");
+          introTca.className = "test-popup__summary";
+          introTca.textContent = "En plus de votre profil, vos réponses montrent aussi un signal de perte de contrôle. Voici ce que ça veut dire, sans honte et sans diagnostic.";
+          blurred.appendChild(introTca);
+          addProfile(all.tca);
+        }
         var note = document.createElement("p");
         note.className = "test-popup__result-note";
         note.textContent = "Ce profil est un repère pour mieux vous décrire, pas un diagnostic.";
