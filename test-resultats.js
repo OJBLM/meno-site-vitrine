@@ -34,7 +34,7 @@ window.MENO_TEST_RESULTS = {
   },
   "D": {
     "summary": "En résumé : votre terrain est sensible et la douleur ou l'épuisement dictent trop souvent le rythme. Ce n'est pas un manque de volonté, c'est un corps qui sature.",
-    "name": "Profil D : Le Terrain Hypersensible",
+    "name": "Profil D : Le Terrain Hypersensible 🥀",
     "sections": [
       ["Vigilance", "Ne pas attribuer cet état à un « manque de volonté » ou à un défaut de caractère quand la douleur, l'inflammation ou l'épuisement pèsent sur le quotidien : alléger les exigences les jours où le corps sature, privilégier des repas simples, chauds et à index glycémique bas (associant fibres et protéines pour limiter les variations d'insuline et de glycémie sans se compliquer la cuisine), apaiser le système nerveux en douceur et consulter un médecin ou un spécialiste (gynécologue, endocrinologue, gastro-entérologue) pour faire le point sur les douleurs, la digestion ou le bilan hormonal (sans autodiagnostic)."],
       ["Déclencheurs potentiels", "Une dynamique de type D n'est pas forcément une « nature anxieuse » ou un tempérament fragile d'origine ; elle peut être déclenchée ou fortement accentuée par une douleur chronique ou inflammatoire (comme l'endométriose, les douleurs pelviennes ou digestives), un sommeil perturbé, un épuisement physique et nerveux, des dérèglements hormonaux ou métaboliques (dysrégulation du cortisol, résistance à l'insuline, variations du cycle ou de la thyroïde), l'accumulation de remarques incompréhensives ou le repli après des phases de sur-sollicitation."],
