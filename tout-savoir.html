@@ -878,7 +878,8 @@
     step.textContent="Votre résultat";
     body.innerHTML='<div class="test-result"><h3 class="test-result__name">'+score+" / "+QUESTIONS.length+" : "+esc(title)+'</h3>'
       +'<div class="test-result__section"><h4>Le verdict</h4><p>'+esc(verdict)+'</p></div>'
-      +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre risque cardiovasculaire personnel (tension artérielle, bilan lipidique, glycémie, antécédents), consultez un professionnel de santé.</p></div>';
+      +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre risque cardiovasculaire personnel (tension artérielle, bilan lipidique, glycémie, antécédents), consultez un professionnel de santé.</p>'
+      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'</div>';
   }
   document.querySelectorAll('a[href="#quiz-cuisses"]').forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();open();});
@@ -964,7 +965,8 @@
     step.textContent="Votre résultat";
     body.innerHTML='<div class="test-result"><h3 class="test-result__name">'+score+" / "+QUESTIONS.length+" : "+esc(title)+'</h3>'
       +'<div class="test-result__section"><h4>Le verdict</h4><p>'+esc(verdict)+'</p></div>'
-      +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre situation hormonale personnelle, consultez un professionnel de santé.</p></div>';
+      +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre situation hormonale personnelle, consultez un professionnel de santé.</p>'
+      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'</div>';
   }
   document.querySelectorAll('a[href="#quiz-hormones"]').forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();open();});
