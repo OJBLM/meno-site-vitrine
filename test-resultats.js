@@ -57,7 +57,7 @@ window.MENO_TEST_RESULTS["A+C"] = {
 };
 window.MENO_TEST_RESULTS["A+D"] = {
   "summary": "En résumé : tout ou rien. Les journées d'élan vident la batterie, et le crash du lendemain fait partie du cycle. Garder une réserve change tout.",
-  "name": "Profil mixte A+D : L'Énergie en Dent de Scie 🎭",
+  "name": "Profil mixte A+D : L'Énergie en Dent de Scie 🪫",
   "sections": [
     ["Vigilance", "Ne pas juger ce rythme comme un simple manque de constance : éviter de vider 100 % de sa batterie lors des journées d'élan (garder une marge de réserve pour limiter le contrecoup du lendemain), stabiliser les repas pour lisser glycémie et énergie, et consulter un professionnel de santé si les douleurs, ballonnements, migraines ou baisses d'énergie se répètent (sans autodiagnostic)."],
     ["Déclencheurs potentiels", "Cette alternance « tout ou rien » ne traduit pas uniquement un caractère instable ; elle peut résulter d'un dérèglement de la glycémie et de l'énergie (repas sautés suivis de comfort food ou de coups de pompe), d'un terrain sensible à la douleur et à l'inflammation qui réagit vivement aux à-coups, d'un manque de sommeil ou d'une frustration accumulée à force de vouloir forcer quand le corps tire le frein."],
@@ -68,7 +68,7 @@ window.MENO_TEST_RESULTS["A+D"] = {
 };
 window.MENO_TEST_RESULTS["C+D"] = {
   "summary": "En résumé : vous ressentez tout, très fort, et vous gardez tout derrière un sourire. La douleur portée en silence finit par saturer le corps.",
-  "name": "Profil mixte C+D : La Sensible Retenue",
+  "name": "Profil mixte C+D : La Sensible Retenue 🎭",
   "sections": [
     ["Vigilance", "Ne pas porter la douleur ou la fatigue en silence ni culpabiliser de demander de l'espace ou du soutien : s'aménager un temps quotidien pour relâcher ce qui est retenu (écriture, respiration, retrait calme), privilégier des repas simples, chauds et doux pour la digestion, et consulter un médecin ou un spécialiste si les douleurs, troubles digestifs ou baisses d'énergie persistent (sans autodiagnostic)."],
     ["Déclencheurs potentiels", "Ce profil ne relève pas uniquement d'une « hypersensibilité » ou d'une timidité de naissance ; il peut être déclenché ou renforcé par des douleurs récurrentes ou un inconfort digestif/pelvien qui épuisent en silence, la peur de déranger ou d'être incomprise face à des symptômes invisibles, un repli protecteur après surcharge ou des variations hormonales et inflammatoires qui rendent le corps plus réactif."],
