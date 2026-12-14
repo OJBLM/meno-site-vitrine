@@ -7,7 +7,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Irritabilité, baisse d'énergie ou fringales marquées lorsque les apports alimentaires sont irréguliers, avec un ressenti parfois amplifié en seconde partie de cycle si le corps manque déjà de carburant."],
     ["Santé générale", "Coups de pompe en milieu ou fin de journée, baisse de concentration, irritabilité, sensation de « manque » d'énergie et alternance de faim brusque et de fatigue."]
   ]},
-  "emotionnel": {"summary": "En résumé : le sucre vous sert d'apaisement quand la pression monte. L'émotion d'abord, l'envie ensuite.", "name": "Le Réconfort Émotionnel", "sections": [
+  "emotionnel": {"summary": "En résumé : le sucre vous sert d'apaisement quand la pression monte. L'émotion d'abord, l'envie ensuite.", "name": "Le Réconfort Émotionnel ❤️‍🩹", "sections": [
     ["Vigilance", "Ne pas se juger ni culpabiliser pour ce réflexe d'apaisement : repérer l'émotion ou la tension qui précède l'envie, installer des sas de décompression sans nourriture et demander du soutien médical ou psychologique si le stress ou la détresse pèsent trop lourd (sans autodiagnostic)."],
     ["Mécanisme hormonal", "Le stress psychologique et la pression activent l'axe hypothalamo-hypophyso-surrénalien (cortisol), tandis que le sucre déclenche une stimulation brève de la dopamine (récompense) et favorise un apaisement passager lié à la sérotonine, souvent suivi d'un retour de la tension dès que l'effet redescend."],
     ["Déclencheurs potentiels", "Surcharge mentale, contrariétés, tensions relationnelles, fin de journée où la pression retombe ou manque d'espaces pour évacuer ce qui pèse autrement que par l'assiette."],
