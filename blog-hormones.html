@@ -161,7 +161,7 @@
     <script>
     (function () {
       function initMonParcours() {
-        var band = document.getElementById("mon-parcours");
+        var band = document.querySelector(".story-band");
         if (!band) return;
 
         var slides = band.querySelectorAll("[data-slide]");
@@ -423,12 +423,14 @@
         <div class="observations__controls" aria-label="Faire défiler les observations">
           <button type="button" class="observations__nav" data-obs-prev aria-label="Observation précédente">←</button>
           <div class="observations__dots" role="tablist" aria-label="Choisir l’observation">
-            <button type="button" class="observations__dot is-active" data-obs-dot="0" aria-label="Observation 1 sur 3" aria-selected="true"></button>
-            <button type="button" class="observations__dot" data-obs-dot="1" aria-label="Observation 2 sur 3" aria-selected="false"></button>
-            <button type="button" class="observations__dot" data-obs-dot="2" aria-label="Observation 3 sur 3" aria-selected="false"></button>
+            <button type="button" class="observations__dot is-active" data-obs-dot="0" aria-label="Observation 1 sur 5" aria-selected="true"></button>
+            <button type="button" class="observations__dot" data-obs-dot="1" aria-label="Observation 2 sur 5" aria-selected="false"></button>
+            <button type="button" class="observations__dot" data-obs-dot="2" aria-label="Observation 3 sur 5" aria-selected="false"></button>
+            <button type="button" class="observations__dot" data-obs-dot="3" aria-label="Observation 4 sur 5" aria-selected="false"></button>
+            <button type="button" class="observations__dot" data-obs-dot="4" aria-label="Observation 5 sur 5" aria-selected="false"></button>
           </div>
           <button type="button" class="observations__nav" data-obs-next aria-label="Observation suivante">→</button>
-          <span class="observations__status" data-obs-status>1 / 3</span>
+          <span class="observations__status" data-obs-status>1 / 5</span>
         </div>
       </div>
       <!-- EMPLACEMENT IMAGE OBSERVATIONS : remplacer ce cadre par le visuel d’Oriane. -->
