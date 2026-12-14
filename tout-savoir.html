@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261214s" />
+  <link rel="stylesheet" href="./style.css?v=20261214t" />
 <style>
 .quiz-gate{text-align:center;padding:1rem 0}
 .quiz-gate h3{font-family:var(--font-display);color:#f3e8fa;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .6rem}
@@ -87,7 +87,15 @@
       <li><a href="tout-savoir.html" aria-current="page">Tout savoir</a></li>
       <li><a href="annuaire.html">Annuaire</a></li>
       <li><a href="marketplace.html">Marketplace</a></li>
-      <li><a href="blog.html">Blog</a></li>
+      <li class="nav-dropdown"><a href="blog.html">Blog</a>
+        <ul class="nav-dropdown__menu" aria-label="Articles du blog">
+          <li><a href="blog.html">Tous les articles</a></li>
+          <li><a href="blog-types-de-femmes.html">Les types de femmes A, B, C, D</a></li>
+          <li><a href="blog-test-sucre.html">Le test sucre</a></li>
+          <li><a href="blog-cuisses-coeur.html">Grosses cuisses et cœur</a></li>
+          <li><a href="blog-hormones.html">Vos hormones</a></li>
+        </ul>
+      </li>
       <li><a href="mon-histoire.html">Mon histoire</a></li>
       <li><a href="application.html">L'application</a></li>
       <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
@@ -297,6 +305,10 @@
           cta.style.cssText = "text-align:center;margin:1.4rem 0 0.4rem;";
           cta.innerHTML = '<a href="application.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Installez votre assistant à votre écoute</a>';
           blurred.appendChild(cta);
+          var blogLink = document.createElement("p");
+          blogLink.className = "test-result__blog-link";
+          blogLink.innerHTML = 'Pour aller plus loin, lisez le décryptage : <a href="blog-types-de-femmes.html">les types de femmes A, B, C, D</a>';
+          blurred.appendChild(blogLink);
           resultTypeEl.textContent = label;
         }
         stepEl.textContent = "Votre résultat";
@@ -455,6 +467,10 @@
         cta.style.cssText = "text-align:center;margin:1.4rem 0 0.4rem;";
         cta.innerHTML = '<a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a>';
         blurred.appendChild(cta);
+        var blogLinkSucre = document.createElement("p");
+        blogLinkSucre.className = "test-result__blog-link";
+        blogLinkSucre.innerHTML = 'Pour aller plus loin, lisez le décryptage : <a href="blog-test-sucre.html">le rapport au sucre</a>';
+        blurred.appendChild(blogLinkSucre);
         questionEl.textContent = "";
         answersEl.innerHTML = "";
         resultEl.hidden = false;
@@ -887,7 +903,7 @@
     body.innerHTML='<div class="test-result"><h3 class="test-result__name">'+score+" / "+QUESTIONS.length+" : "+esc(title)+'</h3>'
       +'<div class="test-result__section"><h4>Le verdict</h4><p>'+esc(verdict)+'</p></div>'
       +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre risque cardiovasculaire personnel (tension artérielle, bilan lipidique, glycémie, antécédents), consultez un professionnel de santé.</p>'
-      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'</div>';
+      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'+'<p class="test-result__blog-link">Pour aller plus loin, lisez le décryptage : <a href="blog-cuisses-coeur.html">grosses cuisses et cœur</a></p>' + '</div>';
   }
   document.querySelectorAll('a[href="#quiz-cuisses"]').forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();open();});
@@ -974,7 +990,7 @@
     body.innerHTML='<div class="test-result"><h3 class="test-result__name">'+score+" / "+QUESTIONS.length+" : "+esc(title)+'</h3>'
       +'<div class="test-result__section"><h4>Le verdict</h4><p>'+esc(verdict)+'</p></div>'
       +'<p class="test-result__note">Ce quiz a une vocation strictement éducative et ludique ; il ne constitue pas un avis ni un diagnostic médical. Pour évaluer votre situation hormonale personnelle, consultez un professionnel de santé.</p>'
-      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'</div>';
+      +'<p style="text-align:center;margin:1.4rem 0 0.4rem;"><a href="annuaire.html" style="display:inline-block;background:#3b1245;color:#efe7fa;font-weight:800;padding:0.95rem 1.8rem;border-radius:999px;text-decoration:none;">Trouvez votre allié santé</a></p>'+'<p class="test-result__blog-link">Pour aller plus loin, lisez le décryptage : <a href="blog-hormones.html">vos hormones</a></p>' + '</div>';
   }
   document.querySelectorAll('a[href="#quiz-hormones"]').forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();open();});
