@@ -55,7 +55,7 @@ window.MENO_SUCRE_RESULTS = {
     ["Cycle et sphère féminine", "Décuplement des envies sucrées, de la sensibilité émotionnelle ou de l'irritabilité à l'approche des règles ou lors des variations hormonales."],
     ["Santé générale", "Sensation d'être « à fleur de peau » et à bout de souffle, envies de réconfort sucré plus fréquentes quand la fatigue s'accumule et besoin accru de récupération."]
   ]},
-  "equilibre_mixte": {"summary": "En résumé : votre équilibre tient, mais le rythme le bouscule par moments. Vos signaux précoces sont votre tableau de bord.", "name": "L'Équilibre Sensible au Rythme", "sections": [
+  "equilibre_mixte": {"summary": "En résumé : votre équilibre tient, mais le rythme le bouscule par moments. Vos signaux précoces sont votre tableau de bord.", "name": "L'Équilibre Sensible au Rythme 📊", "sections": [
     ["Vigilance", "Ne pas laisser les petits écarts de rythme s'installer dans la durée : utiliser les variations d'appétit, de sommeil ou d'énergie comme un signal d'alerte précoce pour revenir aux bases et consulter un professionnel de santé si un symptôme devient récurrent (sans autodiagnostic)."],
     ["Mécanisme hormonal", "L'axe hypothalamo-hypophyso-surrénalien, la glycémie (insuline) et les hormones du cycle restent globalement bien régulés au quotidien, mais un facteur ponctuel (stress passager, nuit écourtée, phase du cycle ou repas décalé) peut faire fléchir temporairement le cortisol, la sérotonine ou la satiété."],
     ["Déclencheurs potentiels", "Un cadre habituellement stable bousculé ponctuellement par un imprévu, une période de stress, un manque de sommeil momentané, un changement de rythme ou une phase précise du cycle."],
