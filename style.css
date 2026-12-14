@@ -3067,3 +3067,18 @@ body {
 .tout-savoir-page .quiz-result-selection {
   color: #e9dcf7;
 }
+
+/* Tests et Quiz : bandeau violet et grille de 3 tests façon magazine, photos recadrées en 4:3 */
+.tests-grid-section { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; scroll-margin-top: 6rem; }
+.tests-bandeau { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); margin-bottom: 2.5rem; background: linear-gradient(180deg, var(--plum-deep) 0%, var(--plum) 100%); padding: clamp(1.6rem, 3vw, 2.4rem) 1.5rem; text-align: center; }
+.tests-bandeau__title { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: 0.02em; color: #efe7fa; }
+.tests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+.tests-card__link { display: block; text-decoration: none; color: var(--plum-deep); }
+.tests-card__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.5rem; background: var(--lilac-surface); }
+.tests-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.tests-card__media--reserve { background: linear-gradient(160deg, var(--lilac) 0%, var(--salmon-soft) 100%); }
+.tests-card__title { display: block; margin-top: 1rem; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 600; line-height: 1.35; text-align: center; color: var(--plum-deep); }
+.tests-card--reserve .tests-card__title { color: var(--lilac-deep); }
+.tests-grid__more { margin: 2.5rem 0 0; text-align: center; }
+.tests-grid__more-btn { display: inline-block; padding: 0.9rem 1.8rem; border: 2px solid var(--plum-deep); font-weight: 800; letter-spacing: 0.04em; color: var(--plum-deep); }
+@media (max-width: 760px) { .tests-grid { grid-template-columns: 1fr; } }
