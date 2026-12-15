@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Confidentialité : Meno mon cycle</title>
+  <meta name="description" content="Politique de confidentialité de Meno mon cycle : données collectées, finalités, droits RGPD et désinscription." />
+  <meta name="theme-color" content="#efe9f8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="alternate icon" href="./favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="home-page menu-accueil">
+  <div class="meno-splash" id="splash" role="status" aria-live="polite">
+    <div class="meno-splash__bg" aria-hidden="true"></div>
+    <div class="meno-splash__veil" aria-hidden="true"></div>
+    <div class="meno-splash__inner">
+      <img src="./logo-meno.png" alt="" class="meno-splash__mark" width="132" height="132" />
+      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
+      <p class="meno-splash__hint">Préparation de votre journée…</p>
+    </div>
+  </div>
+  <noscript><style>.meno-splash{display:none}</style></noscript>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      if (!splash) return;
+      var startedAt = Date.now();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var minHold = reduced ? 700 : 2400;
+      var maxWait = 3200;
+      function hideSplash() {
+        if (!splash || splash.dataset.closing) return;
+        splash.dataset.closing = "1";
+        splash.classList.add("meno-splash--out");
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.remove();
+        }, 500);
+      }
+      var ready = Promise.race([
+        new Promise(function (resolve) {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, maxWait);
+        })
+      ]);
+      ready.then(function () {
+        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
+        setTimeout(hideSplash, remaining);
+      });
+    })();
+  </script>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-brand">
+      <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="nav-logo" width="30" height="30" />
+      <span>Meno mon cycle</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="tout-savoir.html">Tout savoir</a></li>
+      <li><a href="annuaire.html">Annuaire</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="mon-histoire.html">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
+      <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero"><h1 class="title-brute">Confidentialité</h1><p>Ce que Meno mon cycle collecte, pourquoi, et comment garder le contrôle de vos données.</p></header>
+
+  <main class="container" id="contenu">
+    <section class="card">
+      <p><em>Dernière mise à jour : 13 décembre 2026.</em></p>
+
+      <h2>Qui traite vos données ?</h2>
+      <p>La responsable du traitement est Oriane Jasmin Laroche, éditrice du site menomoncycle.com. Pour toute question sur vos données : <a href="mailto:support@menomoncycle.com">support@menomoncycle.com</a>.</p>
+
+      <h2>Quelles données sont collectées ?</h2>
+      <p>Uniquement les données que vous nous transmettez via le formulaire de préinscription :</p>
+      <ul>
+        <li>votre adresse e-mail (obligatoire) ;</li>
+        <li>votre prénom (facultatif) ;</li>
+        <li>vos choix : être prévenue du lancement de l’application, recevoir la newsletter, ou les deux.</li>
+      </ul>
+      <p>Le site ne collecte aucune donnée de santé. Le quiz « Quel type de femme êtes-vous ? » fonctionne entièrement dans votre navigateur : vos réponses ne sont ni envoyées ni enregistrées.</p>
+
+      <h2>Pourquoi ces données ?</h2>
+      <ul>
+        <li>vous prévenir du lancement de l’application Meno mon cycle, si vous avez coché la préinscription ;</li>
+        <li>vous envoyer la newsletter de Meno mon cycle, si vous avez coché cette option.</li>
+      </ul>
+      <p>Base légale : votre consentement, donné en cochant vous-même la ou les cases du formulaire. Aucune case n’est pré-cochée. Vous pouvez retirer votre consentement à tout moment (voir « Vos droits »).</p>
+
+      <h2>Qui reçoit vos données ?</h2>
+      <p>Vos données de préinscription sont transmises à notre prestataire d’envoi de formulaires et d’e-mails : <strong>Brevo (Sendinblue SAS, France)</strong>, uniquement pour les finalités ci-dessus. Elles ne sont ni vendues, ni cédées, ni utilisées à des fins publicitaires par des tiers.</p>
+      <p>Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Les polices d’écriture sont chargées depuis Google Fonts, ce qui transmet techniquement votre adresse IP à Google lors de l’affichage des pages.</p>
+
+      <h2>Combien de temps sont-elles conservées ?</h2>
+      <p>Votre adresse est conservée jusqu’au lancement de l’application puis, pour la newsletter, jusqu’à votre désinscription. Sans activité de votre part pendant 3 ans, elle est supprimée. Vous pouvez demander sa suppression à tout moment.</p>
+
+      <h2>Vos droits</h2>
+      <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données. Pour exercer ces droits, écrivez à <a href="mailto:support@menomoncycle.com">support@menomoncycle.com</a> : une réponse vous sera apportée dans un délai d’un mois.</p>
+      <p>Chaque e-mail de newsletter contient un lien de désinscription. Vous pouvez aussi vous désinscrire en écrivant à l’adresse ci-dessus.</p>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
+
+      <h2>Cookies et mesure d’audience</h2>
+      <p>Le site n’utilise pas de cookies publicitaires ni d’outils de mesure d’audience tiers. Seuls des éléments techniques strictement nécessaires à l’affichage et au fonctionnement des pages sont utilisés. Si un outil de mesure d’audience est ajouté un jour, cette page sera mise à jour et votre consentement sera demandé lorsque la loi l’exige.</p>
+
+      <h2>Sécurité</h2>
+      <p>Nous limitons la collecte au strict nécessaire et choisissons des prestataires offrant des garanties de sécurité adaptées. Aucune donnée bancaire n’est collectée sur ce site.</p>
+
+      <h2>Modifications</h2>
+      <p>Cette politique peut évoluer avec le projet (lancement de l’application, changement de prestataire). La date de dernière mise à jour figure en haut de page ; en cas de changement important, les personnes inscrites en seront informées par e-mail.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.png';" alt="" class="footer-logo" width="30" height="30" />
+    <p>Meno mon cycle : Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  </footer>
+  <script src="./script.js" defer></script>
+</body>
+</html>
