@@ -3393,9 +3393,16 @@ body.preinscription-page .highlight-card{animation:meno-card-float 5.5s ease-in-
 body.blog-index-page .blog-page-hero.page-hero--editorial.has-photo{min-height:min(72vh,680px) !important;}
 body.preinscription-page .page-hero.has-photo{min-height:min(72vh,680px) !important;justify-content:flex-start;padding-top:7rem;}
 body.preinscription-page main.container{margin-top:clamp(-22rem,-34vh,-15rem);}
-body.tests-quiz-page .site-header.hero::before,body.tests-quiz-page .page-hero--editorial.has-photo::before{background-position:center 18% !important;}
-body.blog-index-page .blog-page-hero::before{background-position:center 38% !important;}
-body.annuaire-page .page-hero.has-photo::before{background-position:center 15% !important;}
+body.tests-quiz-page .site-header.hero::before,body.tests-quiz-page .page-hero--editorial.has-photo::before{background-position:center 62% !important;}
+body.blog-index-page .blog-page-hero::before{background-position:center 58% !important;}
+body.annuaire-page .page-hero.has-photo::before{background-position:center 42% !important;}
 body.application-page .page-hero.has-photo::before{background-position:center 12% !important;}
 body.preinscription-page .page-hero.has-photo::before{background-position:center 15% !important;}
 @media (max-width:760px){.page-hero.has-photo,.page-hero--editorial.has-photo,.home-page .site-header.hero.hero--hinge{min-height:min(62vh,540px) !important;}body.preinscription-page main.container{margin-top:clamp(-18rem,-30vh,-12rem);}}
+
+/* ===== Recadrage ordinateur captures Oriane 15 decembre 11h43 =====
+   Blog descendre, Annuaire descendre, Tests couper et remonter image pour visage entier,
+   Accueil couper et descendre image, Marketplace hauteur 72 mains gardees,
+   Preinscription et Application impeccables intactes. */
+body.accueil-page .site-header.hero::before,body.accueil-page.home-page .site-header.hero.hero--hinge::before{background-position:center 34% !important;}
+body.marketplace-page .page-hero.has-photo{min-height:min(72vh,680px) !important;}
