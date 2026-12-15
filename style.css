@@ -3384,3 +3384,18 @@ body.preinscription-page .highlight-card{animation:meno-card-float 5.5s ease-in-
 @keyframes meno-card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){body.preinscription-page .highlight-card{animation:none;}}
 @media (max-width:760px){body.preinscription-page .page-hero.has-photo{min-height:min(88vh,760px);}body.preinscription-page main.container{margin-top:clamp(-26rem,-44vh,-18rem);}}
+
+/* ===== Headers 72 pour cent comme Mon histoire, recadrage visages, 15 decembre 2026 =====
+   Toutes les pages coupees a 72vh, modele Mon histoire prefere d Oriane.
+   Quiz photo remontee, Blog photo descendue pour que la femme ne disparaisse pas.
+   Accueil: coupe a 72vh seulement, aucun recadrage. Marketplace: mains, intacte. */
+.page-hero.has-photo,.page-hero--editorial.has-photo,.home-page .site-header.hero.hero--hinge,.site-header.hero.hero--hinge.page-hero--editorial.has-photo{min-height:min(72vh,680px) !important;}
+body.blog-index-page .blog-page-hero.page-hero--editorial.has-photo{min-height:min(72vh,680px) !important;}
+body.preinscription-page .page-hero.has-photo{min-height:min(72vh,680px) !important;justify-content:flex-start;padding-top:7rem;}
+body.preinscription-page main.container{margin-top:clamp(-22rem,-34vh,-15rem);}
+body.tests-quiz-page .site-header.hero::before,body.tests-quiz-page .page-hero--editorial.has-photo::before{background-position:center 18% !important;}
+body.blog-index-page .blog-page-hero::before{background-position:center 38% !important;}
+body.annuaire-page .page-hero.has-photo::before{background-position:center 15% !important;}
+body.application-page .page-hero.has-photo::before{background-position:center 12% !important;}
+body.preinscription-page .page-hero.has-photo::before{background-position:center 15% !important;}
+@media (max-width:760px){.page-hero.has-photo,.page-hero--editorial.has-photo,.home-page .site-header.hero.hero--hinge{min-height:min(62vh,540px) !important;}body.preinscription-page main.container{margin-top:clamp(-18rem,-30vh,-12rem);}}
