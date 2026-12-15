@@ -3416,5 +3416,7 @@ body.preinscription-page main.container{margin-top:clamp(-38rem,-58vh,-28rem);}
 body.preinscription-page .signup-form{max-width:100% !important;width:100%;}
 body.preinscription-page .highlight-card{width:100%;}
 body.annuaire-page .page-hero.has-photo::before{background-position:center 46% !important;}
-body.blog-index-page .blog-page-hero::before{background-position:center 62% !important;}
+body.blog-index-page .blog-page-hero::before{background-position:center 32% !important;}
 @media (max-width:760px){body.preinscription-page .page-hero.has-photo{min-height:92vh !important;}body.preinscription-page main.container{margin-top:clamp(-30rem,-50vh,-22rem);}}
+
+.page-hero.annuaire-hero.has-photo::before{background-position:center 30% !important;}
