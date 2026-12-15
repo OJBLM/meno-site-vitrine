@@ -3364,3 +3364,23 @@ body {
   visibility: visible;
   opacity: 1;
 }
+
+/* ===== Headers full photo toutes pages, demande Oriane 15 decembre 2026 =====
+   Photo pleine largeur et pleine hauteur du header, titre au-dessus de la photo,
+   marge haute sous le menu fixe pour que le titre ne soit plus decale ni coupe. */
+.page-hero.has-photo{
+  min-height:min(72vh,640px);
+  justify-content:flex-end;
+  padding:7rem clamp(1.25rem,5vw,4rem) 3rem;
+  border-radius:0;
+  margin:0;
+}
+.page-hero.has-photo::before{background-position:center,center;background-size:cover,cover;}
+@media (max-width:760px){.page-hero.has-photo{min-height:min(62vh,520px);padding:6rem 1.25rem 2.25rem;}}
+/* ===== Preinscription uniquement: carte sur la full photo, mouvement haut bas ===== */
+body.preinscription-page .page-hero.has-photo{min-height:min(96vh,920px);justify-content:flex-start;padding-top:7.5rem;}
+body.preinscription-page main.container{position:relative;z-index:2;margin-top:clamp(-34rem,-52vh,-24rem);padding-top:0;}
+body.preinscription-page .highlight-card{animation:meno-card-float 5.5s ease-in-out infinite;will-change:transform;}
+@keyframes meno-card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){body.preinscription-page .highlight-card{animation:none;}}
+@media (max-width:760px){body.preinscription-page .page-hero.has-photo{min-height:min(88vh,760px);}body.preinscription-page main.container{margin-top:clamp(-26rem,-44vh,-18rem);}}
