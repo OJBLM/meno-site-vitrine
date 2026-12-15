@@ -339,7 +339,7 @@
       popup.querySelector("[data-test-mail-btn]").addEventListener("click", function () {
         var mail = document.getElementById("test-popup-mail").value.trim();
         var note = popup.querySelector("[data-test-mail-note]");
-        if (mail.indexOf("@") > 0) { popup.querySelector("[data-test-blurred]").classList.add("is-clear"); popup.querySelector(".test-popup__blur-wrap").classList.add("is-clear"); popup.querySelector("[data-test-unlock]").hidden = true; } else { note.textContent = "Merci de saisir un e-mail valide."; }
+        if (mail.indexOf("@") > 0) { if (window.menoBrevo) { window.menoBrevo(mail); } popup.querySelector("[data-test-blurred]").classList.add("is-clear"); popup.querySelector(".test-popup__blur-wrap").classList.add("is-clear"); popup.querySelector("[data-test-unlock]").hidden = true; } else { note.textContent = "Merci de saisir un e-mail valide."; }
       });
     })();
     </script>
@@ -490,6 +490,7 @@
       popup.querySelector("[data-sucre-mail-btn]").addEventListener("click", function () {
         var mail = document.getElementById("test-sucre-mail").value.trim();
         if (mail.indexOf("@") > 0) {
+          if (window.menoBrevo) { window.menoBrevo(mail); }
           popup.querySelector("[data-sucre-blurred]").classList.add("is-clear");
           popup.querySelector("[data-sucre-wrap]").classList.add("is-clear");
           popup.querySelector("[data-sucre-unlock]").hidden = true;
@@ -506,7 +507,8 @@
     <p>Meno mon cycle : Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
-<script src="./script.js" defer></script>
+<script>window.MENO_BREVO_URL="https://e2e63281.sibforms.com/serve/MUIFAOl5t8fFUEwX6CRnhhellXdQQqMfDyAg_aedOzR67ZVDh882_TQmaNQioPLOJk5jznN7S-7gv30q5cTl860_YWU7nSmGpmMKDkPZFTWUfuWRxyXS6M7G9X4qzQpDpC6sOTtRsH59FJuXU4d814yTiAUgsaZl1PbAcB8hjHqIA0fgqp0pCBg5Iu0pJ-rNBHGhFeMaBuJT3FCd9A==";window.menoBrevo=function(mail){try{var fd=new FormData();fd.append("EMAIL",mail);fd.append("email_address_check","");fd.append("locale","fr");fetch(window.MENO_BREVO_URL,{method:"POST",mode:"no-cors",body:fd});}catch(e){}};</script>
+<script src="./script.js?v=20261215a" defer></script>
 <script>
     (function () {
       var root = document.getElementById("quiz-slides");

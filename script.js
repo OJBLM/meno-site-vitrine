@@ -7,7 +7,7 @@
      puis colle ici l'adresse fournie, par exemple : "https://formspree.io/f/xxxxxxxx"
      Tant que ce champ est vide, le site prévient la visiteuse que
      la préinscription n'est pas encore active. */
-  var FORM_ENDPOINT = "";
+  var FORM_ENDPOINT = "https://e2e63281.sibforms.com/serve/MUIFAOl5t8fFUEwX6CRnhhellXdQQqMfDyAg_aedOzR67ZVDh882_TQmaNQioPLOJk5jznN7S-7gv30q5cTl860_YWU7nSmGpmMKDkPZFTWUfuWRxyXS6M7G9X4qzQpDpC6sOTtRsH59FJuXU4d814yTiAUgsaZl1PbAcB8hjHqIA0fgqp0pCBg5Iu0pJ-rNBHGhFeMaBuJT3FCd9A==";
 
   /* --- Menu mobile --- */
   var toggle = document.querySelector(".nav-toggle");
@@ -62,13 +62,12 @@
     var prenom = form.prenom.value.trim();
     btn.disabled = true;
     btn.textContent = "Envoi en cours…";
-    fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
+    var fd = new FormData(); fd.append("EMAIL", value); if (prenom) { fd.append("PRENOM", prenom); } fd.append("email_address_check", ""); fd.append("locale", "fr"); fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: fd })
       .then(function (r) {
         if (!r.ok) { throw new Error("http " + r.status); }
         form.reset();
-        form.precommande_app.checked = true;
-        form.newsletter.checked = true;
-        setStatus("ok", "Merci" + (prenom ? ", " + prenom : "") + " ! Votre préinscription est bien enregistrée. Nous vous écrirons dès le lancement.");
+        
+        setStatus("ok", "Merci" + (prenom ? ", " + prenom : "") + " ! Vérifiez votre boîte e-mail pour confirmer votre préinscription, double opt-in. Nous vous écrirons dès le lancement.");
       })
       .catch(function () {
         setStatus("error", "La préinscription n'a pas pu être envoyée. Vérifiez votre connexion et réessayez dans un instant.");
